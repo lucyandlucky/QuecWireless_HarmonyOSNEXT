@@ -8,7 +8,6 @@ export struct QuecLoginButton {
   build() {
     Button(this.text)
       .onClick(() => {
-        console.log('this.verify', this.verify)
         if (!this.verify) {
           return
         }
