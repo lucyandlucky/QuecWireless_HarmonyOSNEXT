@@ -2,7 +2,7 @@ import webview from '@ohos.web.webview';
 import { QuecTitleBar } from '@quec/basic-ui';
 import { HMLifecycleState, HMParamType, HMRouter, HMRouterMgr, IHMLifecycleOwner } from '@hadss/hmrouter';
 
-import { IPolicyRouteParams, PolicySource, PRIVACY_WEBVIEW_ROUTE } from '@quec/privacy-policy-api';
+import { IPolicyRouteParams, PolicySource, PrivacyPolicyConstants } from '@quec/privacy-policy-api';
 import { PolicyUiState } from '../viewmodel/PolicyUiState';
 import { PolicyViewModel } from '../viewmodel/PolicyViewModel';
 
@@ -18,7 +18,7 @@ function getPolicyRouteParams(): IPolicyRouteParams {
   }
 }
 
-@HMRouter({ pageUrl: PRIVACY_WEBVIEW_ROUTE })
+@HMRouter({ pageUrl: PrivacyPolicyConstants.PRIVACY_WEBVIEW_ROUTE })
 @ComponentV2
 export struct PolicyWebViewPage {
   private lifecycleOwner: IHMLifecycleOwner | null = null

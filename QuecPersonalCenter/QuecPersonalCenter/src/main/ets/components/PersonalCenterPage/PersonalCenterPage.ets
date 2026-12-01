@@ -1,11 +1,11 @@
 import { HMRouterMgr } from '@hadss/hmrouter'
 import { getWindowInsetsState, WindowInsetsState } from '@quec/basic-ui'
 import { QuecUserCenterId, QuecUserCenterMainModel, QuecUserCenterSubModel } from '@quec/oem-app-config'
-import { PERSONAL_CENTER_PROFILE_ROUTE, PERSONAL_CENTER_SETTINGS_ROUTE } from '@quec/personal-center-api'
+import { PersonalCenterConstants } from '@quec/personal-center-api'
 
 import { PersonalCenterHeader } from '../PersonalCenterHeader/PersonalCenterHeader'
 import { PersonalCenterMenuItem } from '../PersonalCenterMenuItem/PersonalCenterMenuItem'
-import { PersonalCenterRouteParams } from '../../navigation/PersonalCenterRouteParams'
+import { PersonalCenterRouteParams } from '../../utils/PersonalCenterRouteParams'
 import { PersonalCenterUiState } from '../../viewmodel/PersonalCenterUiState'
 import { PersonalCenterViewModel } from '../../viewmodel/PersonalCenterViewModel'
 
@@ -34,7 +34,7 @@ export struct PersonalCenterPage {
       this.showPlaceholder('消息中心暂未实现')
     } else if (item.identifier === QuecUserCenterId.SETTING) {
       HMRouterMgr.push({
-        pageUrl: PERSONAL_CENTER_SETTINGS_ROUTE,
+        pageUrl: PersonalCenterConstants.PERSONAL_CENTER_SETTINGS_ROUTE,
         param: new PersonalCenterRouteParams(this.state)
       })
     } else if (item.identifier === QuecUserCenterId.ABOUT) {
@@ -66,7 +66,7 @@ export struct PersonalCenterPage {
           PersonalCenterHeader({
             user: this.state.user,
             onHeadClick: () => HMRouterMgr.push({
-              pageUrl: PERSONAL_CENTER_PROFILE_ROUTE,
+              pageUrl: PersonalCenterConstants.PERSONAL_CENTER_PROFILE_ROUTE,
               param: new PersonalCenterRouteParams(this.state)
             })
           })

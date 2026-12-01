@@ -1,5 +1,5 @@
-import { LOGIN_ROUTE } from '@quec/login-api';
-import { MAIN_ROUTE, WELCOME_ROUTE } from '@quec/main-api';
+import { LoginConstants } from '@quec/login-api';
+import { MainConstants } from '@quec/main-api';
 import { QuecAgreementStorage } from '@quec/main';
 import { AttributeUpdater, window } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
@@ -24,9 +24,9 @@ function createNavigationOptions(): HMNavigationOption {
 
 function resolveRootUrl(): string {
   if (!QuecAgreementStorage.hasAgreed()) {
-    return WELCOME_ROUTE
+    return MainConstants.WELCOME_ROUTE
   }
-  return QuecUserService.isLogin() ? MAIN_ROUTE : LOGIN_ROUTE
+  return QuecUserService.isLogin() ? MainConstants.MAIN_ROUTE : LoginConstants.LOGIN_ROUTE
 }
 
 @Entry

@@ -1,4 +1,6 @@
-export const PRIVACY_WEBVIEW_ROUTE = 'QuecPrivacyWebViewPage'
+export class PrivacyPolicyConstants {
+  public static readonly PRIVACY_WEBVIEW_ROUTE: string = 'QuecPrivacyWebViewPage'
+}
 
 export enum PolicySource {
   LATEST,

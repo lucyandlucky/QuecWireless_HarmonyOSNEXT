@@ -2,7 +2,7 @@ import { HMRouter } from '@hadss/hmrouter';
 import { getWindowInsetsState, WindowInsetsState } from '@quec/basic-ui';
 import { QuecHomePageServiceManager } from '@quec/home-page-api';
 import { QLog } from '@quec/log';
-import { MAIN_ROUTE } from '@quec/main-api';
+import { MainConstants } from '@quec/main-api';
 import { QuecGlobalConfig, QuecOemTab } from '@quec/oem-app-config';
 import { QuecPersonalCenterServiceManager } from '@quec/personal-center-api';
 
@@ -32,7 +32,7 @@ class MainTabContent {
  * hide/show 行为一致（TabContent 切走后组件不销毁，状态保留）。在这里按返回键就是退出 App，
  * 不会退回登录页。
  */
-@HMRouter({ pageUrl: MAIN_ROUTE })
+@HMRouter({ pageUrl: MainConstants.MAIN_ROUTE })
 @ComponentV2
 export struct MainPage {
   @Local private windowInsets: WindowInsetsState = getWindowInsetsState()

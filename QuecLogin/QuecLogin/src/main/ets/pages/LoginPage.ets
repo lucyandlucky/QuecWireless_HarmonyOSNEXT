@@ -6,13 +6,13 @@ import { HMLifecycleState, HMRouter, HMRouterMgr, IHMLifecycleOwner } from '@had
 import { QuecLoginButton } from '../components/QuecLoginButton/QuecLoginButton';
 import { QuecLoginPolicy } from '../components/QuecLoginPolicy/QuecLoginPolicy';
 import { QuecUnderlineTextInput } from '../components/QuecUnderlineTextInput/QuecUnderlineTextInput';
-import { LOGIN_ROUTE } from '@quec/login-api';
+import { LoginConstants } from '@quec/login-api';
 import { QuecUserService } from '@quec/user-sdk';
-import { MAIN_ROUTE } from '@quec/main-api';
-import { IPolicyRouteParams, PolicySource, PolicyType, PRIVACY_WEBVIEW_ROUTE } from '@quec/privacy-policy-api';
+import { MainConstants } from '@quec/main-api';
+import { IPolicyRouteParams, PolicySource, PolicyType, PrivacyPolicyConstants } from '@quec/privacy-policy-api';
 import { buildLoginPolicyDialog, ILoginPolicyDialogData } from '../components/QuecLoginPolicyConfirmDialog/QuecLoginPolicyConfirmDialog';
 
-@HMRouter({ pageUrl: LOGIN_ROUTE })
+@HMRouter({ pageUrl: LoginConstants.LOGIN_ROUTE })
 @ComponentV2
 export struct LoginPage {
   private lifecycleOwner: IHMLifecycleOwner | null = null
@@ -122,7 +122,7 @@ export struct LoginPage {
   private openPolicy(type: PolicyType, title: ResourceStr): void {
     try {
       const params: IPolicyRouteParams = { source: PolicySource.LATEST, type, title }
-      HMRouterMgr.push({ pageUrl: PRIVACY_WEBVIEW_ROUTE, param: params })
+      HMRouterMgr.push({ pageUrl: PrivacyPolicyConstants.PRIVACY_WEBVIEW_ROUTE, param: params })
     } catch (error) {
       console.error(`Open login policy failed: ${(error as Error).message}`)
     }
@@ -139,7 +139,7 @@ export struct LoginPage {
       } else {
         await QuecUserService.loginByPhone(account, this.password, '86')
       }
-      HMRouterMgr.replace({ pageUrl: MAIN_ROUTE })
+      HMRouterMgr.replace({ pageUrl: MainConstants.MAIN_ROUTE })
     } catch (error) {
       this.getUIContext().getPromptAction().showToast({
         message: (error as Error).message

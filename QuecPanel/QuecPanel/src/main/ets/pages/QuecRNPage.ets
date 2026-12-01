@@ -3,7 +3,7 @@ import { getWindowInsetsState, WindowInsetsState } from '@quec/basic-ui'
 import { IQuecPanelInfo } from '@quec/panel-api'
 import { QuecRNController, QuecRNView } from '@quec/rn-container'
 
-import { RN_PAGE_ROUTE } from '../navigation/QuecPanelRoutes'
+import { RN_PAGE_ROUTE } from '../constants/QuecPanelRoutes'
 import { PanelViewModel } from '../viewmodel/PanelViewModel'
 
 @HMRouter({ pageUrl: RN_PAGE_ROUTE, singleton: false })

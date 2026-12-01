@@ -1,4 +1,1 @@
-export {
-  MAIN_ROUTE,
-  WELCOME_ROUTE
-} from './src/main/ets/navigation/QuecMainRoutes'
+export { MainConstants } from './src/main/ets/constants/MainConstants'

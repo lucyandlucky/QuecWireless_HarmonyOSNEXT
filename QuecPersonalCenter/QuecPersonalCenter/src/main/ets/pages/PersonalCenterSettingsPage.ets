@@ -1,14 +1,14 @@
 import { HMRouter, HMRouterMgr } from '@hadss/hmrouter'
 import { getWindowInsetsState, QuecTitleBar, WindowInsetsState } from '@quec/basic-ui'
-import { LOGIN_ROUTE } from '@quec/login-api'
-import { PERSONAL_CENTER_SETTINGS_ROUTE } from '@quec/personal-center-api'
+import { LoginConstants } from '@quec/login-api'
+import { PersonalCenterConstants } from '@quec/personal-center-api'
 
 import { PersonalCenterSettingsRow } from '../components/PersonalCenterSettingsRow/PersonalCenterSettingsRow'
-import { getPersonalCenterRouteState } from '../navigation/PersonalCenterRouteParams'
+import { getPersonalCenterRouteState } from '../utils/PersonalCenterRouteParams'
 import { PersonalCenterUiState } from '../viewmodel/PersonalCenterUiState'
 import { PersonalCenterSettingsViewModel } from '../viewmodel/PersonalCenterSettingsViewModel'
 
-@HMRouter({ pageUrl: PERSONAL_CENTER_SETTINGS_ROUTE })
+@HMRouter({ pageUrl: PersonalCenterConstants.PERSONAL_CENTER_SETTINGS_ROUTE })
 @ComponentV2
 export struct PersonalCenterSettingsPage {
   @Local private windowInsets: WindowInsetsState = getWindowInsetsState()
@@ -33,7 +33,7 @@ export struct PersonalCenterSettingsPage {
         }
         stack.removeByIndexes(indexes)
       }
-      HMRouterMgr.replace({ pageUrl: LOGIN_ROUTE, animator: false })
+      HMRouterMgr.replace({ pageUrl: LoginConstants.LOGIN_ROUTE, animator: false })
     } catch (error) {
       this.getUIContext().getPromptAction().showToast({ message: (error as Error).message })
     }

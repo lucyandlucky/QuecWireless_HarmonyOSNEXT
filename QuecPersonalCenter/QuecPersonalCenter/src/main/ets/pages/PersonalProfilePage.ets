@@ -1,12 +1,12 @@
 import { HMRouter, HMRouterMgr } from '@hadss/hmrouter'
 import { getWindowInsetsState, QuecTitleBar, WindowInsetsState } from '@quec/basic-ui'
-import { PERSONAL_CENTER_PROFILE_ROUTE } from '@quec/personal-center-api'
+import { PersonalCenterConstants } from '@quec/personal-center-api'
 
 import { PersonalCenterAvatar } from '../components/PersonalCenterAvatar/PersonalCenterAvatar'
-import { getPersonalCenterRouteState } from '../navigation/PersonalCenterRouteParams'
+import { getPersonalCenterRouteState } from '../utils/PersonalCenterRouteParams'
 import { PersonalCenterUiState } from '../viewmodel/PersonalCenterUiState'
 
-@HMRouter({ pageUrl: PERSONAL_CENTER_PROFILE_ROUTE })
+@HMRouter({ pageUrl: PersonalCenterConstants.PERSONAL_CENTER_PROFILE_ROUTE })
 @ComponentV2
 export struct PersonalProfilePage {
   @Local private windowInsets: WindowInsetsState = getWindowInsetsState()

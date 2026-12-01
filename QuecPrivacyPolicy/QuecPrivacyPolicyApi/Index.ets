@@ -1,6 +1,6 @@
 export {
-  PRIVACY_WEBVIEW_ROUTE,
+  PrivacyPolicyConstants,
   IPolicyRouteParams,
   PolicySource,
   PolicyType
-} from './src/main/ets/navigation/PolicyRoute'
+} from './src/main/ets/constants/PrivacyPolicyConstants'

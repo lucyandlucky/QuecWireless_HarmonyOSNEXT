@@ -1,1 +1,1 @@
-export { LOGIN_ROUTE } from './src/main/ets/navigation/QuecLoginRoutes'
+export { LoginConstants } from './src/main/ets/constants/LoginConstants'

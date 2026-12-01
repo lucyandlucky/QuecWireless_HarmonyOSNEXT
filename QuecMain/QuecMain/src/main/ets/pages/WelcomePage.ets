@@ -1,13 +1,13 @@
 import common from '@ohos.app.ability.common'
 import { QuecDialog, IQuecDialogHandle } from '@quec/basic-ui'
-import { IPolicyRouteParams, PolicySource, PolicyType, PRIVACY_WEBVIEW_ROUTE } from '@quec/privacy-policy-api'
+import { IPolicyRouteParams, PolicySource, PolicyType, PrivacyPolicyConstants } from '@quec/privacy-policy-api'
 import { HMLifecycleState, HMRouter, HMRouterMgr, IHMLifecycleOwner } from '@hadss/hmrouter'
-import { LOGIN_ROUTE } from '@quec/login-api'
-import { WELCOME_ROUTE } from '@quec/main-api'
+import { LoginConstants } from '@quec/login-api'
+import { MainConstants } from '@quec/main-api'
 import { QuecAgreementStorage } from '../service/QuecAgreementStorage'
 import { AgreementDialogData, buildAgreementDialog } from '../components/AgreementDialog/AgreementDialog'
 
-@HMRouter({ pageUrl: WELCOME_ROUTE })
+@HMRouter({ pageUrl: MainConstants.WELCOME_ROUTE })
 @ComponentV2
 export struct WelcomePage {
   private lifecycleOwner: IHMLifecycleOwner | null = null
@@ -138,7 +138,7 @@ export struct WelcomePage {
       return
     }
     if (this.pageActive && this.pageVisible && visibilityVersion === this.visibilityVersion) {
-      HMRouterMgr.replace({ pageUrl: LOGIN_ROUTE })
+      HMRouterMgr.replace({ pageUrl: LoginConstants.LOGIN_ROUTE })
     }
   }
 
@@ -148,7 +148,7 @@ export struct WelcomePage {
     }
     try {
       const params: IPolicyRouteParams = { source: PolicySource.LATEST, type, title }
-      HMRouterMgr.push({ pageUrl: PRIVACY_WEBVIEW_ROUTE, param: params })
+      HMRouterMgr.push({ pageUrl: PrivacyPolicyConstants.PRIVACY_WEBVIEW_ROUTE, param: params })
     } catch (error) {
       console.error(`Failed to open agreement policy: ${(error as Error).message}`)
     }
