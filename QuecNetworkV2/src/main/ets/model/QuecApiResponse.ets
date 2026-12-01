@@ -1,4 +1,4 @@
-export interface QuecApiResponse<T> {
+export interface IQuecApiResponse<T> {
   code: number
   data?: T | null
   msg?: string

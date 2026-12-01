@@ -1,18 +1,18 @@
-import { QuecApiResponse } from '../model/QuecApiResponse';
+import { IQuecApiResponse } from '../model/QuecApiResponse';
 import { JSON } from '@kit.ArkTS';
 import { QuecNetworkError, QuecNetworkErrorType } from '../error/QuecNetworkError';
 import { QuecNetworkConstants } from '../constants/QuecNetworkConstants';
-import { QuecRawResponse } from '../model/QuecRawResponse';
+import { IQuecRawResponse } from '../model/QuecRawResponse';
 
 export class QuecResponseParser {
-  private parseEnvelope<T>(body: string): QuecApiResponse<T> {
+  private parseEnvelope<T>(body: string): IQuecApiResponse<T> {
     try {
       const parsed: Object | null = JSON.parse(body)
       if (parsed === null) {
         throw new Error('Response body is null')
       }
 
-      const result: QuecApiResponse<T> = parsed as QuecApiResponse<T>
+      const result: IQuecApiResponse<T> = parsed as IQuecApiResponse<T>
 
       if (typeof result.code !== 'number') {
         throw new Error('Response code is missing or invalid')
@@ -32,7 +32,7 @@ export class QuecResponseParser {
     }
   }
 
-  private checkHttpStatus(response: QuecRawResponse): void {
+  private checkHttpStatus(response: IQuecRawResponse): void {
     if (response.statusCode < QuecNetworkConstants.HTTP_SUCCESS_MIN_CODE
       || response.statusCode > QuecNetworkConstants.HTTP_SUCCESS_MAX_CODE) {
       throw new QuecNetworkError(
@@ -43,10 +43,10 @@ export class QuecResponseParser {
     }
   }
 
-  public parseWithoutData(response: QuecRawResponse): void {
+  public parseWithoutData(response: IQuecRawResponse): void {
     this.checkHttpStatus(response)
 
-    const result: QuecApiResponse<Object> = this.parseEnvelope<Object>(response.body)
+    const result: IQuecApiResponse<Object> = this.parseEnvelope<Object>(response.body)
 
     if (result.code !== QuecNetworkConstants.BUSINESS_SUCCESS_CODE) {
       throw new QuecNetworkError(
@@ -58,10 +58,10 @@ export class QuecResponseParser {
     }
   }
 
-  public parse<T>(response: QuecRawResponse): T {
+  public parse<T>(response: IQuecRawResponse): T {
     this.checkHttpStatus(response)
 
-    const result: QuecApiResponse<T> = this.parseEnvelope(response.body)
+    const result: IQuecApiResponse<T> = this.parseEnvelope(response.body)
 
     if (result.code !== QuecNetworkConstants.BUSINESS_SUCCESS_CODE) {
       throw new QuecNetworkError(

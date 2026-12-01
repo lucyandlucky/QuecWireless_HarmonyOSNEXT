@@ -1,18 +1,18 @@
-import { QuecPanelInfo } from '@quec/panel-api'
-import { QuecRNBundleSource, QuecRNLoadInfo } from '@quec/rn-container'
+import { IQuecPanelInfo } from '@quec/panel-api'
+import { QuecRNBundleSource, IQuecRNLoadInfo } from '@quec/rn-container'
 import { RNOHCoreContext } from '@rnoh/react-native-openharmony'
 
 export class PanelViewModel {
-  readonly loadInfo: QuecRNLoadInfo
+  readonly loadInfo: IQuecRNLoadInfo
 
-  private createLoadInfo(info: QuecPanelInfo): QuecRNLoadInfo {
+  private createLoadInfo(info: IQuecPanelInfo): IQuecRNLoadInfo {
     const metroEnabled: boolean = true
     const coreContext = AppStorage.get<RNOHCoreContext>('RNOHCoreContext')
     const useMetro = metroEnabled && coreContext?.isDebugModeEnabled === true
     const initialProps: Record<string, string> = {}
     initialProps.device = JSON.stringify(info.device)
 
-    const loadInfo: QuecRNLoadInfo = {
+    const loadInfo: IQuecRNLoadInfo = {
       bundleId: 'device-panel',
       appKey: 'QuecRNAPP',
       bundleSource: useMetro ? QuecRNBundleSource.Metro : QuecRNBundleSource.Resource,
@@ -25,7 +25,7 @@ export class PanelViewModel {
     return loadInfo
   }
 
-  constructor(info: QuecPanelInfo) {
+  constructor(info: IQuecPanelInfo) {
     this.loadInfo = this.createLoadInfo(info)
   }
 }

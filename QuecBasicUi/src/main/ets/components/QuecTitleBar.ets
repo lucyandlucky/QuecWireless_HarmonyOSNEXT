@@ -3,13 +3,13 @@ import { getWindowInsetsState, WindowInsetsState } from '../state/WindowInsetSta
 
 type Func = () => void
 
-export interface QuecTitleBarRightText {
+export interface IQuecTitleBarRightText {
   text: ResourceStr
   color?: ResourceColor
   onClick: Func
 }
 
-export interface QuecTitleBarRightIcon {
+export interface IQuecTitleBarRightIcon {
   icon: Resource
   onClick: Func
 }
@@ -18,8 +18,8 @@ export interface QuecTitleBarRightIcon {
 export struct QuecTitleBar {
   @Param title: ResourceStr = ''
   @Param leftIconVisible: boolean = true
-  @Param rightText: QuecTitleBarRightText | null = null
-  @Param rightIcons: QuecTitleBarRightIcon[] = []
+  @Param rightText: IQuecTitleBarRightText | null = null
+  @Param rightIcons: IQuecTitleBarRightIcon[] = []
   @Param transparent: boolean = false
   @Param bgColor: ResourceColor | null = null
   @Event onBack: Func = () => {
@@ -39,7 +39,7 @@ export struct QuecTitleBar {
         // 图标展示
         ForEach(
           this.rightIcons,
-          (item: QuecTitleBarRightIcon) => {
+          (item: IQuecTitleBarRightIcon) => {
             Stack() {
               Image(item.icon)
                 .width(24)

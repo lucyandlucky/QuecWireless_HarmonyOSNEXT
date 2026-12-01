@@ -1,37 +1,37 @@
-import { QuecApiUrl, QuecFormBody, QuecNetworkV2, QuecPaaSResponse } from '@quec/network-v2'
-import { QuecLoginTokenData, QuecUserModel } from '../model/QuecUserModel'
+import { QuecApiUrl, QuecFormBody, QuecNetworkV2, IQuecPaaSResponse } from '@quec/network-v2'
+import { IQuecLoginTokenData, IQuecUserModel } from '../model/QuecUserModel'
 
-export interface QuecUserDataSource {
-  loginByEmail(formBody: QuecFormBody): Promise<QuecPaaSResponse<QuecLoginTokenData>>
+export interface IQuecUserDataSource {
+  loginByEmail(formBody: QuecFormBody): Promise<IQuecPaaSResponse<IQuecLoginTokenData>>
 
-  loginByPhone(formBody: QuecFormBody): Promise<QuecPaaSResponse<QuecLoginTokenData>>
+  loginByPhone(formBody: QuecFormBody): Promise<IQuecPaaSResponse<IQuecLoginTokenData>>
 
-  getUserInfo(): Promise<QuecPaaSResponse<QuecUserModel>>
+  getUserInfo(): Promise<IQuecPaaSResponse<IQuecUserModel>>
 
-  logout(): Promise<QuecPaaSResponse<void>>
+  logout(): Promise<IQuecPaaSResponse<void>>
 }
 
-export class QuecUserApi implements QuecUserDataSource {
-  public loginByEmail(formBody: QuecFormBody): Promise<QuecPaaSResponse<QuecLoginTokenData>> {
-    return QuecNetworkV2.getClient().post<QuecPaaSResponse<QuecLoginTokenData>>({
+export class QuecUserApi implements IQuecUserDataSource {
+  public loginByEmail(formBody: QuecFormBody): Promise<IQuecPaaSResponse<IQuecLoginTokenData>> {
+    return QuecNetworkV2.getClient().post<IQuecPaaSResponse<IQuecLoginTokenData>>({
       url: QuecApiUrl.paas('/v2/enduser/enduserapi/emailPwdLogin'), formBody
     })
   }
 
-  public loginByPhone(formBody: QuecFormBody): Promise<QuecPaaSResponse<QuecLoginTokenData>> {
-    return QuecNetworkV2.getClient().post<QuecPaaSResponse<QuecLoginTokenData>>({
+  public loginByPhone(formBody: QuecFormBody): Promise<IQuecPaaSResponse<IQuecLoginTokenData>> {
+    return QuecNetworkV2.getClient().post<IQuecPaaSResponse<IQuecLoginTokenData>>({
       url: QuecApiUrl.paas('/v2/enduser/enduserapi/phonePwdLogin'), formBody
     })
   }
 
-  public getUserInfo(): Promise<QuecPaaSResponse<QuecUserModel>> {
-    return QuecNetworkV2.getClient().get<QuecPaaSResponse<QuecUserModel>>({
+  public getUserInfo(): Promise<IQuecPaaSResponse<IQuecUserModel>> {
+    return QuecNetworkV2.getClient().get<IQuecPaaSResponse<IQuecUserModel>>({
       url: QuecApiUrl.paas('/v2/enduser/enduserapi/userInfo')
     })
   }
 
-  public logout(): Promise<QuecPaaSResponse<void>> {
-    return QuecNetworkV2.getClient().delete<QuecPaaSResponse<void>>({
+  public logout(): Promise<IQuecPaaSResponse<void>> {
+    return QuecNetworkV2.getClient().delete<IQuecPaaSResponse<void>>({
       url: QuecApiUrl.paas('/v2/enduser/enduserapi/userLogout')
     })
   }

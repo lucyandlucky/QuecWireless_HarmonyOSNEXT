@@ -1,11 +1,11 @@
 /** Parameters supplied to a page-owned dialog Builder. */
-export interface QuecDialogContent<T extends Object> {
+export interface IQuecDialogContent<T extends Object> {
   data: T
   close: () => Promise<void>
 }
 
 /** One dialog instance. It is available before the asynchronous open completes. */
-export interface QuecDialogHandle<T extends Object> {
+export interface IQuecDialogHandle<T extends Object> {
   /** Resolves when the system accepts the open request, before animation completion. */
   readonly ready: Promise<void>
   /** Resolves once the content has been released, including an unsuccessful open. */
@@ -15,7 +15,7 @@ export interface QuecDialogHandle<T extends Object> {
   update(data: T): void
 }
 
-export interface QuecDialogOptions {
+export interface IQuecDialogOptions {
   width?: Length
   height?: Length
   maxWidth?: Length

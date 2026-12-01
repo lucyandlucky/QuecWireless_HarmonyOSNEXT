@@ -1,10 +1,10 @@
-import { QuecUserModel } from '@quec/user-sdk'
+import { IQuecUserModel } from '@quec/user-sdk'
 
 import { PersonalCenterAvatar } from './PersonalCenterAvatar'
 
 @ComponentV2
 export struct PersonalCenterHeader {
-  @Param user: QuecUserModel | undefined = undefined
+  @Param user: IQuecUserModel | undefined = undefined
   @Event onHeadClick: () => void = () => {
   }
 

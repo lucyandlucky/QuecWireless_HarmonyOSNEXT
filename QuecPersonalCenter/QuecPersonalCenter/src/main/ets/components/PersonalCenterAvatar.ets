@@ -1,8 +1,8 @@
-import { QuecUserModel } from '@quec/user-sdk'
+import { IQuecUserModel } from '@quec/user-sdk'
 
 @ComponentV2
 export struct PersonalCenterAvatar {
-  @Param user: QuecUserModel | undefined = undefined
+  @Param user: IQuecUserModel | undefined = undefined
   @Param avatarSize: number = 64
   @Param avatarBorderWidth: number = 1
   @Local private imageFailed: boolean = false

@@ -1,4 +1,4 @@
-export interface QuecDeviceModel {
+export interface IQuecDeviceModel {
   productKey?: string | null
   deviceKey?: string | null
   deviceName?: string | null

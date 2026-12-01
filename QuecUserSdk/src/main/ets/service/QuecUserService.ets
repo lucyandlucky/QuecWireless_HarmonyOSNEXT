@@ -1,17 +1,17 @@
 import { QuecMmkvManager } from '@quec/mmkv'
-import { QuecFormBody, QuecPaaSResponse, QuecTokenManager } from '@quec/network-v2'
+import { QuecFormBody, IQuecPaaSResponse, QuecTokenManager } from '@quec/network-v2'
 import { QuecUserSdkConfig } from '../config/QuecUserSdkConfig'
 import { QuecUserConstants } from '../constants/QuecUserConstants'
-import { QuecLoginTokenData, QuecUserModel } from '../model/QuecUserModel'
+import { IQuecLoginTokenData, IQuecUserModel } from '../model/QuecUserModel'
 import { QuecLoginRequestBuilder } from '../utils/QuecLoginRequestBuilder'
-import { QuecUserApi, QuecUserDataSource } from './QuecUserApi'
+import { QuecUserApi, IQuecUserDataSource } from './QuecUserApi'
 import { JSON } from '@kit.ArkTS'
 
 export class QuecUserService {
   private static instance: QuecUserService | undefined
   private readonly loginBuilder: QuecLoginRequestBuilder
-  private readonly dataSource: QuecUserDataSource
-  private currentUser: QuecUserModel | undefined
+  private readonly dataSource: IQuecUserDataSource
+  private currentUser: IQuecUserModel | undefined
 
   private constructor(config: QuecUserSdkConfig) {
     this.loginBuilder = new QuecLoginRequestBuilder(config)
@@ -26,7 +26,7 @@ export class QuecUserService {
     return instance
   }
 
-  private saveToken(data: QuecLoginTokenData): void {
+  private saveToken(data: IQuecLoginTokenData): void {
     const saved: boolean = QuecTokenManager.saveToken(
       data.accessToken.token,
       data.refreshToken.token,
@@ -38,9 +38,9 @@ export class QuecUserService {
     }
   }
 
-  private async fetchUserInfo(): Promise<QuecUserModel> {
-    const response: QuecPaaSResponse<QuecUserModel> = await this.dataSource.getUserInfo()
-    const user: QuecUserModel | null | undefined = response.data
+  private async fetchUserInfo(): Promise<IQuecUserModel> {
+    const response: IQuecPaaSResponse<IQuecUserModel> = await this.dataSource.getUserInfo()
+    const user: IQuecUserModel | null | undefined = response.data
     if (user === null || user === undefined) {
       throw new Error('Response data is empty')
     }
@@ -63,13 +63,13 @@ export class QuecUserService {
     return user
   }
 
-  private async finishLogin(data: QuecLoginTokenData): Promise<void> {
+  private async finishLogin(data: IQuecLoginTokenData): Promise<void> {
     this.saveToken(data)
     this.currentUser = undefined
     await this.fetchUserInfo()
   }
 
-  private loadCachedUser(): QuecUserModel | undefined {
+  private loadCachedUser(): IQuecUserModel | undefined {
     const cached: string = QuecMmkvManager
       .getInstance()
       .getString(QuecUserConstants.KEY_USER_MODEL)
@@ -83,7 +83,7 @@ export class QuecUserService {
       if (parsed === null) {
         return undefined
       }
-      const user: QuecUserModel = parsed as QuecUserModel
+      const user: IQuecUserModel = parsed as IQuecUserModel
       this.currentUser = user
       return user
     } catch (error) {
@@ -126,8 +126,8 @@ export class QuecUserService {
     const service: QuecUserService = QuecUserService.getInstance()
     const formBody: QuecFormBody =
       service.loginBuilder.buildEmailPasswordLogin(email, password)
-    const response: QuecPaaSResponse<QuecLoginTokenData> = await service.dataSource.loginByEmail(formBody)
-    const tokenData: QuecLoginTokenData | null | undefined = response.data
+    const response: IQuecPaaSResponse<IQuecLoginTokenData> = await service.dataSource.loginByEmail(formBody)
+    const tokenData: IQuecLoginTokenData | null | undefined = response.data
     if (tokenData === null || tokenData === undefined) {
       throw new Error('Response data is empty')
     }
@@ -145,15 +145,15 @@ export class QuecUserService {
       password,
       internationalCode
     )
-    const response: QuecPaaSResponse<QuecLoginTokenData> = await service.dataSource.loginByPhone(formBody)
-    const tokenData: QuecLoginTokenData | null | undefined = response.data
+    const response: IQuecPaaSResponse<IQuecLoginTokenData> = await service.dataSource.loginByPhone(formBody)
+    const tokenData: IQuecLoginTokenData | null | undefined = response.data
     if (tokenData === null || tokenData === undefined) {
       throw new Error('Response data is empty')
     }
     await service.finishLogin(tokenData)
   }
 
-  public static getUserModel(): QuecUserModel | undefined {
+  public static getUserModel(): IQuecUserModel | undefined {
     const service = QuecUserService.getInstance()
 
     if (service.currentUser !== undefined) {
@@ -162,7 +162,7 @@ export class QuecUserService {
     return service.loadCachedUser()
   }
 
-  public static getUserInfo(): Promise<QuecUserModel> {
+  public static getUserInfo(): Promise<IQuecUserModel> {
     return QuecUserService.getInstance().fetchUserInfo()
   }
 }

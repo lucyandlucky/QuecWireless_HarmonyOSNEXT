@@ -1,4 +1,4 @@
-import { QuecNetworkConfig } from '../config/QuecNetworkConfig';
+import { IQuecNetworkConfig } from '../config/QuecNetworkConfig';
 import { QuecNetworkConstants } from '../constants/QuecNetworkConstants';
 import { QuecNetworkError, QuecNetworkErrorType } from '../error/QuecNetworkError';
 import { QuecHttpClient } from './QuecHttpClient';
@@ -9,7 +9,7 @@ export class QuecNetwork {
   private constructor() {
   }
 
-  public static initialize(config: QuecNetworkConfig): void {
+  public static initialize(config: IQuecNetworkConfig): void {
     QuecNetwork.client = new QuecHttpClient(config)
   }
 

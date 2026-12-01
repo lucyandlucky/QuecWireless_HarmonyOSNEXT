@@ -1,4 +1,4 @@
-import { QuecDialogOptions } from './QuecDialogTypes'
+import { IQuecDialogOptions } from './QuecDialogTypes'
 
 export type QuecDialogPlacement = 'center' | 'bottom'
 
@@ -30,7 +30,7 @@ export class QuecDialogResolvedOptions {
 /** Create a private snapshot; never fill defaults into the caller's object. */
 export function resolveQuecDialogOptions(
   placement: QuecDialogPlacement,
-  options?: QuecDialogOptions
+  options?: IQuecDialogOptions
 ): QuecDialogResolvedOptions {
   const resolved = new QuecDialogResolvedOptions()
   resolved.placement = placement

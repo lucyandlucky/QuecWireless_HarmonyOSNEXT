@@ -8,18 +8,18 @@ export {
   QuecQueryParams,
   QuecFormBody,
   QuecRequestBody,
-  QuecRequestOptions
+  IQuecRequestOptions
 } from './src/main/ets/model/QuecRequestOptions'
 
-export { QuecApiResponse } from './src/main/ets/model/QuecApiResponse'
+export { IQuecApiResponse } from './src/main/ets/model/QuecApiResponse'
 
-export { QuecRawResponse } from './src/main/ets/model/QuecRawResponse'
+export { IQuecRawResponse } from './src/main/ets/model/QuecRawResponse'
 
 export {
   QuecNetworkError, QuecNetworkErrorType
 } from './src/main/ets/error/QuecNetworkError'
 
-export { QuecNetworkConfig } from './src/main/ets/config/QuecNetworkConfig'
+export { IQuecNetworkConfig } from './src/main/ets/config/QuecNetworkConfig'
 
 export { QuecHttpTransport } from "./src/main/ets/transport/QuecHttpTransport";
 

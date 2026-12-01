@@ -1,9 +1,9 @@
-import { QuecDeviceModel } from '@quec/device-sdk'
+import { IQuecDeviceModel } from '@quec/device-sdk'
 
 @ComponentV2
 export struct DeviceCard {
-  @Param device: QuecDeviceModel = {}
-  @Event onDeviceClick: (device: QuecDeviceModel) => void = () => {
+  @Param device: IQuecDeviceModel = {}
+  @Event onDeviceClick: (device: IQuecDeviceModel) => void = () => {
   }
   @Local private imageIndex: number = 0
 

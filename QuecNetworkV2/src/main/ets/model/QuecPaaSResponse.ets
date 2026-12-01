@@ -1,4 +1,4 @@
-export interface QuecPaaSResponse<T> {
+export interface IQuecPaaSResponse<T> {
   code: number
   msg: string
   data: T

@@ -1,5 +1,5 @@
 import { QuecPanelServiceManager } from '@quec/panel-api'
-import { QuecDeviceModel } from '@quec/device-sdk'
+import { IQuecDeviceModel } from '@quec/device-sdk'
 
 import { DeviceListUiState } from '../state/DeviceListUiState'
 import { DeviceListViewModel } from '../viewmodel/DeviceListViewModel'
@@ -19,7 +19,7 @@ export struct DeviceList {
     this.viewModel.dispose()
   }
 
-  private openPanel(device: QuecDeviceModel): void {
+  private openPanel(device: IQuecDeviceModel): void {
     QuecPanelServiceManager.getInstance().loadPanel({ device: device })
   }
 
@@ -92,15 +92,15 @@ export struct DeviceList {
           }) {
             ForEach(
               this.state.deviceList,
-              (device: QuecDeviceModel) => {
+              (device: IQuecDeviceModel) => {
                 GridItem() {
                   DeviceCard({
                     device: device,
-                    onDeviceClick: (selectedDevice: QuecDeviceModel) => this.openPanel(selectedDevice)
+                    onDeviceClick: (selectedDevice: IQuecDeviceModel) => this.openPanel(selectedDevice)
                   })
                 }
               },
-              (device: QuecDeviceModel) => `${device.productKey}_${device.deviceKey}`
+              (device: IQuecDeviceModel) => `${device.productKey}_${device.deviceKey}`
             )
             GridItem() {
               this.PaginationFooter()

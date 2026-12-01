@@ -10,7 +10,7 @@ export enum PolicyType {
   SERVICE = 'SERVICE'
 }
 
-export interface PolicyRouteParams {
+export interface IPolicyRouteParams {
   source: PolicySource,
   type?: PolicyType
   url?: string

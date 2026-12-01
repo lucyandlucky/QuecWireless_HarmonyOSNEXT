@@ -1,17 +1,17 @@
 import { describe, expect, it } from '@ohos/hypium'
 import { QuecNetworkConstants } from '../main/ets/constants/QuecNetworkConstants'
 import { QuecNetworkError, QuecNetworkErrorType } from '../main/ets/error/QuecNetworkError'
-import { QuecRawResponse } from '../main/ets/model/QuecRawResponse'
+import { IQuecRawResponse } from '../main/ets/model/QuecRawResponse'
 import { QuecResponseParser } from '../main/ets/parser/QuecResponseParser'
 
-interface TestPayload {
+interface ITestPayload {
   name: string
 }
 
 class TestHeaders {
 }
 
-function createResponse(statusCode: number, body: string): QuecRawResponse {
+function createResponse(statusCode: number, body: string): IQuecRawResponse {
   return {
     statusCode: statusCode,
     body: body,
@@ -45,33 +45,33 @@ export default function quecResponseParserTest(): void {
 
   describe('QuecResponseParser', () => {
     it('should parse data when HTTP and business codes succeed', 0, () => {
-      const response: QuecRawResponse = createResponse(
+      const response: IQuecRawResponse = createResponse(
         200,
         '{"code":200,"msg":"success","data":{"name":"QuecWireless"}}'
       )
 
-      const result: TestPayload = parser.parse<TestPayload>(response)
+      const result: ITestPayload = parser.parse<ITestPayload>(response)
 
       expect(result.name).assertEqual('QuecWireless')
     })
 
     it('should accept HTTP status 299', 0, () => {
-      const response: QuecRawResponse = createResponse(
+      const response: IQuecRawResponse = createResponse(
         299,
         '{"code":200,"data":{"name":"Boundary"}}'
       )
 
-      const result: TestPayload = parser.parse<TestPayload>(response)
+      const result: ITestPayload = parser.parse<ITestPayload>(response)
 
       expect(result.name).assertEqual('Boundary')
     })
 
     it('should reject HTTP status below 200', 0, () => {
-      const response: QuecRawResponse = createResponse(199, '{}')
+      const response: IQuecRawResponse = createResponse(199, '{}')
 
       assertNetworkError(
         () => {
-          parser.parse<TestPayload>(response)
+          parser.parse<ITestPayload>(response)
         },
         QuecNetworkErrorType.HTTP_ERROR,
         199
@@ -79,11 +79,11 @@ export default function quecResponseParserTest(): void {
     })
 
     it('should reject HTTP status above 299', 0, () => {
-      const response: QuecRawResponse = createResponse(300, '{}')
+      const response: IQuecRawResponse = createResponse(300, '{}')
 
       assertNetworkError(
         () => {
-          parser.parse<TestPayload>(response)
+          parser.parse<ITestPayload>(response)
         },
         QuecNetworkErrorType.HTTP_ERROR,
         300
@@ -91,14 +91,14 @@ export default function quecResponseParserTest(): void {
     })
 
     it('should preserve business error code and subCode', 0, () => {
-      const response: QuecRawResponse = createResponse(
+      const response: IQuecRawResponse = createResponse(
         200,
         '{"code":5032,"msg":"token invalid","subCode":1001}'
       )
 
       assertNetworkError(
         () => {
-          parser.parse<TestPayload>(response)
+          parser.parse<ITestPayload>(response)
         },
         QuecNetworkErrorType.COMMON,
         5032,
@@ -107,14 +107,14 @@ export default function quecResponseParserTest(): void {
     })
 
     it('should reject null response data', 0, () => {
-      const response: QuecRawResponse = createResponse(
+      const response: IQuecRawResponse = createResponse(
         200,
         '{"code":200,"data":null}'
       )
 
       assertNetworkError(
         () => {
-          parser.parse<TestPayload>(response)
+          parser.parse<ITestPayload>(response)
         },
         QuecNetworkErrorType.DATA_NULL,
         200
@@ -122,11 +122,11 @@ export default function quecResponseParserTest(): void {
     })
 
     it('should reject missing response data', 0, () => {
-      const response: QuecRawResponse = createResponse(200, '{"code":200}')
+      const response: IQuecRawResponse = createResponse(200, '{"code":200}')
 
       assertNetworkError(
         () => {
-          parser.parse<TestPayload>(response)
+          parser.parse<ITestPayload>(response)
         },
         QuecNetworkErrorType.DATA_NULL,
         200
@@ -134,11 +134,11 @@ export default function quecResponseParserTest(): void {
     })
 
     it('should reject invalid JSON', 0, () => {
-      const response: QuecRawResponse = createResponse(200, '{invalid json}')
+      const response: IQuecRawResponse = createResponse(200, '{invalid json}')
 
       assertNetworkError(
         () => {
-          parser.parse<TestPayload>(response)
+          parser.parse<ITestPayload>(response)
         },
         QuecNetworkErrorType.PARSE_ERROR,
         QuecNetworkConstants.UNKNOWN_ERROR_CODE
@@ -146,11 +146,11 @@ export default function quecResponseParserTest(): void {
     })
 
     it('should reject a null JSON response body', 0, () => {
-      const response: QuecRawResponse = createResponse(200, 'null')
+      const response: IQuecRawResponse = createResponse(200, 'null')
 
       assertNetworkError(
         () => {
-          parser.parse<TestPayload>(response)
+          parser.parse<ITestPayload>(response)
         },
         QuecNetworkErrorType.PARSE_ERROR,
         QuecNetworkConstants.UNKNOWN_ERROR_CODE
@@ -158,14 +158,14 @@ export default function quecResponseParserTest(): void {
     })
 
     it('should reject response without a numeric business code', 0, () => {
-      const response: QuecRawResponse = createResponse(
+      const response: IQuecRawResponse = createResponse(
         200,
         '{"code":"200","data":{"name":"InvalidCode"}}'
       )
 
       assertNetworkError(
         () => {
-          parser.parse<TestPayload>(response)
+          parser.parse<ITestPayload>(response)
         },
         QuecNetworkErrorType.PARSE_ERROR,
         QuecNetworkConstants.UNKNOWN_ERROR_CODE
@@ -173,7 +173,7 @@ export default function quecResponseParserTest(): void {
     })
 
     it('should parse successful response without data', 0, () => {
-      const response: QuecRawResponse = createResponse(200, '{"code":200}')
+      const response: IQuecRawResponse = createResponse(200, '{"code":200}')
 
       parser.parseWithoutData(response)
 
@@ -181,7 +181,7 @@ export default function quecResponseParserTest(): void {
     })
 
     it('should reject business error without data', 0, () => {
-      const response: QuecRawResponse = createResponse(
+      const response: IQuecRawResponse = createResponse(
         200,
         '{"code":5106,"msg":"token missing"}'
       )

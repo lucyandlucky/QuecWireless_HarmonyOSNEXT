@@ -1,6 +1,6 @@
 import { HMLifecycleState, HMParamType, HMRouter, HMRouterMgr, IHMLifecycleOwner } from '@hadss/hmrouter'
 import { getWindowInsetsState, WindowInsetsState } from '@quec/basic-ui'
-import { QuecPanelInfo } from '@quec/panel-api'
+import { IQuecPanelInfo } from '@quec/panel-api'
 import { QuecRNController, QuecRNView } from '@quec/rn-container'
 
 import { RN_PAGE_ROUTE } from '../navigation/QuecPanelRoutes'
@@ -10,7 +10,7 @@ import { PanelViewModel } from '../viewmodel/PanelViewModel'
 @ComponentV2
 export struct QuecRNPage {
   @Local private windowInsets: WindowInsetsState = getWindowInsetsState()
-  private info: QuecPanelInfo = HMRouterMgr.getCurrentParam(HMParamType.routeParam) as QuecPanelInfo
+  private info: IQuecPanelInfo = HMRouterMgr.getCurrentParam(HMParamType.routeParam) as IQuecPanelInfo
   private viewModel: PanelViewModel = new PanelViewModel(this.info)
   @Local private pageVisible: boolean = false
   private controller: QuecRNController = new QuecRNController()

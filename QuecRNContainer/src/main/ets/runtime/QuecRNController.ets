@@ -16,18 +16,18 @@ import {
 } from '@rnoh/react-native-openharmony'
 
 import { buildQuecRNComponent } from '../components/QuecRNComponentBuilder'
-import { QuecRNError } from '../model/QuecRNError'
-import { QuecRNBundleSource, QuecRNLoadInfo } from '../model/QuecRNLoadInfo'
+import { IQuecRNError } from '../model/QuecRNError'
+import { QuecRNBundleSource, IQuecRNLoadInfo } from '../model/QuecRNLoadInfo'
 import { QuecMetroJSBundleProvider } from './QuecMetroJSBundleProvider'
 
 const TAG: string = 'QuecRNController'
 
-interface I18nConstants {
+interface II18nConstants {
   isRTL: boolean
 }
 
-interface I18nManager {
-  getConstants(): I18nConstants
+interface II18nManager {
+  getConstants(): II18nConstants
 }
 
 export class QuecRNRenderContext {
@@ -55,20 +55,20 @@ export class QuecRNController {
   private height: number = 0
   private offsetX: number = 0
   private offsetY: number = 0
-  private info: QuecRNLoadInfo | undefined = undefined
+  private info: IQuecRNLoadInfo | undefined = undefined
   private cleanUpCallbacks: (() => void)[] = []
   private unsubscribeReload: (() => void) | undefined = undefined
   private onBack: () => void = () => {
   }
-  private onError: (error: QuecRNError) => void = () => {
+  private onError: (error: IQuecRNError) => void = () => {
   }
   private onReload: () => void = () => {
   }
 
   public load(
-    info: QuecRNLoadInfo,
+    info: IQuecRNLoadInfo,
     onBack: () => void,
-    onError: (error: QuecRNError) => void = () => {
+    onError: (error: IQuecRNError) => void = () => {
     },
     onReload: () => void = () => {
     }
@@ -87,7 +87,7 @@ export class QuecRNController {
   }
 
   private async createRenderContext(
-    info: QuecRNLoadInfo,
+    info: IQuecRNLoadInfo,
     previousInstance?: RNInstanceImpl
   ): Promise<QuecRNRenderContext | undefined> {
     try {
@@ -162,7 +162,7 @@ export class QuecRNController {
     }
   }
 
-  private subscribeToReload(coreContext: RNOHCoreContext, info: QuecRNLoadInfo): void {
+  private subscribeToReload(coreContext: RNOHCoreContext, info: IQuecRNLoadInfo): void {
     if (this.unsubscribeReload !== undefined || !coreContext.isDebugModeEnabled ||
       info.bundleSource !== QuecRNBundleSource.Metro) {
       return
@@ -189,7 +189,7 @@ export class QuecRNController {
     return task
   }
 
-  private async reloadRenderContext(info: QuecRNLoadInfo,
+  private async reloadRenderContext(info: IQuecRNLoadInfo,
     previousLoad: Promise<QuecRNRenderContext | undefined> | undefined): Promise<QuecRNRenderContext | undefined> {
     try {
       await previousLoad
@@ -209,13 +209,13 @@ export class QuecRNController {
   }
 
   private reportInstanceError(
-    info: QuecRNLoadInfo,
+    info: IQuecRNLoadInfo,
     instance: RNInstanceImpl,
     error: RNOHError,
-    onError: (error: QuecRNError) => void
+    onError: (error: IQuecRNError) => void
   ): void {
     const stack = error.getStack()
-    const report: QuecRNError = {
+    const report: IQuecRNError = {
       bundleId: info.bundleId,
       appKey: info.appKey,
       bundlePath: info.bundlePath,
@@ -236,7 +236,7 @@ export class QuecRNController {
 
   private createBundleProvider(
     coreContext: RNOHCoreContext,
-    info: QuecRNLoadInfo,
+    info: IQuecRNLoadInfo,
     instance: RNInstanceImpl
   ): JSBundleProvider {
     if (info.bundleSource === QuecRNBundleSource.File) {
@@ -284,7 +284,7 @@ export class QuecRNController {
         surfaceOffsetX: this.offsetX,
         surfaceOffsetY: this.offsetY,
         pixelRatio: this.uiContext.vp2px(1),
-        isRTL: this.instance.getTurboModule<I18nManager>('I18nManager').getConstants().isRTL
+        isRTL: this.instance.getTurboModule<II18nManager>('I18nManager').getConstants().isRTL
       },
       this.info?.initialProps ?? {}
     )

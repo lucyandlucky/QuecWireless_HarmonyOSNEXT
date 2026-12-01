@@ -1,4 +1,4 @@
-import { QuecDialog, QuecDialogContent, QuecDialogHandle } from '@quec/basic-ui'
+import { QuecDialog, IQuecDialogContent, IQuecDialogHandle } from '@quec/basic-ui'
 import { QLog } from '@quec/log'
 import {
   LogBoxDialog,
@@ -9,19 +9,19 @@ import {
 } from '@rnoh/react-native-openharmony'
 import { RNDevLoadingView } from '@rnoh/react-native-openharmony/src/main/ets/RNOH/RNDevLoadingView'
 
-import { QuecRNError } from '../model/QuecRNError'
-import { QuecRNBundleSource, QuecRNLoadInfo } from '../model/QuecRNLoadInfo'
+import { IQuecRNError } from '../model/QuecRNError'
+import { QuecRNBundleSource, IQuecRNLoadInfo } from '../model/QuecRNLoadInfo'
 import { QuecRNController, QuecRNRenderContext } from '../runtime/QuecRNController'
-import { buildQuecRNErrorDialog, QuecRNErrorDialogData } from './QuecRNErrorDialog'
+import { buildQuecRNErrorDialog, IQuecRNErrorDialogData } from './QuecRNErrorDialog'
 
 @ComponentV2
 export struct QuecRNView {
-  @Require @Param info: QuecRNLoadInfo
+  @Require @Param info: IQuecRNLoadInfo
   @Require @Param controller: QuecRNController
   @Param active: boolean = true
   @Event onBack: () => void = () => {
   }
-  @Event onError: (error: QuecRNError) => void = () => {
+  @Event onError: (error: IQuecRNError) => void = () => {
   }
   @Local private renderContext: QuecRNRenderContext | undefined = undefined
   @Local private failed: boolean = false
@@ -32,7 +32,7 @@ export struct QuecRNView {
   private devLoadingMounted: boolean = false
   private surfaceMounted: boolean = false
   private onSurfaceDetached: (() => void) | undefined = undefined
-  private errorCenterDialog: QuecDialogHandle<QuecRNErrorDialogData> | undefined = undefined
+  private errorCenterDialog: IQuecDialogHandle<IQuecRNErrorDialogData> | undefined = undefined
   private rnLogBoxDialog: CustomDialogController | undefined = undefined
   private logBoxClosed: Promise<void> | undefined = undefined
   private onLogBoxClosed: (() => void) | undefined = undefined
@@ -70,7 +70,7 @@ export struct QuecRNView {
       const context = await this.controller.load(
         this.info,
         () => this.onBack(),
-        (error: QuecRNError) => {
+        (error: IQuecRNError) => {
           if (this.mounted) {
             this.failed = true
             this.showErrorDialog()
@@ -214,10 +214,10 @@ export struct QuecRNView {
       this.errorCenterDialog !== undefined) {
       return
     }
-    const data: QuecRNErrorDialogData = { onBack: () => this.returnFromError() }
+    const data: IQuecRNErrorDialogData = { onBack: () => this.returnFromError() }
     const dialog = QuecDialog.showCenter(
       this.getUIContext(),
-      wrapBuilder<[QuecDialogContent<QuecRNErrorDialogData>]>(buildQuecRNErrorDialog), data, {
+      wrapBuilder<[IQuecDialogContent<IQuecRNErrorDialogData>]>(buildQuecRNErrorDialog), data, {
       maxWidth: 320,
       closeOnMask: false,
       closeOnBack: false,

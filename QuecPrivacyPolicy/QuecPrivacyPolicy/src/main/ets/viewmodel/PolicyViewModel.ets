@@ -1,5 +1,5 @@
-import { PolicyDocument } from '../model/PolicyDocument';
-import { PolicyRouteParams, PolicySource, PolicyType } from '@quec/privacy-policy-api';
+import { IPolicyDocument } from '../model/PolicyDocument';
+import { IPolicyRouteParams, PolicySource, PolicyType } from '@quec/privacy-policy-api';
 import { PolicyRepository } from '../repository/PolicyRepository';
 import { PolicyUiState } from '../state/PolicyUiState';
 
@@ -9,7 +9,7 @@ export class PolicyViewModel {
   private initialized: boolean = false
   private latestType: PolicyType | undefined
 
-  public initialize(params: PolicyRouteParams): void {
+  public initialize(params: IPolicyRouteParams): void {
     if (this.initialized) {
       return
     }
@@ -48,7 +48,7 @@ export class PolicyViewModel {
     this.state.webError = false
     this.state.webLoading = false
     try {
-      const document: PolicyDocument = await this.repository.getLatest(type)
+      const document: IPolicyDocument = await this.repository.getLatest(type)
       this.state.htmlUrl = document.htmlUrl
       this.state.pdfUrl = document.pdfUrl
     } catch (error) {
@@ -62,7 +62,7 @@ export class PolicyViewModel {
     }
   }
 
-  private initDirectUrl(params: PolicyRouteParams): void {
+  private initDirectUrl(params: IPolicyRouteParams): void {
     const url: string = params.url?.trim() ?? ''
     this.state.pdfUrl = params.downloadUrl?.trim() ?? ''
 

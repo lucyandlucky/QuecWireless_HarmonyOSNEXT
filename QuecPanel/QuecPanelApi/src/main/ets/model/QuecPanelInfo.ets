@@ -1,5 +1,5 @@
-import { QuecDeviceModel } from '@quec/device-sdk'
+import { IQuecDeviceModel } from '@quec/device-sdk'
 
-export interface QuecPanelInfo {
-  device: QuecDeviceModel
+export interface IQuecPanelInfo {
+  device: IQuecDeviceModel
 }

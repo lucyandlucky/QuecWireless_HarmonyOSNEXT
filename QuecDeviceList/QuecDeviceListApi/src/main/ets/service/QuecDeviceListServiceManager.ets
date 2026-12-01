@@ -1,6 +1,6 @@
 import { HMRouterMgr } from '@hadss/hmrouter'
 
-import { DEVICE_LIST_SERVICE, QuecDeviceListService } from './QuecDeviceListService'
+import { DEVICE_LIST_SERVICE, IQuecDeviceListService } from './QuecDeviceListService'
 
 export class QuecDeviceListServiceManager {
   private static readonly instance: QuecDeviceListServiceManager = new QuecDeviceListServiceManager()
@@ -13,6 +13,6 @@ export class QuecDeviceListServiceManager {
   }
 
   public getDeviceListBuilder(): WrappedBuilder<[]> | undefined {
-    return HMRouterMgr.getService<QuecDeviceListService>(DEVICE_LIST_SERVICE)?.getDeviceListBuilder()
+    return HMRouterMgr.getService<IQuecDeviceListService>(DEVICE_LIST_SERVICE)?.getDeviceListBuilder()
   }
 }

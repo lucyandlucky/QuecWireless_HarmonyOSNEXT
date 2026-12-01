@@ -1,10 +1,10 @@
 import { HMRouterMgr, HMServiceProvider } from '@hadss/hmrouter'
-import { PANEL_SERVICE, QuecPanelInfo, QuecPanelService } from '@quec/panel-api'
+import { PANEL_SERVICE, IQuecPanelInfo, IQuecPanelService } from '@quec/panel-api'
 import { RN_PAGE_ROUTE } from '../navigation/QuecPanelRoutes'
 
 @HMServiceProvider({ serviceName: PANEL_SERVICE })
-export class QuecPanelServiceImpl implements QuecPanelService {
-  public loadPanel(info: QuecPanelInfo): void {
+export class QuecPanelServiceImpl implements IQuecPanelService {
+  public loadPanel(info: IQuecPanelInfo): void {
     HMRouterMgr.push({ pageUrl: RN_PAGE_ROUTE, param: info })
   }
 }

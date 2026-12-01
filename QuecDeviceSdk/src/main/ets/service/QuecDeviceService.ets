@@ -1,6 +1,6 @@
-import { QuecPaaSListResponse } from '@quec/network-v2'
+import { IQuecPaaSListResponse } from '@quec/network-v2'
 import { QuecDeviceListParamsModel } from '../model/QuecDeviceListParamsModel'
-import { QuecDeviceModel } from '../model/QuecDeviceModel'
+import { IQuecDeviceModel } from '../model/QuecDeviceModel'
 import { QuecDeviceApi } from './QuecDeviceApi'
 
 export class QuecDeviceService {
@@ -8,7 +8,7 @@ export class QuecDeviceService {
 
   public static async getDeviceList(
     params: QuecDeviceListParamsModel = new QuecDeviceListParamsModel()
-  ): Promise<QuecPaaSListResponse<QuecDeviceModel>> {
+  ): Promise<IQuecPaaSListResponse<IQuecDeviceModel>> {
     const response = await QuecDeviceService.api.getDeviceList(params)
 
     for (const device of response.data.list) {

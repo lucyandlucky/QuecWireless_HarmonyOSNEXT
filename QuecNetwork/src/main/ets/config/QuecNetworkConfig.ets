@@ -1,6 +1,6 @@
 import { QuecHeaders } from '../model/QuecRequestOptions'
 
-export interface QuecNetworkConfig {
+export interface IQuecNetworkConfig {
   baseUrl: string
   appId: string
   appVersion: string

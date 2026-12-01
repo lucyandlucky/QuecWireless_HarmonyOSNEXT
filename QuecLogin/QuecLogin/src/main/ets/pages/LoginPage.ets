@@ -2,7 +2,7 @@ import { common } from '@kit.AbilityKit';
 import {
   getWindowInsetsState,
   QuecDialog,
-  QuecDialogHandle,
+  IQuecDialogHandle,
   QuecTitleBar,
   WindowInsetsState
 } from '@quec/basic-ui';
@@ -15,14 +15,14 @@ import { QuecUnderlineTextInput } from '../components/QuecUnderlineTextInput';
 import { LOGIN_ROUTE } from '@quec/login-api';
 import { QuecUserService } from '@quec/user-sdk';
 import { MAIN_ROUTE } from '@quec/main-api';
-import { PolicyRouteParams, PolicySource, PolicyType, PRIVACY_WEBVIEW_ROUTE } from '@quec/privacy-policy-api';
-import { buildLoginPolicyDialog, LoginPolicyDialogData } from '../components/QuecLoginPolicyConfirmDialog';
+import { IPolicyRouteParams, PolicySource, PolicyType, PRIVACY_WEBVIEW_ROUTE } from '@quec/privacy-policy-api';
+import { buildLoginPolicyDialog, ILoginPolicyDialogData } from '../components/QuecLoginPolicyConfirmDialog';
 
 @HMRouter({ pageUrl: LOGIN_ROUTE })
 @ComponentV2
 export struct LoginPage {
   private lifecycleOwner: IHMLifecycleOwner | null = null
-  private policyDialog: QuecDialogHandle<LoginPolicyDialogData> | null = null
+  private policyDialog: IQuecDialogHandle<ILoginPolicyDialogData> | null = null
   private isPageVisible: boolean = false
   private isHandlingPolicy: boolean = false
   @Local private windowInsets: WindowInsetsState = getWindowInsetsState()
@@ -90,7 +90,7 @@ export struct LoginPage {
     if (this.policyDialog !== null || !this.isPageVisible || this.isLoggingIn || this.hasAgreedPolicy) {
       return
     }
-    const data: LoginPolicyDialogData = {
+    const data: ILoginPolicyDialogData = {
       onCancel: () => this.closePolicyDialog(),
       onConfirm: () => {
         this.confirmPolicyAndLogin()
@@ -153,7 +153,7 @@ export struct LoginPage {
       return
     }
     try {
-      const params: PolicyRouteParams = { source: PolicySource.LATEST, type, title }
+      const params: IPolicyRouteParams = { source: PolicySource.LATEST, type, title }
       HMRouterMgr.push({ pageUrl: PRIVACY_WEBVIEW_ROUTE, param: params })
     } catch (error) {
       console.error(`Open login policy failed: ${(error as Error).message}`)

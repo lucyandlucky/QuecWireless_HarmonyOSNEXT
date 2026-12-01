@@ -2,14 +2,14 @@ import webview from '@ohos.web.webview';
 import { QuecTitleBar } from '@quec/basic-ui';
 import { HMLifecycleState, HMParamType, HMRouter, HMRouterMgr, IHMLifecycleOwner } from '@hadss/hmrouter';
 
-import { PolicyRouteParams, PolicySource, PRIVACY_WEBVIEW_ROUTE } from '@quec/privacy-policy-api';
+import { IPolicyRouteParams, PolicySource, PRIVACY_WEBVIEW_ROUTE } from '@quec/privacy-policy-api';
 import { PolicyUiState } from '../state/PolicyUiState';
 import { PolicyViewModel } from '../viewmodel/PolicyViewModel';
 
-function getPolicyRouteParams(): PolicyRouteParams {
+function getPolicyRouteParams(): IPolicyRouteParams {
   const params = HMRouterMgr.getCurrentParam(HMParamType.routeParam)
   if (params) {
-    return params as PolicyRouteParams
+    return params as IPolicyRouteParams
   }
   return {
     source: PolicySource.DIRECT_URL,
@@ -23,7 +23,7 @@ function getPolicyRouteParams(): PolicyRouteParams {
 export struct PolicyWebViewPage {
   private lifecycleOwner: IHMLifecycleOwner | null = null
   private controller: webview.WebviewController = new webview.WebviewController()
-  @Param params: PolicyRouteParams = getPolicyRouteParams()
+  @Param params: IPolicyRouteParams = getPolicyRouteParams()
   private viewModel: PolicyViewModel = new PolicyViewModel()
   @Local state: PolicyUiState = this.viewModel.state
   private handleBack = (): boolean => {

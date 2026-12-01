@@ -1,4 +1,4 @@
-import { QuecDeviceListParamsModel, QuecDeviceModel, QuecDeviceService } from '@quec/device-sdk'
+import { QuecDeviceListParamsModel, IQuecDeviceModel, QuecDeviceService } from '@quec/device-sdk'
 
 import { DeviceListUiState } from '../state/DeviceListUiState'
 
@@ -86,8 +86,8 @@ export class DeviceListViewModel {
     return params
   }
 
-  private mergeDevices(previous: QuecDeviceModel[], incoming: QuecDeviceModel[]): QuecDeviceModel[] {
-    const devices: QuecDeviceModel[] = []
+  private mergeDevices(previous: IQuecDeviceModel[], incoming: IQuecDeviceModel[]): IQuecDeviceModel[] {
+    const devices: IQuecDeviceModel[] = []
     const indexes = new Map<string, number>()
     for (const device of previous.concat(incoming)) {
       const key = DeviceListViewModel.deviceKey(device)
@@ -104,7 +104,7 @@ export class DeviceListViewModel {
     return devices
   }
 
-  public static deviceKey(device: QuecDeviceModel): string {
+  public static deviceKey(device: IQuecDeviceModel): string {
     const pk = device.productKey ?? ''
     const dk = device.deviceKey ?? ''
     return pk.length > 0 && dk.length > 0 ? `${pk.length}:${pk}${dk.length}:${dk}` : ''

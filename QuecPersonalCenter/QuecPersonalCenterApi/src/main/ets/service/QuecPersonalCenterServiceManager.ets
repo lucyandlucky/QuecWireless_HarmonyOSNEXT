@@ -1,6 +1,6 @@
 import { HMRouterMgr } from '@hadss/hmrouter'
 
-import { PERSONAL_CENTER_SERVICE, QuecPersonalCenterService } from './QuecPersonalCenterService'
+import { PERSONAL_CENTER_SERVICE, IQuecPersonalCenterService } from './QuecPersonalCenterService'
 
 export class QuecPersonalCenterServiceManager {
   private static readonly instance: QuecPersonalCenterServiceManager = new QuecPersonalCenterServiceManager()
@@ -13,6 +13,6 @@ export class QuecPersonalCenterServiceManager {
   }
 
   public getPersonalCenterBuilder(): WrappedBuilder<[]> | undefined {
-    return HMRouterMgr.getService<QuecPersonalCenterService>(PERSONAL_CENTER_SERVICE)?.getPageBuilder()
+    return HMRouterMgr.getService<IQuecPersonalCenterService>(PERSONAL_CENTER_SERVICE)?.getPageBuilder()
   }
 }

@@ -1,6 +1,6 @@
 export {
   PRIVACY_WEBVIEW_ROUTE,
-  PolicyRouteParams,
+  IPolicyRouteParams,
   PolicySource,
   PolicyType
 } from './src/main/ets/model/PolicyRoute'

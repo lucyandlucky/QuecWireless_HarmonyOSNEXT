@@ -1,8 +1,8 @@
-import { QuecDeviceModel } from '@quec/device-sdk'
+import { IQuecDeviceModel } from '@quec/device-sdk'
 
 @ObservedV2
 export class DeviceListUiState {
-  @Trace deviceList: QuecDeviceModel[] = []
+  @Trace deviceList: IQuecDeviceModel[] = []
   @Trace loading: boolean = false
   @Trace refreshing: boolean = false
   @Trace loadingMore: boolean = false

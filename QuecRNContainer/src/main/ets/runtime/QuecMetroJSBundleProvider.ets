@@ -8,8 +8,8 @@ import {
 
 import {
   concatMetroChunks,
-  QuecMetroBuildProgress,
-  QuecMetroBundleResult,
+  IQuecMetroBuildProgress,
+  IQuecMetroBundleResult,
   QuecMetroMultipartReader
 } from './QuecMetroMultipartReader'
 
@@ -54,7 +54,7 @@ export class QuecMetroJSBundleProvider extends MetroJSBundleProvider {
     }
   }
 
-  private reportBuild(progress: QuecMetroBuildProgress): void {
+  private reportBuild(progress: IQuecMetroBuildProgress): void {
     const value = typeof progress.percent === 'number' && Number.isFinite(progress.percent) ?
       progress.percent : Math.round(progress.done / progress.total * 100)
     const percent = Math.max(0, Math.min(100, value))
@@ -70,8 +70,8 @@ export class QuecMetroJSBundleProvider extends MetroJSBundleProvider {
     }
   }
 
-  private fetchBundle(): Promise<QuecMetroBundleResult> {
-    return new Promise<QuecMetroBundleResult>((resolve, reject) => {
+  private fetchBundle(): Promise<IQuecMetroBundleResult> {
+    return new Promise<IQuecMetroBundleResult>((resolve, reject) => {
       const request = http.createHttp()
       let reader: QuecMetroMultipartReader | undefined = undefined
       let chunks: Uint8Array[] = []
@@ -106,7 +106,7 @@ export class QuecMetroJSBundleProvider extends MetroJSBundleProvider {
           return
         }
         try {
-          const result: QuecMetroBundleResult = reader !== undefined ? reader.finish() : {
+          const result: IQuecMetroBundleResult = reader !== undefined ? reader.finish() : {
             data: concatMetroChunks(chunks)
           }
           result.statusCode = result.statusCode ?? statusCode
@@ -138,7 +138,7 @@ export class QuecMetroJSBundleProvider extends MetroJSBundleProvider {
               throw new Error('The Metro multipart response has no boundary.')
             }
             reader = new QuecMetroMultipartReader(boundary[1] || boundary[2],
-              (progress: QuecMetroBuildProgress) => this.reportBuild(progress),
+              (progress: IQuecMetroBuildProgress) => this.reportBuild(progress),
               (size: number, length: number) => this.reportDownload(size, length))
             for (const chunk of chunks) {
               reader.append(chunk.buffer.slice(chunk.byteOffset, chunk.byteOffset + chunk.byteLength))

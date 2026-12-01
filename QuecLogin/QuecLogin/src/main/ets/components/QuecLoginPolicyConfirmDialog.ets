@@ -1,15 +1,15 @@
-import { QuecDialogContent } from '@quec/basic-ui';
+import { IQuecDialogContent } from '@quec/basic-ui';
 import { PolicyType } from '@quec/privacy-policy-api';
 import { QuecLoginPolicy } from './QuecLoginPolicy';
 
-export interface LoginPolicyDialogData {
+export interface ILoginPolicyDialogData {
   onCancel: () => void
   onConfirm: () => void
   onOpenPolicy: (type: PolicyType, title: ResourceStr) => void
 }
 
 @Builder
-export function buildLoginPolicyDialog(content: QuecDialogContent<LoginPolicyDialogData>) {
+export function buildLoginPolicyDialog(content: IQuecDialogContent<ILoginPolicyDialogData>) {
   QuecLoginPolicyConfirmDialog({
     onCancel: content.data.onCancel,
     onConfirm: content.data.onConfirm,

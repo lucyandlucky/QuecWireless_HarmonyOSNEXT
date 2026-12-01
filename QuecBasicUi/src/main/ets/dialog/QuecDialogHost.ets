@@ -1,10 +1,10 @@
 import { window } from '@kit.ArkUI'
 import { QuecDialogResolvedOptions } from './QuecDialogConfig'
-import { QuecDialogContent } from './QuecDialogTypes'
+import { IQuecDialogContent } from './QuecDialogTypes'
 
-export interface QuecDialogHostParams<T extends Object> {
-  builder: WrappedBuilder<[QuecDialogContent<T>]>
-  content: QuecDialogContent<T>
+export interface IQuecDialogHostParams<T extends Object> {
+  builder: WrappedBuilder<[IQuecDialogContent<T>]>
+  content: IQuecDialogContent<T>
   options: QuecDialogResolvedOptions
 }
 
@@ -13,7 +13,7 @@ export interface QuecDialogHostParams<T extends Object> {
 struct QuecDialogHost {
   // ComponentContent.update replaces this one object, so the content Builder is
   // invoked by the ArkUI component itself and receives the correct View context.
-  @Param params: QuecDialogHostParams<Object> | undefined = undefined
+  @Param params: IQuecDialogHostParams<Object> | undefined = undefined
   @Local private bottomInset: number = 0
   @Local private keyboardVisible: boolean = false
   private ownerWindow: window.Window | undefined = undefined
@@ -105,8 +105,8 @@ struct QuecDialogHost {
 }
 
 @Builder
-export function buildQuecDialogHost<T extends Object>(params: QuecDialogHostParams<T>) {
+export function buildQuecDialogHost<T extends Object>(params: IQuecDialogHostParams<T>) {
   QuecDialogHost({
-    params: params as Object as QuecDialogHostParams<Object>
+    params: params as Object as IQuecDialogHostParams<Object>
   })
 }

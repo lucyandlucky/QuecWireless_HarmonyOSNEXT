@@ -1,12 +1,12 @@
 import { AxiosError, AxiosRequestConfig, AxiosResponse, FormData, InternalAxiosRequestConfig } from '@ohos/axios'
 import { QLog } from '@quec/log'
-import { QuecInspectorEvent, QuecInspectorReporter } from './QuecInspectorReporter'
+import { IQuecInspectorEvent, QuecInspectorReporter } from './QuecInspectorReporter'
 
 const TAG: string = 'QuecHttpLog'
 const CHUNK_LENGTH: number = 256
 const FRAME_WIDTH: number = 80
 
-interface QuecLogRequestConfig extends AxiosRequestConfig {
+interface IQuecLogRequestConfig extends AxiosRequestConfig {
   quecLogId?: number
   quecLogStartedAt?: number
   quecLogUrl?: string
@@ -46,12 +46,12 @@ export class QuecHttpLog {
     if (config === undefined) {
       return
     }
-    const context: QuecLogRequestConfig = config as QuecLogRequestConfig
+    const context: IQuecLogRequestConfig = config as IQuecLogRequestConfig
     if (context.quecLogId === undefined) {
       return
     }
     const now: number = Date.now()
-    const event: QuecInspectorEvent = {
+    const event: IQuecInspectorEvent = {
       phase,
       id: context.quecLogId,
       time: now,
@@ -164,25 +164,25 @@ export class QuecHttpLog {
   }
 
   private getRequestId(config: InternalAxiosRequestConfig | undefined): number {
-    return config === undefined ? 0 : ((config as QuecLogRequestConfig).quecLogId ?? 0)
+    return config === undefined ? 0 : ((config as IQuecLogRequestConfig).quecLogId ?? 0)
   }
 
   private getDuration(config: InternalAxiosRequestConfig | undefined): string {
     const startedAt: number | undefined = config === undefined ? undefined :
-      (config as QuecLogRequestConfig).quecLogStartedAt
+      (config as IQuecLogRequestConfig).quecLogStartedAt
     return startedAt === undefined ? '' : `, ${Date.now() - startedAt}ms`
   }
 
   private getRequestLine(config: InternalAxiosRequestConfig | undefined): string {
     return config === undefined ? '(request address unavailable)' :
-      ((config as QuecLogRequestConfig).quecLogRequestLine ?? '(request address unavailable)')
+      ((config as IQuecLogRequestConfig).quecLogRequestLine ?? '(request address unavailable)')
   }
 
   private takeRequest(config: InternalAxiosRequestConfig | undefined): string {
     if (config === undefined) {
       return '(request details unavailable)'
     }
-    const context: QuecLogRequestConfig = config as QuecLogRequestConfig
+    const context: IQuecLogRequestConfig = config as IQuecLogRequestConfig
     const request: string = context.quecLogRequest ?? '(request details unavailable)'
     context.quecLogRequest = undefined
     context.quecLogRequestLine = undefined
@@ -205,7 +205,7 @@ export class QuecHttpLog {
   }
 
   public request(config: InternalAxiosRequestConfig, url: string): void {
-    const context: QuecLogRequestConfig = config as QuecLogRequestConfig
+    const context: IQuecLogRequestConfig = config as IQuecLogRequestConfig
     context.quecLogId = ++this.nextId
     context.quecLogStartedAt = Date.now()
     context.quecLogUrl = url

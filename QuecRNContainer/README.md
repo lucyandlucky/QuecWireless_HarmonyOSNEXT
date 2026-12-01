@@ -1,12 +1,12 @@
 # QuecRNContainer
 
-`@quec/rn-container` 提供可嵌入原生页面或 Tab 的 `QuecRNView`、`QuecRNController` 和加载信息类型 `QuecRNLoadInfo`。宿主 Ability 继承 `RNAbility`，并在 entry 配置 RNOH 的 C++ 构建。
+`@quec/rn-container` 提供可嵌入原生页面或 Tab 的 `QuecRNView`、`QuecRNController` 和加载信息类型 `IQuecRNLoadInfo`。宿主 Ability 继承 `RNAbility`，并在 entry 配置 RNOH 的 C++ 构建。
 
 每个容器持有一个 `QuecRNController` 和一个独立 RNInstance，bundle 加载成功后通过 RNSurface 展示。bundleId 用于标识业务，不作为实例缓存键；appKey 必须与 JS 注册名一致。
 
 ## 全屏面板
 
-全屏路由页面 `QuecRNPage` 属于 [QuecPanel](../QuecPanel/README.md)。调用方通过 `@quec/panel-api` 的 `QuecPanelServiceManager` 传入业务参数；进入页面后，由页面持有的 `PanelViewModel` 准备 `QuecRNLoadInfo`，再交给 `QuecRNView` 展示。
+全屏路由页面 `QuecRNPage` 属于 [QuecPanel](../QuecPanel/README.md)。调用方通过 `@quec/panel-api` 的 `QuecPanelServiceManager` 传入业务参数；进入页面后，由页面持有的 `PanelViewModel` 准备 `IQuecRNLoadInfo`，再交给 `QuecRNView` 展示。
 
 `QuecRNContainer` 根据加载信息管理 RN 运行过程；面板输入解析、加载配置和路由页面由 `QuecPanel` 管理。
 
@@ -16,11 +16,11 @@
 
 ```ts
 private rnController: QuecRNController = new QuecRNController()
-private rnInfo: QuecRNLoadInfo = this.createRNInfo()
+private rnInfo: IQuecRNLoadInfo = this.createRNInfo()
 
-private createRNInfo(): QuecRNLoadInfo {
+private createRNInfo(): IQuecRNLoadInfo {
   const initialProps: Record<string, string> = { 'device': JSON.stringify(device) }
-  const info: QuecRNLoadInfo = {
+  const info: IQuecRNLoadInfo = {
     bundleId: 'device-panel',
     appKey: 'QuecRNAPP',
     bundlePath: 'rn/device-panel/bundle.harmony.js',
@@ -55,7 +55,7 @@ QuecRNView({
   controller: this.rnController,
   active: this.pageVisible,
   onBack: () => HMRouterMgr.pop(),
-  onError: (error: QuecRNError) => {
+  onError: (error: IQuecRNError) => {
     // 业务错误处理。
   }
 })
@@ -86,6 +86,6 @@ Debug 的 Metro 容器在顶部展示官方 `RNDevLoadingView`。该组件独立
 
 Metro 模式不显示“面板加载失败”通用弹窗。开发 bundle 的 JS 错误使用 RN LogBox，支持点击错误提示查看完整堆栈；bundle 请求、编译等 RNOH 错误使用 Debug 下的官方 `RNOHErrorDialog`。完整 Reload 会先关闭开发错误界面，再重建实例，避免旧 LogBox Surface 残留。JS 开发错误由 LogBox 接管，不保证经过容器的 `onError` 回调。
 
-使用局域网调试时，将 URL 中的 localhost 替换为电脑局域网 IP，并用 `yarn start --host 0.0.0.0` 启动 Metro；设备和电脑需要能互相访问。Metro 模式下 bundle 和静态图片由开发服务器提供，修改 RN 内容无需重新打包复制到 rawfile。其他页面或 Tab 同样通过各自的 `QuecRNLoadInfo` 指定加载来源和地址。
+使用局域网调试时，将 URL 中的 localhost 替换为电脑局域网 IP，并用 `yarn start --host 0.0.0.0` 启动 Metro；设备和电脑需要能互相访问。Metro 模式下 bundle 和静态图片由开发服务器提供，修改 RN 内容无需重新打包复制到 rawfile。其他页面或 Tab 同样通过各自的 `IQuecRNLoadInfo` 指定加载来源和地址。
 
 本地设备面板 bundle 的打包脚本和资源位于 `QuecPanel`，使用方式见 [QuecPanel](../QuecPanel/README.md)。

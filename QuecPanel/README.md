@@ -1,6 +1,6 @@
 # QuecPanel
 
-`QuecPanelApi`（`@quec/panel-api`）提供面板输入 `QuecPanelInfo` 和服务入口。`QuecPanel`（`@quec/panel`）提供路由页面 `QuecRNPage`、页面 ViewModel 和服务实现；宿主应用依赖实现模块，业务调用方依赖 API 模块。
+`QuecPanelApi`（`@quec/panel-api`）提供面板输入 `IQuecPanelInfo` 和服务入口。`QuecPanel`（`@quec/panel`）提供路由页面 `QuecRNPage`、页面 ViewModel 和服务实现；宿主应用依赖实现模块，业务调用方依赖 API 模块。
 
 ## 打开面板
 
@@ -16,10 +16,10 @@ QuecPanelServiceManager.getInstance().loadPanel({ device: device })
 
 ```text
 业务调用方
-  → QuecPanelServiceManager.loadPanel(QuecPanelInfo)
+  → QuecPanelServiceManager.loadPanel(IQuecPanelInfo)
   → QuecPanelServiceImpl 将业务参数传给 QuecRNPage
   → 页面创建并持有 PanelViewModel
-  → ViewModel 准备 QuecRNLoadInfo
+  → ViewModel 准备 IQuecRNLoadInfo
   → QuecRNView 加载和展示
 ```
 
@@ -27,7 +27,7 @@ QuecPanelServiceManager.getInstance().loadPanel({ device: device })
 
 `QuecRNPage` 使用 `singleton: false`，同一路由可以多次入栈。每个页面实例持有各自的业务参数和 RNInstance；打开面板 B 后，`pop()` 返回面板 A。
 
-当前 `QuecPanelInfo` 保留已有的设备输入，加载现有示例 bundle。业务面板的 `panelId` 输入、云端面板配置、多语言与下载准备后续在本模块扩展。
+当前 `IQuecPanelInfo` 保留已有的设备输入，加载现有示例 bundle。业务面板的 `panelId` 输入、云端面板配置、多语言与下载准备后续在本模块扩展。
 
 ## 本地 bundle 和 Metro
 

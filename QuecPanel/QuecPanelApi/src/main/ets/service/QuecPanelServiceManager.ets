@@ -1,7 +1,7 @@
 import { HMRouterMgr } from '@hadss/hmrouter'
 
-import { QuecPanelInfo } from '../model/QuecPanelInfo'
-import { PANEL_SERVICE, QuecPanelService } from './QuecPanelService'
+import { IQuecPanelInfo } from '../model/QuecPanelInfo'
+import { PANEL_SERVICE, IQuecPanelService } from './QuecPanelService'
 
 export class QuecPanelServiceManager {
   private static readonly instance: QuecPanelServiceManager = new QuecPanelServiceManager()
@@ -13,7 +13,7 @@ export class QuecPanelServiceManager {
     return QuecPanelServiceManager.instance
   }
 
-  public loadPanel(info: QuecPanelInfo): void {
-    HMRouterMgr.getService<QuecPanelService>(PANEL_SERVICE)?.loadPanel(info)
+  public loadPanel(info: IQuecPanelInfo): void {
+    HMRouterMgr.getService<IQuecPanelService>(PANEL_SERVICE)?.loadPanel(info)
   }
 }

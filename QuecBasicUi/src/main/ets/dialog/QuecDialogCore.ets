@@ -1,28 +1,28 @@
 import { ComponentContent, ImmersiveMode, LevelMode, promptAction, UIContext } from '@kit.ArkUI'
 import { BusinessError } from '@kit.BasicServicesKit'
 import { QuecDialogResolvedOptions } from './QuecDialogConfig'
-import { buildQuecDialogHost, QuecDialogHostParams } from './QuecDialogHost'
-import { QuecDialogContent, QuecDialogHandle } from './QuecDialogTypes'
+import { buildQuecDialogHost, IQuecDialogHostParams } from './QuecDialogHost'
+import { IQuecDialogContent, IQuecDialogHandle } from './QuecDialogTypes'
 
 /** A single instance owns its UIContext and native content until close succeeds. */
-export class QuecDialogCore<T extends Object> implements QuecDialogHandle<T> {
+export class QuecDialogCore<T extends Object> implements IQuecDialogHandle<T> {
   readonly ready: Promise<void>
   readonly closed: Promise<void>
   private resolveClosed: () => void = () => {}
-  private componentContent: ComponentContent<QuecDialogHostParams<T>> | undefined = undefined
+  private componentContent: ComponentContent<IQuecDialogHostParams<T>> | undefined = undefined
   private closePromise: Promise<void> | undefined = undefined
   private closeRequested: boolean = false
   private disposed: boolean = false
   private readonly closeContent: () => Promise<void> = () => this.close()
   private readonly uiContext: UIContext
   private readonly ownerComponentId: number | undefined = undefined
-  private readonly builder: WrappedBuilder<[QuecDialogContent<T>]>
+  private readonly builder: WrappedBuilder<[IQuecDialogContent<T>]>
   private data: T
   private readonly options: QuecDialogResolvedOptions
 
   constructor(
     owner: UIContext | BaseCustomComponent,
-    builder: WrappedBuilder<[QuecDialogContent<T>]>,
+    builder: WrappedBuilder<[IQuecDialogContent<T>]>,
     data: T,
     options: QuecDialogResolvedOptions
   ) {
@@ -63,7 +63,7 @@ export class QuecDialogCore<T extends Object> implements QuecDialogHandle<T> {
     return this.closePromise
   }
 
-  private createHostParams(): QuecDialogHostParams<T> {
+  private createHostParams(): IQuecDialogHostParams<T> {
     return {
       builder: this.builder,
       content: { data: this.data, close: this.closeContent },
@@ -81,7 +81,7 @@ export class QuecDialogCore<T extends Object> implements QuecDialogHandle<T> {
       this.clearPageFocusIfNeeded()
       this.componentContent = new ComponentContent(
         this.uiContext,
-        wrapBuilder<[QuecDialogHostParams<T>]>(buildQuecDialogHost),
+        wrapBuilder<[IQuecDialogHostParams<T>]>(buildQuecDialogHost),
         this.createHostParams(),
         { nestingBuilderSupported: true }
       )

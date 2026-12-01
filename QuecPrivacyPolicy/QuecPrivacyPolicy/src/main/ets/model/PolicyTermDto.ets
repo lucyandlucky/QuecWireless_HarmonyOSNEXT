@@ -1,4 +1,4 @@
-export interface PolicyTermDto {
+export interface IPolicyTermDto {
   updateRemark?: string | null
   htmlCnFileUrl?: string | null
   htmlEnFileUrl?: string | null

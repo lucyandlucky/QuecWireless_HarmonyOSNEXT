@@ -1,5 +1,5 @@
 import window from '@ohos.window'
-import { QuecDialogContent } from '@quec/basic-ui'
+import { IQuecDialogContent } from '@quec/basic-ui'
 import { PolicyType } from '@quec/privacy-policy-api'
 
 export class AgreementDialogData {
@@ -10,7 +10,7 @@ export class AgreementDialogData {
 }
 
 @Builder
-export function buildAgreementDialog(content: QuecDialogContent<AgreementDialogData>) {
+export function buildAgreementDialog(content: IQuecDialogContent<AgreementDialogData>) {
   AgreementDialog({
     onAgree: content.data.onAgree,
     onCancel: content.data.onCancel,

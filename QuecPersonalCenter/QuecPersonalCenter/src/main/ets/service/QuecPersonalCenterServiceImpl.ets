@@ -1,10 +1,10 @@
 import { HMServiceProvider } from '@hadss/hmrouter'
-import { PERSONAL_CENTER_SERVICE, QuecPersonalCenterService } from '@quec/personal-center-api'
+import { PERSONAL_CENTER_SERVICE, IQuecPersonalCenterService } from '@quec/personal-center-api'
 
 import { personalCenterBuilder } from '../builders/PersonalCenterBuilder'
 
 @HMServiceProvider({ serviceName: PERSONAL_CENTER_SERVICE })
-export class QuecPersonalCenterServiceImpl implements QuecPersonalCenterService {
+export class QuecPersonalCenterServiceImpl implements IQuecPersonalCenterService {
   getPageBuilder(): WrappedBuilder<[]> {
     return wrapBuilder(personalCenterBuilder)
   }

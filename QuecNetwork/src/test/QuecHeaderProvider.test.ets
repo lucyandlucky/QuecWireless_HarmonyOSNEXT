@@ -1,13 +1,13 @@
 import { describe, expect, it } from '@ohos/hypium';
 
-import { QuecNetworkConfig } from '../main/ets/config/QuecNetworkConfig';
+import { IQuecNetworkConfig } from '../main/ets/config/QuecNetworkConfig';
 import { QuecNetworkConstants } from '../main/ets/constants/QuecNetworkConstants';
 import { QuecHeaderProvider } from '../main/ets/header/QuecHeaderProvider';
 import { QuecHeaders } from '../main/ets/model/QuecRequestOptions';
 
 const uuid: string = '123e4567-e89b-42d3-a456-426614174000'
 
-function createConfig(defaultHeaders?: QuecHeaders): QuecNetworkConfig {
+function createConfig(defaultHeaders?: QuecHeaders): IQuecNetworkConfig {
   return {
     baseUrl: 'https://example.com',
     appId: '271',
@@ -19,7 +19,7 @@ function createConfig(defaultHeaders?: QuecHeaders): QuecNetworkConfig {
   }
 }
 
-function createProvider(config: QuecNetworkConfig, token: string = ''): QuecHeaderProvider {
+function createProvider(config: IQuecNetworkConfig, token: string = ''): QuecHeaderProvider {
   return new QuecHeaderProvider(config, () => uuid, () => token)
 }
 

@@ -1,14 +1,14 @@
-export interface QuecTokenInfo {
+export interface IQuecTokenInfo {
   token: string
   expirationTime: number
 }
 
-export interface QuecLoginTokenData {
-  accessToken: QuecTokenInfo
-  refreshToken: QuecTokenInfo
+export interface IQuecLoginTokenData {
+  accessToken: IQuecTokenInfo
+  refreshToken: IQuecTokenInfo
 }
 
-export interface QuecUserModel {
+export interface IQuecUserModel {
   nikeName?: string | null
   phone?: string | null
   registerTime?: string | null

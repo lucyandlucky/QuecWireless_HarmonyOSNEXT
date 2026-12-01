@@ -1,31 +1,31 @@
-import { QuecNetworkConfig } from '../config/QuecNetworkConfig';
+import { IQuecNetworkConfig } from '../config/QuecNetworkConfig';
 import { QuecNetworkConstants } from '../constants/QuecNetworkConstants';
 import { QuecNetworkError, QuecNetworkErrorType } from '../error/QuecNetworkError';
 import { QuecHeaderProvider } from '../header/QuecHeaderProvider';
-import { QuecRawResponse } from '../model/QuecRawResponse';
+import { IQuecRawResponse } from '../model/QuecRawResponse';
 import { QuecRequestMethod } from '../model/QuecRequestMethod';
-import { QuecRequestBody, QuecRequestOptions } from '../model/QuecRequestOptions';
+import { QuecRequestBody, IQuecRequestOptions } from '../model/QuecRequestOptions';
 import { QuecResponseParser } from '../parser/QuecResponseParser';
 import { QuecHttpTransport } from '../transport/QuecHttpTransport';
 
 export class QuecHttpClient {
-  private readonly config: QuecNetworkConfig
+  private readonly config: IQuecNetworkConfig
   private readonly transport: QuecHttpTransport
   private readonly parser: QuecResponseParser
   private readonly headerProvider: QuecHeaderProvider
 
-  constructor(config: QuecNetworkConfig) {
+  constructor(config: IQuecNetworkConfig) {
     this.config = config
     this.transport = new QuecHttpTransport()
     this.parser = new QuecResponseParser()
     this.headerProvider = new QuecHeaderProvider(config)
   }
 
-  public async get<T>(url: string, options?: QuecRequestOptions) {
+  public async get<T>(url: string, options?: IQuecRequestOptions) {
     return this.request<T>(url, QuecRequestMethod.GET, undefined, options)
   }
 
-  public async delete(url: string, body?: QuecRequestBody, options?: QuecRequestOptions) {
+  public async delete(url: string, body?: QuecRequestBody, options?: IQuecRequestOptions) {
     return this.requestWithoutData(
       url,
       QuecRequestMethod.DELETE,
@@ -34,7 +34,7 @@ export class QuecHttpClient {
     )
   }
 
-  public async post<T>(url: string, body?: QuecRequestBody, options?: QuecRequestOptions) {
+  public async post<T>(url: string, body?: QuecRequestBody, options?: IQuecRequestOptions) {
     return this.request<T>(url, QuecRequestMethod.POST, body, options)
   }
 
@@ -42,8 +42,8 @@ export class QuecHttpClient {
     url: string,
     method: QuecRequestMethod,
     body?: QuecRequestBody,
-    options?: QuecRequestOptions
-  ): Promise<QuecRawResponse> {
+    options?: IQuecRequestOptions
+  ): Promise<IQuecRawResponse> {
     return this.transport.request(
       this.resolveUrl(url),
       method,
@@ -56,9 +56,9 @@ export class QuecHttpClient {
     url: string,
     method: QuecRequestMethod,
     body?: QuecRequestBody,
-    options?: QuecRequestOptions
+    options?: IQuecRequestOptions
   ): Promise<void> {
-    const response: QuecRawResponse = await this.requestRaw(url, method, body, options)
+    const response: IQuecRawResponse = await this.requestRaw(url, method, body, options)
     this.parser.parseWithoutData(response)
   }
 
@@ -66,9 +66,9 @@ export class QuecHttpClient {
     url: string,
     method: QuecRequestMethod,
     body?: QuecRequestBody,
-    options?: QuecRequestOptions
+    options?: IQuecRequestOptions
   ): Promise<T> {
-    const response: QuecRawResponse = await this.requestRaw(url, method, body, options)
+    const response: IQuecRawResponse = await this.requestRaw(url, method, body, options)
     return this.parser.parse<T>(response)
   }
 
@@ -103,7 +103,7 @@ export class QuecHttpClient {
     return `${normalizedBaseUrl}${normalizedPath}`
   }
 
-  private mergeOptions(options?: QuecRequestOptions): QuecRequestOptions {
+  private mergeOptions(options?: IQuecRequestOptions): IQuecRequestOptions {
     return {
       headers: this.headerProvider.createHeaders(options?.headers),
       queryParams: options?.queryParams,

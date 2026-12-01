@@ -8,7 +8,7 @@ export type QuecFormBody = Record<string, string>
 
 export type QuecRequestBody = string | Object | ArrayBuffer
 
-export interface QuecRequestOptions {
+export interface IQuecRequestOptions {
   headers?: QuecHeaders
   queryParams?: QuecQueryParams | string
   formBody?: QuecFormBody

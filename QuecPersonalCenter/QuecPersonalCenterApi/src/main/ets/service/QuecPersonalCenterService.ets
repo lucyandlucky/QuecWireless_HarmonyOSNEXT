@@ -1,5 +1,5 @@
 export const PERSONAL_CENTER_SERVICE: string = 'quec.tab.personal_center'
 
-export interface QuecPersonalCenterService {
+export interface IQuecPersonalCenterService {
   getPageBuilder(): WrappedBuilder<[]>
 }

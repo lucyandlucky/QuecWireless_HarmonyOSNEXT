@@ -1,5 +1,5 @@
 import { util } from '@kit.ArkTS';
-import { QuecNetworkConfig } from '../config/QuecNetworkConfig';
+import { IQuecNetworkConfig } from '../config/QuecNetworkConfig';
 import { QuecNetworkConstants } from '../constants/QuecNetworkConstants';
 import { QuecHeaders } from '../model/QuecRequestOptions';
 import { QuecTokenManager } from '../token/QuecTokenManager';
@@ -13,12 +13,12 @@ function getStorageAccessToken(): string {
 }
 
 export class QuecHeaderProvider {
-  private readonly config: QuecNetworkConfig
+  private readonly config: IQuecNetworkConfig
   private readonly uuidProvider: () => string
   private readonly tokenProvider: () => string
 
   constructor(
-    config: QuecNetworkConfig,
+    config: IQuecNetworkConfig,
     uuidProvider: () => string = generateUuid,
     tokenProvider: () => string = getStorageAccessToken
   ) {

@@ -1,4 +1,4 @@
-export interface QuecRawResponse {
+export interface IQuecRawResponse {
   statusCode: number
   body: string
   headers: Object

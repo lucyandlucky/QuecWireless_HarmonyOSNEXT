@@ -1,7 +1,7 @@
-import { QuecPanelInfo } from '../model/QuecPanelInfo'
+import { IQuecPanelInfo } from '../model/QuecPanelInfo'
 
 export const PANEL_SERVICE: string = 'quec.panel'
 
-export interface QuecPanelService {
-  loadPanel(info: QuecPanelInfo): void
+export interface IQuecPanelService {
+  loadPanel(info: IQuecPanelInfo): void
 }

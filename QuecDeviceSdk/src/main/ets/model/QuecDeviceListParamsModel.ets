@@ -1,6 +1,6 @@
-import { QuecRequestParams } from '@quec/network-v2'
+import { IQuecRequestParams } from '@quec/network-v2'
 
-export class QuecDeviceListParamsModel implements QuecRequestParams {
+export class QuecDeviceListParamsModel implements IQuecRequestParams {
   page: number = 1
   pageSize: number = 10
   isAssociation: boolean = false

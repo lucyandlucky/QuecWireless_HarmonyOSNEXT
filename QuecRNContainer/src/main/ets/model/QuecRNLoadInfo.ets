@@ -4,7 +4,7 @@ export enum QuecRNBundleSource {
   Metro
 }
 
-export interface QuecRNLoadInfo {
+export interface IQuecRNLoadInfo {
   bundleId: string
   appKey: string
   bundlePath: string

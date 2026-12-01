@@ -1,12 +1,12 @@
 import { AxiosResponse } from '@ohos/axios'
 import { QuecBusinessError } from '../error/QuecBusinessError'
-import { QuecApiResponse } from '../model/QuecApiResponse'
-import { QuecAxiosRequestConfig } from '../model/QuecRequestConfig'
+import { IQuecApiResponse } from '../model/QuecApiResponse'
+import { IQuecAxiosRequestConfig } from '../model/QuecRequestConfig'
 import { QuecResponseInterceptor } from './QuecResponseInterceptor'
 
 export class QuecResponseDataInterceptor extends QuecResponseInterceptor {
   public handler(response: AxiosResponse): AxiosResponse {
-    if ((response.config as QuecAxiosRequestConfig).quecRawResponse === true) {
+    if ((response.config as IQuecAxiosRequestConfig).quecRawResponse === true) {
       return response
     }
     const payload: Object = response.data as Object
@@ -15,7 +15,7 @@ export class QuecResponseDataInterceptor extends QuecResponseInterceptor {
       throw new Error('Response is not a Quec API response')
     }
 
-    const envelope: QuecApiResponse<Object> = payload as QuecApiResponse<Object>
+    const envelope: IQuecApiResponse<Object> = payload as IQuecApiResponse<Object>
     if (typeof envelope.code !== 'number') {
       throw new Error('Response code is missing or invalid')
     }

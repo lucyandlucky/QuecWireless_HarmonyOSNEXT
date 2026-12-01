@@ -13,25 +13,25 @@ import { QuecRequestTokenInterceptor } from '../interceptor/QuecRequestTokenInte
 import { QuecResponseDataInterceptor } from '../interceptor/QuecResponseDataInterceptor'
 import { IQuecResponseInterceptor } from '../interceptor/QuecResponseInterceptor'
 import { QuecResponseLogInterceptor } from '../interceptor/QuecResponseLogInterceptor'
-import { QuecAxiosRequestConfig, QuecFormBody } from '../model/QuecRequestConfig'
+import { IQuecAxiosRequestConfig, QuecFormBody } from '../model/QuecRequestConfig'
 
 /** 与 axios helpers/isAbsoluteURL.js 的判断一致：scheme:// 或 // 开头 */
 const ABSOLUTE_URL: RegExp = /^([a-z][a-z\d+\-.]*:)?\/\//i
 
 // ArkTS accepts inline {} through declared interfaces; populated objects need concrete caller types.
-export interface QuecRequestParams {}
-export interface QuecRequestBody {}
+export interface IQuecRequestParams {}
+export interface IQuecRequestBody {}
 
-export interface QuecRequestOptions {
+export interface IQuecRequestOptions {
   url: string
-  params?: QuecRequestParams
-  body?: QuecRequestBody | string | ArrayBuffer
+  params?: IQuecRequestParams
+  body?: IQuecRequestBody | string | ArrayBuffer
   formBody?: QuecFormBody
   headers?: AxiosHeaders
   timeout?: number
 }
 
-export interface QuecRawRequestOptions extends QuecRequestOptions {
+export interface IQuecRawRequestOptions extends IQuecRequestOptions {
   method: 'GET' | 'POST' | 'PUT' | 'DELETE'
 }
 
@@ -81,7 +81,7 @@ export class QuecNetworkV2 {
     )
   }
 
-  private createRequestConfig(method: string, options: QuecRequestOptions): QuecAxiosRequestConfig {
+  private createRequestConfig(method: string, options: IQuecRequestOptions): IQuecAxiosRequestConfig {
     if (options.body !== undefined && options.formBody !== undefined) {
       throw new Error('Specify either body or formBody')
     }
@@ -97,7 +97,7 @@ export class QuecNetworkV2 {
     }
   }
 
-  private async request<T>(method: string, options: QuecRequestOptions): Promise<T> {
+  private async request<T>(method: string, options: IQuecRequestOptions): Promise<T> {
     const response: AxiosResponse<T> = await this.client.request<T>(
       this.createRequestConfig(method, options)
     )
@@ -122,24 +122,24 @@ export class QuecNetworkV2 {
     return client
   }
 
-  public get<T = Object>(options: QuecRequestOptions): Promise<T> {
+  public get<T = Object>(options: IQuecRequestOptions): Promise<T> {
     return this.request<T>('GET', options)
   }
 
-  public post<T = Object>(options: QuecRequestOptions): Promise<T> {
+  public post<T = Object>(options: IQuecRequestOptions): Promise<T> {
     return this.request<T>('POST', options)
   }
 
-  public put<T = Object>(options: QuecRequestOptions): Promise<T> {
+  public put<T = Object>(options: IQuecRequestOptions): Promise<T> {
     return this.request<T>('PUT', options)
   }
 
-  public delete<T = Object>(options: QuecRequestOptions): Promise<T> {
+  public delete<T = Object>(options: IQuecRequestOptions): Promise<T> {
     return this.request<T>('DELETE', options)
   }
 
-  public requestRaw<T = Object>(options: QuecRawRequestOptions): Promise<AxiosResponse<T>> {
-    const config: QuecAxiosRequestConfig = this.createRequestConfig(options.method, options)
+  public requestRaw<T = Object>(options: IQuecRawRequestOptions): Promise<AxiosResponse<T>> {
+    const config: IQuecAxiosRequestConfig = this.createRequestConfig(options.method, options)
     config.quecRawResponse = true
     return this.client.request<T>(config)
   }

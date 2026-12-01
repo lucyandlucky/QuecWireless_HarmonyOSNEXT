@@ -3,14 +3,14 @@
 `QuecDialog` provides center and bottom dialog shells. Pass the hosting component (`this`) to attach the dialog to its page. Passing a `UIContext` opens it at the window level by default. Set `levelUniqueId` to anchor it to a specific `FrameNode`.
 
 ```typescript
-import { QuecDialog, QuecDialogContent, QuecDialogHandle } from '@quec/basic-ui'
+import { QuecDialog, IQuecDialogContent, IQuecDialogHandle } from '@quec/basic-ui'
 
 class DialogData {
   message: string = ''
 }
 
 @Builder
-function buildContent(content: QuecDialogContent<DialogData>) {
+function buildContent(content: IQuecDialogContent<DialogData>) {
   Column({ space: 24 }) {
     Text(content.data.message)
     Button('关闭')
@@ -23,7 +23,7 @@ function buildContent(content: QuecDialogContent<DialogData>) {
 }
 
 // Inside a page method:
-const handle: QuecDialogHandle<DialogData> = QuecDialog.showCenter(
+const handle: IQuecDialogHandle<DialogData> = QuecDialog.showCenter(
   this,
   wrapBuilder(buildContent),
   { message: '内容由页面编写' },

@@ -1,7 +1,7 @@
 import { http } from '@kit.NetworkKit';
-import { QuecRawResponse } from '../model/QuecRawResponse';
+import { IQuecRawResponse } from '../model/QuecRawResponse';
 import { QuecRequestMethod } from '../model/QuecRequestMethod';
-import { QuecFormBody, QuecHeaders, QuecRequestBody, QuecRequestOptions } from '../model/QuecRequestOptions';
+import { QuecFormBody, QuecHeaders, QuecRequestBody, IQuecRequestOptions } from '../model/QuecRequestOptions';
 import { QuecNetworkConstants } from '../constants/QuecNetworkConstants';
 import { QuecNetworkError, QuecNetworkErrorType } from '../error/QuecNetworkError';
 
@@ -26,7 +26,7 @@ export class QuecHttpTransport {
       .join('&')
   }
 
-  private createHeader(options?: QuecRequestOptions): QuecHeaders {
+  private createHeader(options?: IQuecRequestOptions): QuecHeaders {
     const headers: QuecHeaders = {}
     headers[QuecNetworkConstants.HEADER_CONTENT_TYPE] = QuecNetworkConstants.CONTENT_TYPE_JSON
     const customHeaders: QuecHeaders | undefined = options?.headers
@@ -44,7 +44,7 @@ export class QuecHttpTransport {
   private createOptions(
     method: QuecRequestMethod,
     body?: QuecRequestBody,
-    options?: QuecRequestOptions
+    options?: IQuecRequestOptions
   ): http.HttpRequestOptions {
     if (body !== undefined && options?.formBody !== undefined) {
       throw new QuecNetworkError(QuecNetworkErrorType.REQUEST_ILLEGAL, -1, 'body and formBody cannot be use together')
@@ -77,8 +77,8 @@ export class QuecHttpTransport {
     url: string,
     method: QuecRequestMethod,
     body?: QuecRequestBody,
-    options?: QuecRequestOptions
-  ): Promise<QuecRawResponse> {
+    options?: IQuecRequestOptions
+  ): Promise<IQuecRawResponse> {
     const task: http.HttpRequest = http.createHttp()
     try {
       const response: http.HttpResponse = await task.request(

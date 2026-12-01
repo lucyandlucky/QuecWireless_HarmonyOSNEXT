@@ -1,11 +1,11 @@
-import { QuecDialogContent } from '@quec/basic-ui'
+import { IQuecDialogContent } from '@quec/basic-ui'
 
-export interface QuecRNErrorDialogData {
+export interface IQuecRNErrorDialogData {
   onBack: () => void
 }
 
 @Builder
-export function buildQuecRNErrorDialog(content: QuecDialogContent<QuecRNErrorDialogData>) {
+export function buildQuecRNErrorDialog(content: IQuecDialogContent<IQuecRNErrorDialogData>) {
   Column({ space: 24 }) {
     Text('面板加载失败')
       .fontSize(17)

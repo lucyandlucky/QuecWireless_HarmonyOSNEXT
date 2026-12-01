@@ -1,15 +1,15 @@
 import { i18n } from '@kit.LocalizationKit';
-import { PolicyDocument } from '../model/PolicyDocument';
+import { IPolicyDocument } from '../model/PolicyDocument';
 import { PolicyType } from '@quec/privacy-policy-api';
-import { PolicyTermDto } from '../model/PolicyTermDto';
-import { PolicyApi, PolicyDataSource } from '../service/PolicyApi';
+import { IPolicyTermDto } from '../model/PolicyTermDto';
+import { PolicyApi, IPolicyDataSource } from '../service/PolicyApi';
 
 function getCurrentLanguage(): string {
   return i18n.System.getSystemLanguage()
 }
 
 export class PolicyRepository {
-  private readonly api: PolicyDataSource
+  private readonly api: IPolicyDataSource
   private readonly languageProvider: () => string
 
   constructor() {
@@ -21,8 +21,8 @@ export class PolicyRepository {
     return value?.trim() ?? ''
   }
 
-  public async getLatest(type: PolicyType): Promise<PolicyDocument> {
-    const term: PolicyTermDto = await this.api.getLatest(type)
+  public async getLatest(type: PolicyType): Promise<IPolicyDocument> {
+    const term: IPolicyTermDto = await this.api.getLatest(type)
 
     const language: string = this.languageProvider().toLowerCase()
     const isChinese: boolean = language.startsWith('zh')

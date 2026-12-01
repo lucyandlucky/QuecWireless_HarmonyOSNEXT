@@ -1,4 +1,4 @@
-export interface QuecRNError {
+export interface IQuecRNError {
   bundleId: string
   appKey: string
   bundlePath: string

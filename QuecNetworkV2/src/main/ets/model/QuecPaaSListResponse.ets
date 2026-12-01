@@ -1,6 +1,6 @@
-import { QuecPaaSResponse } from './QuecPaaSResponse'
+import { IQuecPaaSResponse } from './QuecPaaSResponse'
 
-export interface QuecPaaSPageData<T> {
+export interface IQuecPaaSPageData<T> {
   total: number
   list: T[]
   pageNum: number
@@ -21,4 +21,4 @@ export interface QuecPaaSPageData<T> {
   navigateLastPage: number
 }
 
-export interface QuecPaaSListResponse<T> extends QuecPaaSResponse<QuecPaaSPageData<T>> {}
+export interface IQuecPaaSListResponse<T> extends IQuecPaaSResponse<IQuecPaaSPageData<T>> {}

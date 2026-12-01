@@ -1,12 +1,12 @@
 import { util } from '@kit.ArkTS'
 
-export interface QuecMetroBuildProgress {
+export interface IQuecMetroBuildProgress {
   done: number
   total: number
   percent?: number
 }
 
-export interface QuecMetroBundleResult {
+export interface IQuecMetroBundleResult {
   data: ArrayBuffer
   statusCode?: number
 }
@@ -67,11 +67,11 @@ export class QuecMetroMultipartReader {
   private received: number = 0
   private total: number = 0
   private downloading: boolean = false
-  private result: QuecMetroBundleResult | undefined = undefined
-  private onBuild: (progress: QuecMetroBuildProgress) => void
+  private result: IQuecMetroBundleResult | undefined = undefined
+  private onBuild: (progress: IQuecMetroBuildProgress) => void
   private onDownload: (received: number, total: number) => void
 
-  constructor(boundary: string, onBuild: (progress: QuecMetroBuildProgress) => void,
+  constructor(boundary: string, onBuild: (progress: IQuecMetroBuildProgress) => void,
     onDownload: (received: number, total: number) => void) {
     this.firstBoundary = asciiBytes(`--${boundary}\r\n`)
     this.boundary = asciiBytes(`\r\n--${boundary}`)
@@ -91,7 +91,7 @@ export class QuecMetroMultipartReader {
     }
   }
 
-  public finish(): QuecMetroBundleResult {
+  public finish(): IQuecMetroBundleResult {
     if (this.state !== MultipartState.End || this.result === undefined) {
       throw new Error('The Metro multipart response ended before the bundle was complete.')
     }
@@ -204,9 +204,9 @@ export class QuecMetroMultipartReader {
     if (!(this.headers.get('content-type') ?? '').toLowerCase().includes('application/json')) {
       return
     }
-    let progress: QuecMetroBuildProgress
+    let progress: IQuecMetroBuildProgress
     try {
-      progress = JSON.parse(util.TextDecoder.create().decodeToString(new Uint8Array(data))) as QuecMetroBuildProgress
+      progress = JSON.parse(util.TextDecoder.create().decodeToString(new Uint8Array(data))) as IQuecMetroBuildProgress
     } catch (error) {
       return
     }

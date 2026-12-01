@@ -5,7 +5,7 @@ const DOMAIN: number = 0x514C
 const TAG: string = 'QuecInspector'
 const CHUNK_LENGTH: number = 320
 
-export interface QuecInspectorEvent {
+export interface IQuecInspectorEvent {
   phase: 'request' | 'response' | 'error'
   bundleName?: string
   id: number
@@ -52,7 +52,7 @@ export class QuecInspectorReporter {
     this.writer = writer
   }
 
-  public emit(event: QuecInspectorEvent): void {
+  public emit(event: IQuecInspectorEvent): void {
     const bundleName: string = this.getBundleName()
     if (bundleName.length > 0) {
       event.bundleName = bundleName

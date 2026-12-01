@@ -1,4 +1,4 @@
-export interface PolicyDocument {
+export interface IPolicyDocument {
   htmlUrl: string
   pdfUrl: string
 }
