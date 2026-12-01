@@ -23,7 +23,6 @@ import { buildLoginPolicyDialog, ILoginPolicyDialogData } from '../components/Qu
 export struct LoginPage {
   private lifecycleOwner: IHMLifecycleOwner | null = null
   private policyDialog: IQuecDialogHandle<ILoginPolicyDialogData> | null = null
-  private isPageVisible: boolean = false
   private isHandlingPolicy: boolean = false
   @Local private windowInsets: WindowInsetsState = getWindowInsetsState()
   @Local private isLoggingIn: boolean = false
@@ -36,33 +35,14 @@ export struct LoginPage {
   }
 
   aboutToAppear(): void {
-    this.isPageVisible = true
     this.lifecycleOwner = HMRouterMgr.getCurrentLifecycleOwner()
-    this.lifecycleOwner?.addObserver(HMLifecycleState.onShown, this.onPageShown)
-    this.lifecycleOwner?.addObserver(HMLifecycleState.onHidden, this.onPageHidden)
-    this.lifecycleOwner?.addObserver(
-      HMLifecycleState.onBackPressed,
-      this.onPageBackPressed
-    )
+    this.lifecycleOwner?.addObserver(HMLifecycleState.onBackPressed, this.onPageBackPressed)
   }
 
   aboutToDisappear(): void {
-    this.isPageVisible = false
-    this.lifecycleOwner?.removeObserver(HMLifecycleState.onShown, this.onPageShown)
-    this.lifecycleOwner?.removeObserver(HMLifecycleState.onHidden, this.onPageHidden)
-    this.lifecycleOwner?.removeObserver(
-      HMLifecycleState.onBackPressed,
-      this.onPageBackPressed
-    )
+    this.lifecycleOwner?.removeObserver(HMLifecycleState.onBackPressed, this.onPageBackPressed)
     this.closePolicyDialog()
     this.lifecycleOwner = null
-  }
-
-  private onPageShown = (): void => {
-    this.isPageVisible = true
-  }
-  private onPageHidden = (): void => {
-    this.isPageVisible = false
   }
 
   @Computed
@@ -87,7 +67,7 @@ export struct LoginPage {
   }
 
   private showPolicyDialog(): void {
-    if (this.policyDialog !== null || !this.isPageVisible || this.isLoggingIn || this.hasAgreedPolicy) {
+    if (this.policyDialog !== null || this.isLoggingIn || this.hasAgreedPolicy) {
       return
     }
     const data: ILoginPolicyDialogData = {
@@ -141,7 +121,7 @@ export struct LoginPage {
   }
 
   private confirmPolicyAndLogin(): void {
-    if (this.policyDialog === null || this.isHandlingPolicy || !this.isPageVisible || !this.loginVerify) {
+    if (this.policyDialog === null || this.isHandlingPolicy || !this.loginVerify) {
       return
     }
     this.hasAgreedPolicy = true
@@ -149,7 +129,7 @@ export struct LoginPage {
   }
 
   private openPolicy(type: PolicyType, title: ResourceStr): void {
-    if (!this.isPageVisible || this.isLoggingIn || this.isHandlingPolicy) {
+    if (this.isLoggingIn || this.isHandlingPolicy) {
       return
     }
     try {
@@ -161,7 +141,7 @@ export struct LoginPage {
   }
 
   private async login(): Promise<void> {
-    if (!this.isPageVisible || !this.loginVerify || !this.hasAgreedPolicy) {
+    if (!this.loginVerify || !this.hasAgreedPolicy) {
       return
     }
     this.isLoggingIn = true
@@ -172,15 +152,11 @@ export struct LoginPage {
       } else {
         await QuecUserService.loginByPhone(account, this.password, '86')
       }
-      if (this.isPageVisible) {
-        HMRouterMgr.replace({ pageUrl: MAIN_ROUTE })
-      }
+      HMRouterMgr.replace({ pageUrl: MAIN_ROUTE })
     } catch (error) {
-      if (this.isPageVisible) {
-        this.getUIContext().getPromptAction().showToast({
-          message: (error as Error).message
-        })
-      }
+      this.getUIContext().getPromptAction().showToast({
+        message: (error as Error).message
+      })
     } finally {
       this.isLoggingIn = false
     }
