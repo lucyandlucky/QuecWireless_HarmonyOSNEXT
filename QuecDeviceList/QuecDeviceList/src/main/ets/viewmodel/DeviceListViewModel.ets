@@ -1,6 +1,6 @@
 import { QuecDeviceListParamsModel, IQuecDeviceModel, QuecDeviceService } from '@quec/device-sdk'
 
-import { DeviceListUiState } from '../state/DeviceListUiState'
+import { DeviceListUiState } from './DeviceListUiState'
 
 const PAGE_SIZE: number = 20
 

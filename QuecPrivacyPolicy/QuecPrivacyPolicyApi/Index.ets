@@ -3,4 +3,4 @@ export {
   IPolicyRouteParams,
   PolicySource,
   PolicyType
-} from './src/main/ets/model/PolicyRoute'
+} from './src/main/ets/navigation/PolicyRoute'

@@ -3,9 +3,9 @@ import { getWindowInsetsState, QuecTitleBar, WindowInsetsState } from '@quec/bas
 import { LOGIN_ROUTE } from '@quec/login-api'
 import { PERSONAL_CENTER_SETTINGS_ROUTE } from '@quec/personal-center-api'
 
-import { PersonalCenterSettingsRow } from '../components/PersonalCenterSettingsRow'
+import { PersonalCenterSettingsRow } from '../components/PersonalCenterSettingsRow/PersonalCenterSettingsRow'
 import { getPersonalCenterRouteState } from '../navigation/PersonalCenterRouteParams'
-import { PersonalCenterUiState } from '../state/PersonalCenterUiState'
+import { PersonalCenterUiState } from '../viewmodel/PersonalCenterUiState'
 import { PersonalCenterSettingsViewModel } from '../viewmodel/PersonalCenterSettingsViewModel'
 
 @HMRouter({ pageUrl: PERSONAL_CENTER_SETTINGS_ROUTE })

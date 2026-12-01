@@ -1,7 +1,7 @@
 import { i18n } from '@kit.LocalizationKit';
 import { IPolicyDocument } from '../model/PolicyDocument';
 import { PolicyType } from '@quec/privacy-policy-api';
-import { IPolicyTermDto } from '../model/PolicyTermDto';
+import { IPolicyTermDto } from '../service/PolicyTermDto';
 import { PolicyApi, IPolicyDataSource } from '../service/PolicyApi';
 
 function getCurrentLanguage(): string {

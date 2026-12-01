@@ -1,1 +1,1 @@
-export { QuecMmkvManager } from "./src/main/ets/core/QuecMmkvManager";
+export { QuecMmkvManager } from "./src/main/ets/service/QuecMmkvManager";

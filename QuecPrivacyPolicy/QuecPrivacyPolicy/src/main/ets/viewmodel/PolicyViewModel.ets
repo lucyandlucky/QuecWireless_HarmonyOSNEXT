@@ -1,7 +1,7 @@
 import { IPolicyDocument } from '../model/PolicyDocument';
 import { IPolicyRouteParams, PolicySource, PolicyType } from '@quec/privacy-policy-api';
 import { PolicyRepository } from '../repository/PolicyRepository';
-import { PolicyUiState } from '../state/PolicyUiState';
+import { PolicyUiState } from './PolicyUiState';
 
 export class PolicyViewModel {
   readonly state: PolicyUiState = new PolicyUiState()

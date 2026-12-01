@@ -1,7 +1,7 @@
 import { QLog } from '@quec/log';
 import { QuecGlobalConfig } from '@quec/oem-app-config';
 
-import { MainUiState } from '../state/MainUiState';
+import { MainUiState } from './MainUiState';
 
 const TAG: string = 'MainViewModel'
 

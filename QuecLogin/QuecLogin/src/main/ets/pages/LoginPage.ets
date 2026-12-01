@@ -3,14 +3,14 @@ import { getWindowInsetsState, IQuecDialogHandle, QuecDialog, QuecTitleBar, Wind
 import { QuecColorUtils } from '@quec/foundation';
 import { HMLifecycleState, HMRouter, HMRouterMgr, IHMLifecycleOwner } from '@hadss/hmrouter';
 
-import { QuecLoginButton } from '../components/QuecLoginButton';
-import { QuecLoginPolicy } from '../components/QuecLoginPolicy';
-import { QuecUnderlineTextInput } from '../components/QuecUnderlineTextInput';
+import { QuecLoginButton } from '../components/QuecLoginButton/QuecLoginButton';
+import { QuecLoginPolicy } from '../components/QuecLoginPolicy/QuecLoginPolicy';
+import { QuecUnderlineTextInput } from '../components/QuecUnderlineTextInput/QuecUnderlineTextInput';
 import { LOGIN_ROUTE } from '@quec/login-api';
 import { QuecUserService } from '@quec/user-sdk';
 import { MAIN_ROUTE } from '@quec/main-api';
 import { IPolicyRouteParams, PolicySource, PolicyType, PRIVACY_WEBVIEW_ROUTE } from '@quec/privacy-policy-api';
-import { buildLoginPolicyDialog, ILoginPolicyDialogData } from '../components/QuecLoginPolicyConfirmDialog';
+import { buildLoginPolicyDialog, ILoginPolicyDialogData } from '../components/QuecLoginPolicyConfirmDialog/QuecLoginPolicyConfirmDialog';
 
 @HMRouter({ pageUrl: LOGIN_ROUTE })
 @ComponentV2

@@ -1,8 +1,8 @@
-export { QuecOemAppConfig, QuecOemDefaultConfig } from './src/main/ets/core/QuecOemAppConfig'
+export { QuecOemAppConfig, QuecOemDefaultConfig } from './src/main/ets/model/QuecOemAppConfig'
 
-export { QuecOemConfigManager } from './src/main/ets/core/QuecOemConfigManager'
+export { QuecOemConfigManager } from './src/main/ets/service/QuecOemConfigManager'
 
-export { QuecGlobalConfig } from './src/main/ets/core/QuecGlobalConfig'
+export { QuecGlobalConfig } from './src/main/ets/service/QuecGlobalConfig'
 
 export { QuecRegion } from './src/main/ets/model/QuecRegion'
 

@@ -15,7 +15,7 @@ import {
   SurfaceHandle
 } from '@rnoh/react-native-openharmony'
 
-import { buildQuecRNComponent } from '../components/QuecRNComponentBuilder'
+import { buildQuecRNComponent } from './QuecRNComponentBuilder'
 import { IQuecRNError } from '../model/QuecRNError'
 import { QuecRNBundleSource, IQuecRNLoadInfo } from '../model/QuecRNLoadInfo'
 import { QuecMetroJSBundleProvider } from './QuecMetroJSBundleProvider'

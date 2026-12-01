@@ -1,7 +1,7 @@
 import { HMParamType, HMRouterMgr } from '@hadss/hmrouter'
 import { QuecUserService } from '@quec/user-sdk'
 
-import { PersonalCenterUiState } from '../state/PersonalCenterUiState'
+import { PersonalCenterUiState } from '../viewmodel/PersonalCenterUiState'
 
 export class PersonalCenterRouteParams {
   state: PersonalCenterUiState

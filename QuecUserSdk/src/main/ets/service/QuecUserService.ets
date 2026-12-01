@@ -3,7 +3,7 @@ import { QuecFormBody, IQuecPaaSResponse, QuecTokenManager } from '@quec/network
 import { QuecUserSdkConfig } from '../config/QuecUserSdkConfig'
 import { QuecUserConstants } from '../constants/QuecUserConstants'
 import { IQuecLoginTokenData, IQuecUserModel } from '../model/QuecUserModel'
-import { QuecLoginRequestBuilder } from '../utils/QuecLoginRequestBuilder'
+import { QuecLoginRequestBuilder } from './QuecLoginRequestBuilder'
 import { QuecUserApi, IQuecUserDataSource } from './QuecUserApi'
 import { JSON } from '@kit.ArkTS'
 

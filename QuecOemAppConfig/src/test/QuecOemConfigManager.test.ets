@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@ohos/hypium'
-import { QuecOemAppConfig } from '../main/ets/core/QuecOemAppConfig'
-import { QuecOemConfigManager } from '../main/ets/core/QuecOemConfigManager'
+import { QuecOemAppConfig } from '../main/ets/model/QuecOemAppConfig'
+import { QuecOemConfigManager } from '../main/ets/service/QuecOemConfigManager'
 
 const FULL_YAML: string = [
   "configId: '271'",

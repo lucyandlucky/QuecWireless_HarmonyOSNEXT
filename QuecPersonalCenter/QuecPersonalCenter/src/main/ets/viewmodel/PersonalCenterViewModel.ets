@@ -1,7 +1,7 @@
 import { QuecGlobalConfig, QuecUserCenterMainModel } from '@quec/oem-app-config'
 import { QuecUserService } from '@quec/user-sdk'
 
-import { PersonalCenterUiState } from '../state/PersonalCenterUiState'
+import { PersonalCenterUiState } from './PersonalCenterUiState'
 
 export class PersonalCenterViewModel {
   readonly state: PersonalCenterUiState = new PersonalCenterUiState()

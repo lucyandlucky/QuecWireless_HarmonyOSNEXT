@@ -4,8 +4,8 @@ import { IPolicyRouteParams, PolicySource, PolicyType, PRIVACY_WEBVIEW_ROUTE } f
 import { HMLifecycleState, HMRouter, HMRouterMgr, IHMLifecycleOwner } from '@hadss/hmrouter'
 import { LOGIN_ROUTE } from '@quec/login-api'
 import { WELCOME_ROUTE } from '@quec/main-api'
-import { QuecAgreementStorage } from '../storage/QuecAgreementStorage'
-import { AgreementDialogData, buildAgreementDialog } from '../components/AgreementDialog'
+import { QuecAgreementStorage } from '../service/QuecAgreementStorage'
+import { AgreementDialogData, buildAgreementDialog } from '../components/AgreementDialog/AgreementDialog'
 
 @HMRouter({ pageUrl: WELCOME_ROUTE })
 @ComponentV2

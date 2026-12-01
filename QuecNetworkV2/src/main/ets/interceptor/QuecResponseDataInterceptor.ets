@@ -1,5 +1,5 @@
 import { AxiosResponse } from '@ohos/axios'
-import { QuecBusinessError } from '../error/QuecBusinessError'
+import { QuecBusinessError } from '../model/QuecBusinessError'
 import { IQuecApiResponse } from '../model/QuecApiResponse'
 import { IQuecAxiosRequestConfig } from '../model/QuecRequestConfig'
 import { QuecResponseInterceptor } from './QuecResponseInterceptor'

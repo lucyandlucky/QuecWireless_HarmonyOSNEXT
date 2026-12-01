@@ -1,9 +1,9 @@
 import { describe, expect, it } from '@ohos/hypium'
 import { IQuecNetworkConfig } from '../main/ets/config/QuecNetworkConfig'
 import { QuecNetworkConstants } from '../main/ets/constants/QuecNetworkConstants'
-import { QuecHttpClient } from '../main/ets/core/QuecHttpClient'
-import { QuecNetwork } from '../main/ets/core/QuecNetwork'
-import { QuecNetworkError, QuecNetworkErrorType } from '../main/ets/error/QuecNetworkError'
+import { QuecHttpClient } from '../main/ets/service/QuecHttpClient'
+import { QuecNetwork } from '../main/ets/service/QuecNetwork'
+import { QuecNetworkError, QuecNetworkErrorType } from '../main/ets/model/QuecNetworkError'
 
 function createConfig(baseUrl: string = 'https://example.com'): IQuecNetworkConfig {
   return {

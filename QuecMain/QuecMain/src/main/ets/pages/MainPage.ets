@@ -6,9 +6,9 @@ import { MAIN_ROUTE } from '@quec/main-api';
 import { QuecGlobalConfig, QuecOemTab } from '@quec/oem-app-config';
 import { QuecPersonalCenterServiceManager } from '@quec/personal-center-api';
 
-import { MainTabBarItem } from '../components/tabs/MainTabBarItem';
-import { TabContentHost } from '../components/tabs/TabContentHost';
-import { MainUiState } from '../state/MainUiState';
+import { MainTabBarItem } from '../components/MainTabBarItem/MainTabBarItem';
+import { TabContentHost } from '../components/TabContentHost/TabContentHost';
+import { MainUiState } from '../viewmodel/MainUiState';
 import { MainViewModel } from '../viewmodel/MainViewModel';
 
 const TAG: string = 'MainPage'

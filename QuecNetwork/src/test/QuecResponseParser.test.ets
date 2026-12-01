@@ -1,8 +1,8 @@
 import { describe, expect, it } from '@ohos/hypium'
 import { QuecNetworkConstants } from '../main/ets/constants/QuecNetworkConstants'
-import { QuecNetworkError, QuecNetworkErrorType } from '../main/ets/error/QuecNetworkError'
+import { QuecNetworkError, QuecNetworkErrorType } from '../main/ets/model/QuecNetworkError'
 import { IQuecRawResponse } from '../main/ets/model/QuecRawResponse'
-import { QuecResponseParser } from '../main/ets/parser/QuecResponseParser'
+import { QuecResponseParser } from '../main/ets/service/QuecResponseParser'
 
 interface ITestPayload {
   name: string

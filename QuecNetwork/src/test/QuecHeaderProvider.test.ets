@@ -2,7 +2,7 @@ import { describe, expect, it } from '@ohos/hypium';
 
 import { IQuecNetworkConfig } from '../main/ets/config/QuecNetworkConfig';
 import { QuecNetworkConstants } from '../main/ets/constants/QuecNetworkConstants';
-import { QuecHeaderProvider } from '../main/ets/header/QuecHeaderProvider';
+import { QuecHeaderProvider } from '../main/ets/service/QuecHeaderProvider';
 import { QuecHeaders } from '../main/ets/model/QuecRequestOptions';
 
 const uuid: string = '123e4567-e89b-42d3-a456-426614174000'

@@ -1,7 +1,7 @@
 import { describe, expect, it } from '@ohos/hypium'
-import { QuecGlobalConfig } from '../main/ets/core/QuecGlobalConfig'
-import { QuecOemConfigManager } from '../main/ets/core/QuecOemConfigManager'
-import { QuecOemAppConfig } from '../main/ets/core/QuecOemAppConfig'
+import { QuecGlobalConfig } from '../main/ets/service/QuecGlobalConfig'
+import { QuecOemConfigManager } from '../main/ets/service/QuecOemConfigManager'
+import { QuecOemAppConfig } from '../main/ets/model/QuecOemAppConfig'
 import { QuecRegion } from '../main/ets/model/QuecRegion'
 
 function yamlWithArea(area: string): string {

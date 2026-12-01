@@ -1,6 +1,6 @@
-export { QuecTitleBar } from "./src/main/ets/components/QuecTitleBar";
+export { QuecTitleBar } from "./src/main/ets/components/QuecTitleBar/QuecTitleBar";
 
 export { WindowInsetsState, getWindowInsetsState } from "./src/main/ets/state/WindowInsetState";
 
-export { QuecDialog } from './src/main/ets/dialog/QuecDialog';
-export { IQuecDialogContent, IQuecDialogHandle, IQuecDialogOptions } from './src/main/ets/dialog/QuecDialogTypes';
+export { QuecDialog } from './src/main/ets/components/QuecDialog/QuecDialog';
+export { IQuecDialogContent, IQuecDialogHandle, IQuecDialogOptions } from './src/main/ets/components/QuecDialog/QuecDialogTypes';

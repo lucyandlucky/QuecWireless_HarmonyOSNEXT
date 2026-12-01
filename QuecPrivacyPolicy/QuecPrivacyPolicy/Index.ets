@@ -1,1 +1,1 @@
-export { PolicyWebViewPage } from './src/main/ets/components/PolicyWebViewPage'
+export { PolicyWebViewPage } from './src/main/ets/pages/PolicyWebViewPage'
