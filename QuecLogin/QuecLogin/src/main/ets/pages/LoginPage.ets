@@ -1,11 +1,5 @@
 import { common } from '@kit.AbilityKit';
-import {
-  getWindowInsetsState,
-  QuecDialog,
-  IQuecDialogHandle,
-  QuecTitleBar,
-  WindowInsetsState
-} from '@quec/basic-ui';
+import { getWindowInsetsState, IQuecDialogHandle, QuecDialog, QuecTitleBar, WindowInsetsState } from '@quec/basic-ui';
 import { QuecColorUtils } from '@quec/foundation';
 import { HMLifecycleState, HMRouter, HMRouterMgr, IHMLifecycleOwner } from '@hadss/hmrouter';
 
@@ -23,9 +17,7 @@ import { buildLoginPolicyDialog, ILoginPolicyDialogData } from '../components/Qu
 export struct LoginPage {
   private lifecycleOwner: IHMLifecycleOwner | null = null
   private policyDialog: IQuecDialogHandle<ILoginPolicyDialogData> | null = null
-  private isHandlingPolicy: boolean = false
   @Local private windowInsets: WindowInsetsState = getWindowInsetsState()
-  @Local private isLoggingIn: boolean = false
   @Local private hasAgreedPolicy: boolean = false
   @Local private account: string = ''
   @Local private password: string = ''
@@ -47,7 +39,7 @@ export struct LoginPage {
 
   @Computed
   get loginVerify(): boolean {
-    return this.account.length >= 1 && this.password.length >= 6 && !this.isLoggingIn
+    return this.account.length >= 1 && this.password.length >= 6
   }
 
   private moveAppToBackground(): void {
@@ -56,7 +48,7 @@ export struct LoginPage {
   }
 
   private async onLogin(): Promise<void> {
-    if (!this.loginVerify || this.isHandlingPolicy) {
+    if (!this.loginVerify) {
       return
     }
     if (!this.hasAgreedPolicy) {
@@ -67,14 +59,12 @@ export struct LoginPage {
   }
 
   private showPolicyDialog(): void {
-    if (this.policyDialog !== null || this.isLoggingIn || this.hasAgreedPolicy) {
+    if (this.policyDialog !== null) {
       return
     }
     const data: ILoginPolicyDialogData = {
       onCancel: () => this.closePolicyDialog(),
-      onConfirm: () => {
-        this.confirmPolicyAndLogin()
-      },
+      onConfirm: () => this.confirmPolicyAndLogin(),
       onOpenPolicy: (type: PolicyType, title: ResourceStr) => {
         this.openPolicy(type, title)
       }
@@ -93,7 +83,6 @@ export struct LoginPage {
         },
         closeOnMask: true,
         closeOnBack: true,
-        onWillDismiss: () => this.closePolicyDialog(),
         onClosed: () => {
           this.policyDialog = null
         }
@@ -105,33 +94,32 @@ export struct LoginPage {
     })
   }
 
-  private async closePolicyDialog(afterClose?: () => Promise<void>): Promise<void> {
-    if (this.policyDialog === null || this.isHandlingPolicy) {
-      return
+  private async closePolicyDialog(): Promise<boolean> {
+    if (this.policyDialog === null) {
+      return false
     }
-    this.isHandlingPolicy = true
     try {
       await this.policyDialog.close()
-      await afterClose?.()
+      return true
     } catch (error) {
-      console.error(`Login policy action failed: ${(error as Error).message}`)
-    } finally {
-      this.isHandlingPolicy = false
+      console.error(`Close login policy dialog failed: ${(error as Error).message}`)
+      return false
     }
   }
 
-  private confirmPolicyAndLogin(): void {
-    if (this.policyDialog === null || this.isHandlingPolicy || !this.loginVerify) {
+  private async confirmPolicyAndLogin(): Promise<void> {
+    if (!this.loginVerify) {
+      return
+    }
+    const dialogClosed = await this.closePolicyDialog()
+    if (!dialogClosed || this.hasAgreedPolicy) {
       return
     }
     this.hasAgreedPolicy = true
-    this.closePolicyDialog(() => this.login())
+    await this.login()
   }
 
   private openPolicy(type: PolicyType, title: ResourceStr): void {
-    if (this.isLoggingIn || this.isHandlingPolicy) {
-      return
-    }
     try {
       const params: IPolicyRouteParams = { source: PolicySource.LATEST, type, title }
       HMRouterMgr.push({ pageUrl: PRIVACY_WEBVIEW_ROUTE, param: params })
@@ -144,7 +132,6 @@ export struct LoginPage {
     if (!this.loginVerify || !this.hasAgreedPolicy) {
       return
     }
-    this.isLoggingIn = true
     try {
       const account: string = this.account.trim()
       if (account.includes('@')) {
@@ -157,8 +144,6 @@ export struct LoginPage {
       this.getUIContext().getPromptAction().showToast({
         message: (error as Error).message
       })
-    } finally {
-      this.isLoggingIn = false
     }
   }
 
