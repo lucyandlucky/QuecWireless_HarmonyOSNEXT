@@ -23,6 +23,8 @@ export interface QuecDialogOptions {
   cornerRadius?: Length | BorderRadiuses
   backgroundColor?: ResourceColor
   maskColor?: ResourceColor
+  /** Attach to the Page or NavDestination containing this node. */
+  levelUniqueId?: number
   closeOnMask?: boolean
   closeOnBack?: boolean
   /** Bottom dialogs include the current window's navigation inset by default. */

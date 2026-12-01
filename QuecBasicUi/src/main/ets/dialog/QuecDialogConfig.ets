@@ -11,6 +11,7 @@ export class QuecDialogResolvedOptions {
   cornerRadius: Length | BorderRadiuses = 16
   backgroundColor: ResourceColor = $r('app.color.B2')
   maskColor: ResourceColor = '#66000000'
+  levelUniqueId: number | undefined = undefined
   closeOnMask: boolean = true
   closeOnBack: boolean = true
   safeAreaBottom: boolean = false
@@ -42,6 +43,7 @@ export function resolveQuecDialogOptions(
     : 16)
   resolved.backgroundColor = options?.backgroundColor ?? $r('app.color.B2')
   resolved.maskColor = options?.maskColor ?? '#66000000'
+  resolved.levelUniqueId = options?.levelUniqueId
   resolved.closeOnMask = options?.closeOnMask ?? true
   resolved.closeOnBack = options?.closeOnBack ?? true
   resolved.safeAreaBottom = options?.safeAreaBottom ?? placement === 'bottom'

@@ -1,4 +1,4 @@
-import { ComponentContent, promptAction, UIContext } from '@kit.ArkUI'
+import { ComponentContent, ImmersiveMode, LevelMode, promptAction, UIContext } from '@kit.ArkUI'
 import { BusinessError } from '@kit.BasicServicesKit'
 import { QuecDialogResolvedOptions } from './QuecDialogConfig'
 import { buildQuecDialogHost, QuecDialogHostParams } from './QuecDialogHost'
@@ -15,17 +15,23 @@ export class QuecDialogCore<T extends Object> implements QuecDialogHandle<T> {
   private disposed: boolean = false
   private readonly closeContent: () => Promise<void> = () => this.close()
   private readonly uiContext: UIContext
+  private readonly ownerComponentId: number | undefined = undefined
   private readonly builder: WrappedBuilder<[QuecDialogContent<T>]>
   private data: T
   private readonly options: QuecDialogResolvedOptions
 
   constructor(
-    uiContext: UIContext,
+    owner: UIContext | BaseCustomComponent,
     builder: WrappedBuilder<[QuecDialogContent<T>]>,
     data: T,
     options: QuecDialogResolvedOptions
   ) {
-    this.uiContext = uiContext
+    if (owner instanceof UIContext) {
+      this.uiContext = owner
+    } else {
+      this.uiContext = owner.getUIContext()
+      this.ownerComponentId = owner.getUniqueId()
+    }
     this.builder = builder
     this.data = data
     this.options = options
@@ -71,6 +77,7 @@ export class QuecDialogCore<T extends Object> implements QuecDialogHandle<T> {
       return
     }
     try {
+      const levelUniqueId = this.resolveLevelUniqueId()
       this.clearPageFocusIfNeeded()
       this.componentContent = new ComponentContent(
         this.uiContext,
@@ -90,12 +97,28 @@ export class QuecDialogCore<T extends Object> implements QuecDialogHandle<T> {
         onWillDismiss: (action: DismissDialogAction) => this.onWillDismiss(action),
         onDidDisappear: () => this.finish()
       }
+      if (levelUniqueId !== undefined) {
+        nativeOptions.levelMode = LevelMode.EMBEDDED
+        nativeOptions.levelUniqueId = levelUniqueId
+        nativeOptions.immersiveMode = ImmersiveMode.EXTEND
+      }
       await this.uiContext.getPromptAction().openCustomDialog(this.componentContent, nativeOptions)
     } catch (error) {
       // A newly constructed content whose open failed is not mounted.
       this.finish()
       throw (error as Error)
     }
+  }
+
+  private resolveLevelUniqueId(): number | undefined {
+    if (this.options.levelUniqueId !== undefined || this.ownerComponentId === undefined) {
+      return this.options.levelUniqueId
+    }
+    const node = this.uiContext.getFrameNodeByUniqueId(this.ownerComponentId)
+    if (node === null) {
+      throw new Error('Cannot find the component node for the dialog')
+    }
+    return node.getUniqueId()
   }
 
   private clearPageFocusIfNeeded(): void {

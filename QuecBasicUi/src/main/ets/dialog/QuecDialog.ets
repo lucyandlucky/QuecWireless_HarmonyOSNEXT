@@ -6,20 +6,20 @@ import { QuecDialogContent, QuecDialogHandle, QuecDialogOptions } from './QuecDi
 /** No global UIContext, root placeholder or required initialization. */
 export class QuecDialog {
   static showCenter<T extends Object>(
-    uiContext: UIContext,
+    owner: UIContext | BaseCustomComponent,
     builder: WrappedBuilder<[QuecDialogContent<T>]>,
     data: T,
     options?: QuecDialogOptions
   ): QuecDialogHandle<T> {
-    return new QuecDialogCore(uiContext, builder, data, resolveQuecDialogOptions('center', options))
+    return new QuecDialogCore(owner, builder, data, resolveQuecDialogOptions('center', options))
   }
 
   static showBottom<T extends Object>(
-    uiContext: UIContext,
+    owner: UIContext | BaseCustomComponent,
     builder: WrappedBuilder<[QuecDialogContent<T>]>,
     data: T,
     options?: QuecDialogOptions
   ): QuecDialogHandle<T> {
-    return new QuecDialogCore(uiContext, builder, data, resolveQuecDialogOptions('bottom', options))
+    return new QuecDialogCore(owner, builder, data, resolveQuecDialogOptions('bottom', options))
   }
 }

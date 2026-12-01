@@ -24,11 +24,7 @@ export struct LoginPage {
   private lifecycleOwner: IHMLifecycleOwner | null = null
   private policyDialog: QuecDialogHandle<LoginPolicyDialogData> | null = null
   private isPageVisible: boolean = false
-  private pageVersion: number = 0
-  private isConfirmingPolicy: boolean = false
-  private isOpeningPolicy: boolean = false
-  private policyDialogActionPending: boolean = false
-  private restorePolicyDialog: boolean = false
+  private isHandlingPolicy: boolean = false
   @Local private windowInsets: WindowInsetsState = getWindowInsetsState()
   @Local private isLoggingIn: boolean = false
   @Local private hasAgreedPolicy: boolean = false
@@ -52,34 +48,21 @@ export struct LoginPage {
 
   aboutToDisappear(): void {
     this.isPageVisible = false
-    this.pageVersion++
-    this.restorePolicyDialog = false
     this.lifecycleOwner?.removeObserver(HMLifecycleState.onShown, this.onPageShown)
     this.lifecycleOwner?.removeObserver(HMLifecycleState.onHidden, this.onPageHidden)
     this.lifecycleOwner?.removeObserver(
       HMLifecycleState.onBackPressed,
       this.onPageBackPressed
     )
-    this.closePolicyDialog().catch((error: Error) => {
-      console.error(`Close login policy dialog failed: ${error.message}`)
-    })
+    this.closePolicyDialog()
     this.lifecycleOwner = null
   }
 
   private onPageShown = (): void => {
     this.isPageVisible = true
-    if (this.restorePolicyDialog && !this.hasAgreedPolicy) {
-      this.restorePolicyDialog = false
-      this.showPolicyDialog()
-    }
   }
-
   private onPageHidden = (): void => {
     this.isPageVisible = false
-    this.pageVersion++
-    this.closePolicyDialog().catch((error: Error) => {
-      console.error(`Close login policy dialog failed: ${error.message}`)
-    })
   }
 
   @Computed
@@ -93,7 +76,7 @@ export struct LoginPage {
   }
 
   private async onLogin(): Promise<void> {
-    if (!this.loginVerify || !this.isPageVisible || this.isConfirmingPolicy) {
+    if (!this.loginVerify || this.isHandlingPolicy) {
       return
     }
     if (!this.hasAgreedPolicy) {
@@ -108,96 +91,72 @@ export struct LoginPage {
       return
     }
     const data: LoginPolicyDialogData = {
-      onCancel: () => {
-        this.closePolicyDialog().catch((error: Error) => {
-          console.error(`Close login policy dialog failed: ${error.message}`)
-        })
-      },
+      onCancel: () => this.closePolicyDialog(),
       onConfirm: () => {
         this.confirmPolicyAndLogin()
       },
       onOpenPolicy: (type: PolicyType, title: ResourceStr) => {
-        this.openPolicy(type, title, true)
+        this.openPolicy(type, title)
       }
     }
     const dialog = QuecDialog.showBottom(
-      this.getUIContext(),
+      this,
       wrapBuilder(buildLoginPolicyDialog),
       data,
       {
         width: '100%',
-        cornerRadius: { topLeft: 20, topRight: 20, bottomLeft: 0, bottomRight: 0 },
+        cornerRadius: {
+          topLeft: 20,
+          topRight: 20,
+          bottomLeft: 0,
+          bottomRight: 0
+        },
         closeOnMask: true,
         closeOnBack: true,
-        onWillDismiss: (action: DismissDialogAction) => {
-          this.policyDialogActionPending = true
-          action.dismiss()
+        onWillDismiss: () => this.closePolicyDialog(),
+        onClosed: () => {
+          this.policyDialog = null
         }
       }
     )
     this.policyDialog = dialog
-    this.policyDialogActionPending = false
-    dialog.closed.then(() => {
-      if (this.policyDialog === dialog) {
-        this.policyDialog = null
-        this.policyDialogActionPending = false
-      }
-    })
     dialog.ready.catch((error: Error) => {
       console.error(`Open login policy dialog failed: ${error.message}`)
     })
   }
 
-  private closePolicyDialog(): Promise<void> {
-    if (this.policyDialog === null) {
-      return Promise.resolve()
-    }
-    this.policyDialogActionPending = true
-    return this.policyDialog.close()
-  }
-
-  private async confirmPolicyAndLogin(): Promise<void> {
-    const dialog = this.policyDialog
-    if (dialog === null || this.policyDialogActionPending || this.isConfirmingPolicy ||
-      !this.isPageVisible || !this.loginVerify) {
+  private async closePolicyDialog(afterClose?: () => Promise<void>): Promise<void> {
+    if (this.policyDialog === null || this.isHandlingPolicy) {
       return
     }
-    this.policyDialogActionPending = true
-    this.isConfirmingPolicy = true
-    this.hasAgreedPolicy = true
-    const version = this.pageVersion
+    this.isHandlingPolicy = true
     try {
-      await dialog.close()
-      if (this.isPageVisible && this.pageVersion === version) {
-        await this.login()
-      }
+      await this.policyDialog.close()
+      await afterClose?.()
     } catch (error) {
-      console.error(`Confirm login policy failed: ${(error as Error).message}`)
+      console.error(`Login policy action failed: ${(error as Error).message}`)
     } finally {
-      this.isConfirmingPolicy = false
+      this.isHandlingPolicy = false
     }
   }
 
-  private async openPolicy(type: PolicyType, title: ResourceStr, restoreDialog: boolean = false): Promise<void> {
-    if (!this.isPageVisible || this.isOpeningPolicy || this.isConfirmingPolicy || this.policyDialogActionPending) {
+  private confirmPolicyAndLogin(): void {
+    if (this.policyDialog === null || this.isHandlingPolicy || !this.isPageVisible || !this.loginVerify) {
       return
     }
-    this.isOpeningPolicy = true
-    this.restorePolicyDialog = restoreDialog
-    const version = this.pageVersion
+    this.hasAgreedPolicy = true
+    this.closePolicyDialog(() => this.login())
+  }
+
+  private openPolicy(type: PolicyType, title: ResourceStr): void {
+    if (!this.isPageVisible || this.isLoggingIn || this.isHandlingPolicy) {
+      return
+    }
     try {
-      await this.closePolicyDialog()
-      if (!this.isPageVisible || this.pageVersion !== version) {
-        this.restorePolicyDialog = false
-        return
-      }
       const params: PolicyRouteParams = { source: PolicySource.LATEST, type, title }
       HMRouterMgr.push({ pageUrl: PRIVACY_WEBVIEW_ROUTE, param: params })
     } catch (error) {
-      this.restorePolicyDialog = false
       console.error(`Open login policy failed: ${(error as Error).message}`)
-    } finally {
-      this.isOpeningPolicy = false
     }
   }
 
@@ -206,7 +165,6 @@ export struct LoginPage {
       return
     }
     this.isLoggingIn = true
-    const version = this.pageVersion
     try {
       const account: string = this.account.trim()
       if (account.includes('@')) {
@@ -214,11 +172,11 @@ export struct LoginPage {
       } else {
         await QuecUserService.loginByPhone(account, this.password, '86')
       }
-      if (this.isPageVisible && this.pageVersion === version) {
+      if (this.isPageVisible) {
         HMRouterMgr.replace({ pageUrl: MAIN_ROUTE })
       }
     } catch (error) {
-      if (this.isPageVisible && this.pageVersion === version) {
+      if (this.isPageVisible) {
         this.getUIContext().getPromptAction().showToast({
           message: (error as Error).message
         })

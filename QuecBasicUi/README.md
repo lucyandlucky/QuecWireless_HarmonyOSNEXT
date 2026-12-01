@@ -1,6 +1,6 @@
 # QuecDialog
 
-`QuecDialog` provides center and bottom dialog shells. There is no required initialization or root placeholder. Supply the current page's `UIContext` on each call; content, spacing, scrolling and business actions belong to the page.
+`QuecDialog` provides center and bottom dialog shells. Pass the hosting component (`this`) to attach the dialog to its page. Passing a `UIContext` opens it at the window level by default. Set `levelUniqueId` to anchor it to a specific `FrameNode`.
 
 ```typescript
 import { QuecDialog, QuecDialogContent, QuecDialogHandle } from '@quec/basic-ui'
@@ -24,7 +24,7 @@ function buildContent(content: QuecDialogContent<DialogData>) {
 
 // Inside a page method:
 const handle: QuecDialogHandle<DialogData> = QuecDialog.showCenter(
-  this.getUIContext(),
+  this,
   wrapBuilder(buildContent),
   { message: '内容由页面编写' },
   { width: 311, cornerRadius: 16, closeOnMask: false }
@@ -47,6 +47,6 @@ If `transition` and either split transition are supplied together, the legacy `t
 - `closed`: content has been released, including opening failure. `onClosed` has the same once-only cleanup semantics.
 - `update(data)`: replaces only the content Builder's data. It does not change shell options. Updates after closing begins are ignored. Use `@Param` in content components to receive replacement data, or their own `@Local` state for internal interactions.
 
-Store the handle on the owning page, close it from both router `onHidden` and component destruction, and clear the stored reference from `onClosed`. This is necessary for router-cached pages. Handle `ready` and `close()` rejections where page-specific error feedback is needed.
+Store the handle on the owning page, close it when the component is destroyed, and clear the reference from `onClosed`. A page-level dialog follows its page's visibility. Close window-level dialogs in router `onHidden` when they should disappear on navigation. Handle `ready` and `close()` rejections where page-specific error feedback is needed.
 
 By default, mask and back interactions follow `closeOnMask` and `closeOnBack`. If supplied, `onWillDismiss` handles dismissal callbacks emitted by the system and calls its `action.dismiss()` to use the same close/cleanup path. `closeOnMask: false` also sets native `autoCancel: false`; it does not guarantee a mask-touch callback will be emitted. Calling `handle.close()` is an explicit close and does not invoke this interactive policy. Opening failure releases the newly created content. Closing success or SDK error `103303` (native content not found) releases it; other close failures preserve it for retry. `onDidDisappear` is an additional cleanup path, not the only one.

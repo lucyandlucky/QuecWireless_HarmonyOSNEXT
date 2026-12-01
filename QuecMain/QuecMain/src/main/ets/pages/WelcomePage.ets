@@ -17,7 +17,6 @@ export struct WelcomePage {
   private visibilityVersion: number = 0
   private dialogRequested: boolean = false
   private acceptingAgreement: boolean = false
-  private openingPolicy: boolean = false
   private exiting: boolean = false
 
   aboutToAppear(): void {
@@ -53,7 +52,6 @@ export struct WelcomePage {
     this.pageVisible = false
     this.visibilityVersion++
     this.dialogRequested = false
-    this.closeAgreementDialog()
   }
 
   private openAgreementDialog(): void {
@@ -75,7 +73,7 @@ export struct WelcomePage {
       }
     }
     const dialog = QuecDialog.showCenter(
-      this.getUIContext(),
+      this,
       wrapBuilder(buildAgreementDialog),
       data,
       {
@@ -90,31 +88,15 @@ export struct WelcomePage {
           if (action.reason === DismissReason.PRESS_BACK && this.dialogRequested) {
             this.exitApp()
           }
+        },
+        onClosed: () => {
+          this.agreementDialog = null
         }
       }
     )
     this.agreementDialog = dialog
     dialog.ready.catch((error: Error) => {
-      if (this.agreementDialog === dialog) {
-        this.dialogRequested = false
-      }
       console.error(`Failed to open agreement dialog: ${error.message}`)
-    })
-    dialog.closed.then(async () => {
-      let opened = false
-      try {
-        await dialog.ready
-        opened = true
-      } catch (error) {
-        // Opening failed; clearing the handle must not request another dialog.
-      }
-      if (this.agreementDialog === dialog) {
-        this.agreementDialog = null
-        // A policy page may return before the previous dialog has finished closing.
-        if (opened) {
-          this.openAgreementDialog()
-        }
-      }
     })
   }
 
@@ -133,7 +115,7 @@ export struct WelcomePage {
   }
 
   private async acceptAgreement(): Promise<void> {
-    if (this.acceptingAgreement || this.openingPolicy || this.exiting || !this.dialogRequested ||
+    if (this.acceptingAgreement || this.exiting || !this.dialogRequested ||
       !this.pageActive || !this.pageVisible) {
       return
     }
@@ -160,29 +142,20 @@ export struct WelcomePage {
     }
   }
 
-  private async openPolicy(type: PolicyType, title: ResourceStr): Promise<void> {
-    if (this.acceptingAgreement || this.openingPolicy || this.exiting || !this.pageVisible) {
+  private openPolicy(type: PolicyType, title: ResourceStr): void {
+    if (this.acceptingAgreement || this.exiting || !this.dialogRequested || !this.pageVisible) {
       return
     }
-    this.openingPolicy = true
-    this.dialogRequested = false
-    const visibilityVersion = this.visibilityVersion
-    const closed = await this.closeAgreementDialog()
-    if (!closed || !this.pageActive || !this.pageVisible || visibilityVersion !== this.visibilityVersion) {
-      this.openingPolicy = false
-      return
+    try {
+      const params: PolicyRouteParams = { source: PolicySource.LATEST, type, title }
+      HMRouterMgr.push({ pageUrl: PRIVACY_WEBVIEW_ROUTE, param: params })
+    } catch (error) {
+      console.error(`Failed to open agreement policy: ${(error as Error).message}`)
     }
-    const params: PolicyRouteParams = {
-      source: PolicySource.LATEST,
-      type,
-      title
-    }
-    HMRouterMgr.push({ pageUrl: PRIVACY_WEBVIEW_ROUTE, param: params })
-    this.openingPolicy = false
   }
 
   private exitApp(): void {
-    if (this.exiting || this.acceptingAgreement || this.openingPolicy || !this.dialogRequested || !this.pageVisible) {
+    if (this.exiting || this.acceptingAgreement || !this.dialogRequested || !this.pageVisible) {
       return
     }
     this.exiting = true
