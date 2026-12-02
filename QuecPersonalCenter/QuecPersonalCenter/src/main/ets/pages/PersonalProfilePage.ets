@@ -1,4 +1,4 @@
-import { HMRouter, HMRouterMgr } from '@hadss/hmrouter'
+import { HMRouter } from '@hadss/hmrouter'
 import { getWindowInsetsState, QuecTitleBar, WindowInsetsState } from '@quec/basic-ui'
 import { PersonalCenterConstants } from '@quec/personal-center-api'
 
@@ -54,8 +54,7 @@ export struct PersonalProfilePage {
   build() {
     Column() {
       QuecTitleBar({
-        title: $r('app.string.quec_user_profile'),
-        onBack: () => HMRouterMgr.pop()
+        title: $r('app.string.quec_user_profile')
       })
       Scroll() {
         Column() {

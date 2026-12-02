@@ -1,17 +1,19 @@
+import { HMRouterMgr } from '@hadss/hmrouter'
+
 import { QuecBackIcon } from './QuecBackIcon'
 import { getWindowInsetsState, WindowInsetsState } from '../../state/WindowInsetState'
 
-type Func = () => void
+type VoidFunc = () => void
 
 export interface IQuecTitleBarRightText {
   text: ResourceStr
   color?: ResourceColor
-  onClick: Func
+  onClick: VoidFunc
 }
 
 export interface IQuecTitleBarRightIcon {
   icon: Resource
-  onClick: Func
+  onClick: VoidFunc
 }
 
 @ComponentV2
@@ -20,9 +22,12 @@ export struct QuecTitleBar {
   @Param leftIconVisible: boolean = true
   @Param rightText: IQuecTitleBarRightText | null = null
   @Param rightIcons: IQuecTitleBarRightIcon[] = []
+  @Param rightIconSpacing: number = 8
+  @Param rightIconSize: number = 24
   @Param transparent: boolean = false
   @Param bgColor: ResourceColor | null = null
-  @Event onBack: Func = () => {
+  @Event onBack: VoidFunc = () => {
+    HMRouterMgr.pop()
   }
   @Local private windowInsets: WindowInsetsState = getWindowInsetsState()
   @Local leftWidth: number = 0
@@ -34,7 +39,7 @@ export struct QuecTitleBar {
 
   @Builder
   RightContentBuilder() {
-    Row({ space: 8 }) {
+    Row({ space: this.rightIconSpacing }) {
       if (this.rightIcons.length > 0) {
         // 图标展示
         ForEach(
@@ -42,8 +47,8 @@ export struct QuecTitleBar {
           (item: IQuecTitleBarRightIcon) => {
             Stack() {
               Image(item.icon)
-                .width(24)
-                .height(24)
+                .width(this.rightIconSize)
+                .height(this.rightIconSize)
             }.alignContent(Alignment.Center)
             .onClick(() => item.onClick())
           }
@@ -57,11 +62,11 @@ export struct QuecTitleBar {
             .fontWeight(FontWeight.Medium)
         }
         .onClick(() => this.rightText?.onClick())
-        .onAreaChange((_oldValue, newValue) => {
-          this.rightWidth = newValue.width as number
-        })
       }
     }
+    .onSizeChange((_oldValue, newValue) => {
+      this.rightWidth = newValue.width as number
+    })
   }
 
   build() {
