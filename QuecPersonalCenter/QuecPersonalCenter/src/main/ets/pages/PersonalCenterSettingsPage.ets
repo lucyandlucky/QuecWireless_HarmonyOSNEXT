@@ -1,6 +1,6 @@
 import { HMRouter, HMRouterMgr } from '@hadss/hmrouter'
 import { getWindowInsetsState, QuecTitleBar, WindowInsetsState } from '@quec/basic-ui'
-import { LoginConstants } from '@quec/login-api'
+import { QuecLoginService } from '@quec/login-api'
 import { PersonalCenterConstants } from '@quec/personal-center-api'
 
 import { PersonalCenterSettingsRow } from '../components/PersonalCenterSettingsRow/PersonalCenterSettingsRow'
@@ -24,16 +24,7 @@ export struct PersonalCenterSettingsPage {
       if (!await this.viewModel.logout()) {
         return
       }
-      // 保留当前页面再替换为登录页，移除底下的已登录页面。
-      const stack: NavPathStack | null = HMRouterMgr.getCurrentPathStack()
-      if (stack !== null && stack.size() > 1) {
-        const indexes: number[] = []
-        for (let index: number = 0; index < stack.size() - 1; index++) {
-          indexes.push(index)
-        }
-        stack.removeByIndexes(indexes)
-      }
-      HMRouterMgr.replace({ pageUrl: LoginConstants.LOGIN_ROUTE, animator: false })
+      QuecLoginService.getInstance().navigateToLogin()
     } catch (error) {
       this.getUIContext().getPromptAction().showToast({ message: (error as Error).message })
     }
@@ -48,7 +39,12 @@ export struct PersonalCenterSettingsPage {
       .fontColor($r('app.color.W2'))
       .width('100%')
       .height(37)
-      .padding({ left: 20, right: 4, top: 12, bottom: 8 })
+      .padding({
+        left: 20,
+        right: 4,
+        top: 12,
+        bottom: 8
+      })
   }
 
   @Builder
@@ -75,6 +71,7 @@ export struct PersonalCenterSettingsPage {
             })
             this.SectionDivider()
           }
+
           Column() {
             this.SectionTitle($r('app.string.quec_ota_update'))
             PersonalCenterSettingsRow({
@@ -83,6 +80,7 @@ export struct PersonalCenterSettingsPage {
             })
             this.SectionDivider()
           }
+
           Column() {
             this.SectionTitle($r('app.string.quec_general'))
             Row() {
@@ -99,14 +97,21 @@ export struct PersonalCenterSettingsPage {
               }
               .layoutWeight(1)
               .alignItems(HorizontalAlign.Start)
+
               Image($r('app.media.quec_personal_center_switch_off'))
                 .width(44)
                 .height(24)
             }
             .width('100%')
             .constraintSize({ minHeight: 75 })
-            .padding({ left: 20, right: 20, top: 16, bottom: 16 })
+            .padding({
+              left: 20,
+              right: 20,
+              top: 16,
+              bottom: 16
+            })
             .onClick(() => this.showPlaceholder())
+
             PersonalCenterSettingsRow({
               title: $r('app.string.quec_user_push'),
               onItemClick: () => this.showPlaceholder()
@@ -116,11 +121,14 @@ export struct PersonalCenterSettingsPage {
               onItemClick: () => this.showPlaceholder()
             })
             PersonalCenterSettingsRow({
-              title: $r('app.string.quec_setting_cache'), value: '2.56MB', showArrow: false,
+              title: $r('app.string.quec_setting_cache'),
+              value: '2.56MB',
+              showArrow: false,
               onItemClick: () => this.showPlaceholder()
             })
             this.SectionDivider()
           }
+
           Column() {
             this.SectionTitle($r('app.string.quec_private'))
             PersonalCenterSettingsRow({
@@ -139,6 +147,7 @@ export struct PersonalCenterSettingsPage {
       .layoutWeight(1)
       .align(Alignment.Top)
       .scrollBar(BarState.Off)
+
       Column() {
         Button($r('app.string.quec_user_signout'))
           .width('100%')
@@ -152,7 +161,12 @@ export struct PersonalCenterSettingsPage {
           .onClick(() => this.logout())
       }
       .width('100%')
-      .padding({ left: 20, right: 20, top: 16, bottom: Math.max(24, this.windowInsets.bottom) })
+      .padding({
+        left: 20,
+        right: 20,
+        top: 16,
+        bottom: Math.max(24, this.windowInsets.bottom)
+      })
     }
     .width('100%')
     .height('100%')

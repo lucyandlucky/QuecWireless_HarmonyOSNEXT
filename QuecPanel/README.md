@@ -16,7 +16,7 @@ QuecPanelServiceManager.getInstance().loadPanel({ device: device })
 
 ```text
 业务调用方
-  → QuecPanelServiceManager.loadPanel(IQuecPanelInfo)
+  → QuecPanelServiceManager.getInstance().loadPanel(IQuecPanelInfo)
   → QuecPanelServiceImpl 将业务参数传给 QuecRNPage
   → 页面创建并持有 PanelViewModel
   → ViewModel 准备 IQuecRNLoadInfo
