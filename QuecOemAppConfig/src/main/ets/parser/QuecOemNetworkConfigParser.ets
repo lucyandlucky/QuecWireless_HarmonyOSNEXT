@@ -1,8 +1,8 @@
-import { QuecOemNetwork, QuecOemNetworkConfigModel } from '../model/QuecOemNetworkConfigModel';
-import { QuecOemRawReader as R, QuecRawObject } from './QuecOemRawReader';
+import { QuecOemNetworkConfigModel } from '../model/QuecOemNetworkConfigModel'
+import { QuecOemRawReader as R, QuecRawObject } from './QuecOemRawReader'
 
 export class QuecOemNetworkConfigParser {
-  private static networkConfig(raw: QuecRawObject | undefined): QuecOemNetworkConfigModel {
+  public static parseRegion(raw: QuecRawObject | undefined): QuecOemNetworkConfigModel {
     const model: QuecOemNetworkConfigModel = new QuecOemNetworkConfigModel()
     model.environment = R.string(raw, 'environment', model.environment)
     model.baseUrl = R.string(raw, 'baseUrl', model.baseUrl)
@@ -23,14 +23,6 @@ export class QuecOemNetworkConfigParser {
     model.bootstrapUrl = R.string(raw, 'bootstrapUrl', model.bootstrapUrl)
     model.bootstrapPath = R.string(raw, 'bootstrapPath', model.bootstrapPath)
     model.bootstrapToken = R.string(raw, 'bootstrapToken', model.bootstrapToken)
-    return model
-  }
-
-  public static parse(raw: QuecRawObject | undefined): QuecOemNetwork {
-    const model: QuecOemNetwork = new QuecOemNetwork()
-    model.china = QuecOemNetworkConfigParser.networkConfig(R.object(raw, 'china'))
-    model.europe = QuecOemNetworkConfigParser.networkConfig(R.object(raw, 'europe'))
-    model.northAmerica = QuecOemNetworkConfigParser.networkConfig(R.object(raw, 'northAmerica'))
     return model
   }
 }

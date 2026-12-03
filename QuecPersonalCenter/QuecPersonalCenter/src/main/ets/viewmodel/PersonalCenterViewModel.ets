@@ -1,4 +1,4 @@
-import { QuecGlobalConfig, QuecUserCenterMainModel } from '@quec/oem-app-config'
+import { QuecOemConfigManager, QuecUserCenterMainModel } from '@quec/oem-app-config'
 import { QuecUserService } from '@quec/user-sdk'
 
 import { PersonalCenterUiState } from './PersonalCenterUiState'
@@ -11,7 +11,7 @@ export class PersonalCenterViewModel {
 
   private resolveMenuGroups(): QuecUserCenterMainModel[] {
     const groups: QuecUserCenterMainModel[] = []
-    const config = QuecGlobalConfig.userCenter
+    const config = QuecOemConfigManager.current.userCenter
     if (config.function !== null) {
       groups.push(config.function)
     }

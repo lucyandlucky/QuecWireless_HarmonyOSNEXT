@@ -24,12 +24,3 @@ export class QuecOemNetworkConfigModel {
   bootstrapPath: string = ''
   bootstrapToken: string = ''
 }
-
-/**
- * 各区域网络配置
- */
-export class QuecOemNetwork {
-  china: QuecOemNetworkConfigModel = new QuecOemNetworkConfigModel()
-  europe: QuecOemNetworkConfigModel = new QuecOemNetworkConfigModel()
-  northAmerica: QuecOemNetworkConfigModel = new QuecOemNetworkConfigModel()
-}

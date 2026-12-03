@@ -121,10 +121,6 @@ export class QuecOemTab {
  * 底部 Tab 配置。由顶层 appTabBarConfig 或 business.appTab 派生，见 QuecOemAppTabConfigParser.parse。
  */
 export class QuecOemAppTab {
-  static readonly TAB1: string = 'quec_tab1_title'
-  static readonly TAB2: string = 'quec_tab2_title'
-  static readonly TAB3: string = 'quec_tab3_title'
-
   tabs: QuecOemTab[] = []
 
   constructor(tabs: QuecOemTab[] = []) {

@@ -3,7 +3,7 @@ import { getWindowInsetsState, WindowInsetsState } from '@quec/basic-ui';
 import { QuecHomePageServiceManager } from '@quec/home-page-api';
 import { QLog } from '@quec/log';
 import { MainConstants } from '@quec/main-api';
-import { QuecGlobalConfig, QuecOemTab } from '@quec/oem-app-config';
+import { QuecOemTab, QuecOemTabTitles } from '@quec/oem-app-config';
 import { QuecPersonalCenterServiceManager } from '@quec/personal-center-api';
 
 import { MainTabBarItem } from '../components/MainTabBarItem/MainTabBarItem';
@@ -25,13 +25,6 @@ class MainTabContent {
   }
 }
 
-/**
- * App 主页面，对应 Android MainActivity。
- *
- * tab 切换不走路由：这是单个 HMRouter 页面，内部用 Tabs 管理，和 Android 的 Fragment
- * hide/show 行为一致（TabContent 切走后组件不销毁，状态保留）。在这里按返回键就是退出 App，
- * 不会退回登录页。
- */
 @HMRouter({ pageUrl: MainConstants.MAIN_ROUTE })
 @ComponentV2
 export struct MainPage {
@@ -41,23 +34,21 @@ export struct MainPage {
   @Local private tabContents: MainTabContent[] = []
   private tabPagesInitialized: boolean = false
 
-  /** 根据 Tab 配置选择页面，返回 Builder。 */
   private getPageForTab(tab: QuecOemTab): WrappedBuilder<[]> | undefined {
-    if (tab.title === QuecGlobalConfig.quecTabNames[QuecGlobalConfig.tab1]) {
-      return QuecHomePageServiceManager.getInstance().getHomePageBuilder()
-    } else if (tab.title === QuecGlobalConfig.quecTabNames[QuecGlobalConfig.tab2]) {
-      return QuecHomePageServiceManager.getInstance().getHomePageBuilder()
-    } else if (tab.title === QuecGlobalConfig.quecTabNames[QuecGlobalConfig.tab3]) {
-      return QuecPersonalCenterServiceManager.getInstance().getPersonalCenterBuilder()
-    } else {
+    if (tab.bizPanelId !== -1) {
       return undefined
+    }
+    switch (tab.title) {
+      case QuecOemTabTitles.TAB1:
+      case QuecOemTabTitles.TAB2:
+        return QuecHomePageServiceManager.getInstance().getHomePageBuilder()
+      case QuecOemTabTitles.TAB3:
+        return QuecPersonalCenterServiceManager.getInstance().getPersonalCenterBuilder()
+      default:
+        return undefined
     }
   }
 
-  /**
-   * 对应 Android initFragments：按配置顺序解析一次并保存页面。
-   * Tab 栏和内容共用这份列表，缺失页面时一起跳过，避免下标错位。
-   */
   private initTabPages(): void {
     if (this.tabPagesInitialized) {
       return
@@ -66,7 +57,7 @@ export struct MainPage {
     for (const tab of this.state.tabs) {
       const page: WrappedBuilder<[]> | undefined = this.getPageForTab(tab)
       if (page === undefined) {
-        QLog.e(TAG, `no page for tabKey '${tab.tabKey}', skipped`)
+        QLog.e(TAG, `no page for tab '${tab.title}', skipped`)
         continue
       }
       contents.push(new MainTabContent(tab, page))
@@ -104,10 +95,9 @@ export struct MainPage {
             }
             .tabBar(this.TabBarBuilder(content.tab, index))
           },
-          (content: MainTabContent) => content.tab.tabKey
+          (_: MainTabContent, index: number) => index.toString()
         )
       }
-      // Android 用 RecyclerView 做 tab 栏、FrameLayout 装内容，没有横滑换页，这里保持一致。
       .scrollable(false)
       .animationDuration(0)
       .barHeight(TAB_BAR_CONTENT_HEIGHT + this.windowInsets.bottom)

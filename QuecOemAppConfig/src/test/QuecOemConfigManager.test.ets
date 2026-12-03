@@ -1,77 +1,110 @@
 import { describe, expect, it } from '@ohos/hypium'
-import { QuecOemAppConfig } from '../main/ets/model/QuecOemAppConfig'
-import { QuecOemConfigManager } from '../main/ets/service/QuecOemConfigManager'
+import { QuecRegion } from '../main/ets/model/QuecRegion'
+import { parseOemAppConfig } from '../main/ets/service/QuecOemConfigManager'
 
-const FULL_YAML: string = [
+const CONFIG_YAML: string = [
   "configId: '271'",
-  'version: 1.0.0',
-  'platform: android',
   'basic:',
-  '  bundleId: com.quectel.ioe',
   '  appVersion: 3.0.0',
-  '  appVersionCode: 1',
   '  area: china',
-  "  appTypeId: '1'",
-  '  appName:',
-  '    cn: 测试',
   'network:',
   '  china:',
-  '    baseUrl: https://cn.example.com',
+  "    baseUrl: ' https://cn.example.com/ '",
   '    userDomain: C.DM.1',
-  '    userDomainSecret: secret',
+  "    userDomainSecret: ' test-secret '",
   '  europe:',
   '    baseUrl: https://eu.example.com',
-  '    userDomain: null',
-  'business:',
-  "  isChina: 'true'"
+  '    userDomain: E.SP.1',
+  '    userDomainSecret: test-secret',
+  '  northAmerica:',
+  '    baseUrl: https://us.example.com',
+  '    userDomain: U.SP.1',
+  '    userDomainSecret: test-secret'
 ].join('\n')
+
+function parseError(source: string, savedRegion: number = QuecRegion.CHINA): string {
+  try {
+    parseOemAppConfig(source, savedRegion)
+  } catch (error) {
+    return (error as Error).message
+  }
+  return ''
+}
 
 export default function quecOemConfigManagerTest(): void {
   describe('QuecOemConfigManager', () => {
-    it('converts top-level and basic values with Android types', 0, () => {
-      QuecOemConfigManager.parseConfigContent(FULL_YAML)
-      expect(QuecOemAppConfig.configId).assertEqual(271)
-      expect(QuecOemAppConfig.version).assertEqual('1.0.0')
-      expect(QuecOemAppConfig.platform).assertEqual('android')
-      expect(QuecOemAppConfig.basic.area).assertEqual('china')
-      expect(QuecOemAppConfig.basic.appVersion).assertEqual('3.0.0')
-      expect(QuecOemAppConfig.basic.appVersionCode).assertEqual('1')
-      expect(QuecOemAppConfig.basic.appTypeId).assertEqual(1)
-      expect(QuecOemAppConfig.basic.appName.cn).assertEqual('测试')
-      expect(QuecOemAppConfig.basic.appName.en).assertEqual('QuecOne')
+    it('converts OEM values and selects China for a China package', 0, () => {
+      const config = parseOemAppConfig(CONFIG_YAML, QuecRegion.NORTH_AMERICA)
+      expect(config.configId).assertEqual(271)
+      expect(config.appVersion).assertEqual('3.0.0')
+      expect(config.region).assertEqual(QuecRegion.CHINA)
+      expect(config.network.baseUrl).assertEqual('https://cn.example.com/')
+      expect(config.network.userDomain).assertEqual('C.DM.1')
+      expect(config.network.userDomainSecret).assertEqual(' test-secret ')
+      expect(config.network.webSocketUrl).assertEqual('')
     })
 
-    it('reads network configs per region with defaults for missing values', 0, () => {
-      QuecOemConfigManager.parseConfigContent(FULL_YAML)
-      expect(QuecOemAppConfig.network.china.baseUrl).assertEqual('https://cn.example.com')
-      expect(QuecOemAppConfig.network.china.userDomain).assertEqual('C.DM.1')
-      expect(QuecOemAppConfig.network.china.userDomainSecret).assertEqual('secret')
-      expect(QuecOemAppConfig.network.china.webSocketUrl).assertEqual('')
-      expect(QuecOemAppConfig.network.europe.baseUrl).assertEqual('https://eu.example.com')
-      expect(QuecOemAppConfig.network.europe.userDomain).assertEqual('')
-      expect(QuecOemAppConfig.network.northAmerica.baseUrl).assertEqual('')
+    it('prefers a saved overseas region', 0, () => {
+      const europeYaml = CONFIG_YAML.replace('area: china', 'area: europe')
+      const savedNorthAmerica = parseOemAppConfig(europeYaml, QuecRegion.NORTH_AMERICA)
+      expect(savedNorthAmerica.region).assertEqual(QuecRegion.NORTH_AMERICA)
+      expect(savedNorthAmerica.network.userDomain).assertEqual('U.SP.1')
+
+      const usaYaml = CONFIG_YAML.replace('area: china', 'area: usa')
+      const savedEurope = parseOemAppConfig(usaYaml, QuecRegion.EUROPE)
+      expect(savedEurope.region).assertEqual(QuecRegion.EUROPE)
+      expect(savedEurope.network.userDomain).assertEqual('E.SP.1')
     })
 
-    it('falls back to Android defaults when sections are missing', 0, () => {
-      QuecOemConfigManager.parseConfigContent('version: 2.0.0')
-      expect(QuecOemAppConfig.configId).assertEqual(111)
-      expect(QuecOemAppConfig.version).assertEqual('2.0.0')
-      expect(QuecOemAppConfig.platform).assertEqual('android')
-      expect(QuecOemAppConfig.basic.area).assertEqual('')
-      expect(QuecOemAppConfig.basic.appTypeId).assertEqual(-1)
-      expect(QuecOemAppConfig.network.china.baseUrl).assertEqual('')
+    it('uses the package area when the saved region is unavailable', 0, () => {
+      const europe = parseOemAppConfig(CONFIG_YAML.replace('area: china', 'area: europe'), QuecRegion.CHINA)
+      expect(europe.region).assertEqual(QuecRegion.EUROPE)
+      expect(europe.network.baseUrl).assertEqual('https://eu.example.com')
+
+      const northAmerica = parseOemAppConfig(CONFIG_YAML.replace('area: china', 'area: usa'), 99)
+      expect(northAmerica.region).assertEqual(QuecRegion.NORTH_AMERICA)
+      expect(northAmerica.network.baseUrl).assertEqual('https://us.example.com')
     })
 
-    it('keeps the current config when YAML is not a mapping', 0, () => {
-      QuecOemConfigManager.parseConfigContent(FULL_YAML)
-      let failed: boolean = false
-      try {
-        QuecOemConfigManager.parseConfigContent('- just\n- a list')
-      } catch (error) {
-        failed = true
-      }
-      expect(failed).assertTrue()
-      expect(QuecOemAppConfig.configId).assertEqual(271)
+    it('keeps defaults for optional fields', 0, () => {
+      const config = parseOemAppConfig(CONFIG_YAML.replace("configId: '271'\n", ''), QuecRegion.CHINA)
+      expect(config.configId).assertEqual(111)
+      expect(config.network.saasUrl).assertEqual('')
+      expect(config.appTab.tabs.length).assertEqual(0)
+      expect(config.userCenter.other === null).assertTrue()
+    })
+
+    it('prefers structured tabs and normalizes the legacy scene title', 0, () => {
+      const legacyYaml = [
+        CONFIG_YAML,
+        'business:',
+        '  appTab: >-',
+        '    {"tabs":[{"title":"quec_tab2_title"}]}'
+      ].join('\n')
+      const legacy = parseOemAppConfig(legacyYaml, QuecRegion.CHINA)
+      expect(legacy.appTab.tabs[0].title).assertEqual('quec_tab2_title_scene')
+      expect(legacy.appTab.tabs[0].tabKey).assertEqual('')
+
+      const structuredYaml = [legacyYaml, 'appTabBarConfig:', '  - tabKey: home_page'].join('\n')
+      const structured = parseOemAppConfig(structuredYaml, QuecRegion.CHINA)
+      expect(structured.appTab.tabs[0].tabKey).assertEqual('home_page')
+    })
+
+    it('reports malformed or non-mapping YAML', 0, () => {
+      expect(parseError('network: [')).assertEqual('Invalid YAML in OEM configuration config/app_config.yml')
+      expect(parseError('- just\n- a list')).assertEqual('OEM configuration must be a YAML mapping')
+    })
+
+    it('validates the selected region and reports the field path', 0, () => {
+      const invalidUrlYaml = CONFIG_YAML.replace('baseUrl: https://eu.example.com', 'baseUrl: /relative')
+      expect(parseOemAppConfig(invalidUrlYaml, QuecRegion.EUROPE).region).assertEqual(QuecRegion.CHINA)
+      expect(parseError(invalidUrlYaml.replace('area: china', 'area: europe')))
+        .assertEqual('network.europe.baseUrl must be a valid HTTP(S) URL')
+
+      expect(parseError(CONFIG_YAML.replace('userDomain: C.DM.1', 'userDomain: null')))
+        .assertEqual('network.china.userDomain must not be empty')
+      expect(parseError(CONFIG_YAML.replace("userDomainSecret: ' test-secret '", 'userDomainSecret: ""')))
+        .assertEqual('network.china.userDomainSecret must not be empty')
     })
   })
 }

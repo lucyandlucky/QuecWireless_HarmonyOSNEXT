@@ -1,12 +1,16 @@
+import { QuecOemTabTitles } from '../constants/QuecOemTabTitles';
 import { QuecOemAppTab, QuecOemTab } from '../model/QuecOemBusinessConfigModel';
 import { QuecOemRawReader as R, QuecRawObject, QuecRawValue } from './QuecOemRawReader';
+
+const LEGACY_SCENE_TITLE: string = 'quec_tab2_title'
 
 /** 解析底部 Tab 配置，兼容结构化数组和 business.appTab 的 JSON 字符串。 */
 export class QuecOemAppTabConfigParser {
   private static tab(raw: QuecRawObject): QuecOemTab {
     const model: QuecOemTab = new QuecOemTab()
     model.module = R.string(raw, 'module', model.module)
-    model.title = R.string(raw, 'title', model.title)
+    const title: string = R.string(raw, 'title', model.title)
+    model.title = title === LEGACY_SCENE_TITLE ? QuecOemTabTitles.TAB2 : title
     model.tabKey = R.string(raw, 'tabKey', model.tabKey)
     model.i18nKey = R.string(raw, 'i18nKey', model.i18nKey)
     model.normalMetaDataField = R.string(raw, 'normalMetaDataField', model.normalMetaDataField)

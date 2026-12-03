@@ -1,4 +1,5 @@
 import { QLog } from '@quec/log';
+import { QuecOemTabTitles } from '@quec/oem-app-config';
 
 const TAG: string = 'QuecTabResources'
 const PNG_SUFFIX: string = '.png'
@@ -22,9 +23,9 @@ TAB_ICONS.set('quec_tab3_title_select', $r('app.media.quec_tab3_title_select'))
  * 新增 tab 文案时：往三个 locale 的 string.json 里加 key，再往这张表里加一行。
  */
 const TAB_LABELS: Map<string, Resource> = new Map<string, Resource>()
-TAB_LABELS.set('quec_tab1_title', $r('app.string.quec_tab1_title'))
-TAB_LABELS.set('quec_tab2_title_scene', $r('app.string.quec_tab2_title_scene'))
-TAB_LABELS.set('quec_tab3_title', $r('app.string.quec_tab3_title'))
+TAB_LABELS.set(QuecOemTabTitles.TAB1, $r('app.string.quec_tab1_title'))
+TAB_LABELS.set(QuecOemTabTitles.TAB2, $r('app.string.quec_tab2_title_scene'))
+TAB_LABELS.set(QuecOemTabTitles.TAB3, $r('app.string.quec_tab3_title'))
 
 /**
  * 把配置里的名字解析成本地资源。
