@@ -5,10 +5,10 @@ export class QuecOemNetworkConfigParser {
   public static parseRegion(raw: QuecRawObject | undefined): QuecOemNetworkConfigModel {
     const model: QuecOemNetworkConfigModel = new QuecOemNetworkConfigModel()
     model.environment = R.string(raw, 'environment', model.environment)
-    model.baseUrl = R.string(raw, 'baseUrl', model.baseUrl)
+    model.baseUrl = R.string(raw, 'baseUrl', model.baseUrl).trim()
     model.webSocketUrl = R.string(raw, 'webSocketUrl', model.webSocketUrl)
     model.webSocketV2Url = R.string(raw, 'webSocketV2Url', model.webSocketV2Url)
-    model.saasUrl = R.string(raw, 'saasUrl', model.saasUrl)
+    model.saasUrl = R.string(raw, 'saasUrl', model.saasUrl).trim()
     model.userDomain = R.string(raw, 'userDomain', model.userDomain)
     model.userDomainSecret = R.string(raw, 'userDomainSecret', model.userDomainSecret)
     model.ssid = R.string(raw, 'ssid', model.ssid)

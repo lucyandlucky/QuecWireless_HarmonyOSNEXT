@@ -114,7 +114,7 @@ function networkKey(region: QuecRegion): string {
 
 function validateNetwork(network: QuecOemNetworkConfigModel, regionKey: string): void {
   const fieldPath = `network.${regionKey}`
-  const baseUrl = network.baseUrl.trim()
+  const baseUrl = network.baseUrl
   const invalidBaseUrl = `${fieldPath}.baseUrl must be a valid HTTP(S) URL`
   let address: url.URL
   try {
@@ -131,5 +131,4 @@ function validateNetwork(network: QuecOemNetworkConfigModel, regionKey: string):
   if (network.userDomainSecret.trim().length === 0) {
     throw new Error(`${fieldPath}.userDomainSecret must not be empty`)
   }
-  network.baseUrl = baseUrl
 }

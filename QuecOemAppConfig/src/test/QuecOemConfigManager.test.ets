@@ -14,6 +14,7 @@ const CONFIG_YAML: string = [
   "    userDomainSecret: ' test-secret '",
   '  europe:',
   '    baseUrl: https://eu.example.com',
+  "    saasUrl: ' https://saas.example.com/ '",
   '    userDomain: E.SP.1',
   '    userDomainSecret: test-secret',
   '  northAmerica:',
@@ -60,6 +61,7 @@ export default function quecOemConfigManagerTest(): void {
       const europe = parseOemAppConfig(CONFIG_YAML.replace('area: china', 'area: europe'), QuecRegion.CHINA)
       expect(europe.region).assertEqual(QuecRegion.EUROPE)
       expect(europe.network.baseUrl).assertEqual('https://eu.example.com')
+      expect(europe.network.saasUrl).assertEqual('https://saas.example.com/')
 
       const northAmerica = parseOemAppConfig(CONFIG_YAML.replace('area: china', 'area: usa'), 99)
       expect(northAmerica.region).assertEqual(QuecRegion.NORTH_AMERICA)
