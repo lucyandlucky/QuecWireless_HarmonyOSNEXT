@@ -1,4 +1,4 @@
-import { GlobalConfig } from '@quec/common-tools'
+import { GlobalConfig } from '@quec-app-sdk/common-tools'
 
 export class QuecApiUrl {
   private static join(host: string, path: string, field: string): string {

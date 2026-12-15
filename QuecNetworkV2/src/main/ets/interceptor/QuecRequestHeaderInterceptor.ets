@@ -1,5 +1,5 @@
 import { InternalAxiosRequestConfig } from '@ohos/axios'
-import { GlobalConfig } from '@quec/common-tools'
+import { GlobalConfig } from '@quec-app-sdk/common-tools'
 
 import { IQuecAxiosRequestConfig } from '../model/QuecRequestConfig'
 import { IQuecRequestInterceptor } from './QuecRequestInterceptor'

@@ -1,4 +1,4 @@
-import { IPolicyRouteParams, PolicySource, PolicyType } from '@quec/privacy-policy-api';
+import { IPolicyRouteParams, PolicySource, PolicyType } from '@quec-app-business/privacy-policy-api';
 
 import { IPolicyDocument } from '../model/PolicyDocument';
 import { PolicyRepository } from '../repository/PolicyRepository';

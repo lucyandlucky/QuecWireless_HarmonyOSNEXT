@@ -1,5 +1,5 @@
-import { IQuecPanelInfo } from '@quec/panel-api'
-import { QuecRNBundleSource, IQuecRNLoadInfo } from '@quec/rn-container'
+import { IQuecPanelInfo } from '@quec-app-business/panel-api'
+import { QuecRNBundleSource, IQuecRNLoadInfo } from '@quec-app-basic/rn-container'
 import { RNOHCoreContext } from '@rnoh/react-native-openharmony'
 
 export class PanelViewModel {

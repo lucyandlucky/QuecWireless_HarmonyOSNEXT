@@ -1,5 +1,5 @@
 {
-  "name": "@quec/home-page",
+  "name": "@quec-app-business/home-page",
   "version": "1.0.0",
   "description": "Home tab page and its service provider.",
   "main": "Index.ets",
@@ -7,9 +7,9 @@
   "license": "Apache-2.0",
   "dependencies": {
     "@hadss/hmrouter": "1.2.4",
-    "@quec/home-page-api": "file:../QuecHomePageApi",
-    "@quec/device-list-api": "file:../../QuecDeviceList/QuecDeviceListApi",
-    "@quec/basic-ui": "file:../../QuecBasicUi",
-    "@quec/ui-config": "file:../../QuecUiConfig"
+    "@quec-app-business/home-page-api": "file:../QuecHomePageApi",
+    "@quec-app-business/device-list-api": "file:../../QuecDeviceList/QuecDeviceListApi",
+    "@quec-app-basic/basic-ui": "file:../../QuecBasicUi",
+    "@quec-app-basic/ui-config": "file:../../QuecUiConfig"
   }
 }

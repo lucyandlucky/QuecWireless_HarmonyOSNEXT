@@ -1,4 +1,4 @@
-# @quec/oem-app-config
+# @quec-app-basic/oem-app-config
 
 The HarmonyOS app reads the Android OEM YAML format from `entry/src/main/resources/rawfile/config/app_config.yml`. The module provides the selected region's network settings, request metadata, bottom tabs, and personal center menus.
 

@@ -1,5 +1,5 @@
-import { QuecApiUrl, QuecNetworkV2, IQuecPaaSResponse } from '@quec/network-v2';
-import { PolicyType } from '@quec/privacy-policy-api';
+import { QuecApiUrl, QuecNetworkV2, IQuecPaaSResponse } from '@quec-app-sdk/network-v2';
+import { PolicyType } from '@quec-app-business/privacy-policy-api';
 import { IPolicyTermDto } from './PolicyTermDto';
 
 const POLICY_APP_ID: string = '1'

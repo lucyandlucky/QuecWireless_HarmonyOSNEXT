@@ -1,5 +1,5 @@
 {
-  "name": "@quec/main",
+  "name": "@quec-app-business/main",
   "version": "1.0.0",
   "description": "Please describe the basic information.",
   "main": "Index.ets",
@@ -7,15 +7,15 @@
   "license": "Apache-2.0",
   "dependencies": {
     "@hadss/hmrouter": "1.2.4",
-    "@quec/ui-config": "file:../../QuecUiConfig",
-    "@quec/privacy-policy-api": "file:../../QuecPrivacyPolicy/QuecPrivacyPolicyApi",
-    "@quec/mmkv": "file:../../QuecMmkv",
-    "@quec/main-api": "file:../QuecMainApi",
-    "@quec/home-page-api": "file:../../QuecHomePage/QuecHomePageApi",
-    "@quec/personal-center-api": "file:../../QuecPersonalCenter/QuecPersonalCenterApi",
-    "@quec/login-api": "file:../../QuecLogin/QuecLoginApi",
-    "@quec/basic-ui": "file:../../QuecBasicUi",
-    "@quec/oem-app-config": "file:../../QuecOemAppConfig",
-    "@quec/log": "file:../../QuecLog"
+    "@quec-app-basic/ui-config": "file:../../QuecUiConfig",
+    "@quec-app-business/privacy-policy-api": "file:../../QuecPrivacyPolicy/QuecPrivacyPolicyApi",
+    "@quec-app-basic/mmkv": "file:../../QuecMmkv",
+    "@quec-app-business/main-api": "file:../QuecMainApi",
+    "@quec-app-business/home-page-api": "file:../../QuecHomePage/QuecHomePageApi",
+    "@quec-app-business/personal-center-api": "file:../../QuecPersonalCenter/QuecPersonalCenterApi",
+    "@quec-app-business/login-api": "file:../../QuecLogin/QuecLoginApi",
+    "@quec-app-basic/basic-ui": "file:../../QuecBasicUi",
+    "@quec-app-basic/oem-app-config": "file:../../QuecOemAppConfig",
+    "@quec-app-basic/log": "file:../../QuecLog"
   }
 }

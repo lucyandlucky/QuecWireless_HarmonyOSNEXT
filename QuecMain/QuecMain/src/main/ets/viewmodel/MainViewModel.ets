@@ -1,5 +1,5 @@
-import { QLog } from '@quec/log';
-import { QuecOemConfigManager } from '@quec/oem-app-config';
+import { QLog } from '@quec-app-basic/log';
+import { QuecOemConfigManager } from '@quec-app-basic/oem-app-config';
 
 import { MainUiState } from './MainUiState';
 

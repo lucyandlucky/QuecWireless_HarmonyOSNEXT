@@ -1,4 +1,4 @@
-import { QuecMmkvManager } from '@quec/mmkv'
+import { QuecMmkvManager } from '@quec-app-basic/mmkv'
 
 export class QuecTokenManager {
   private static readonly SCOPE: string = 'quec_network'

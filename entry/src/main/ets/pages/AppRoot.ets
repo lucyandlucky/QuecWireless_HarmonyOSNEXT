@@ -1,11 +1,11 @@
-import { LoginConstants } from '@quec/login-api';
-import { MainConstants } from '@quec/main-api';
-import { QuecAgreementStorage } from '@quec/main';
+import { LoginConstants } from '@quec-app-business/login-api';
+import { MainConstants } from '@quec-app-business/main-api';
+import { QuecAgreementStorage } from '@quec-app-business/main';
 import { AttributeUpdater, window } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { HMNavigation, HMNavigationOption } from '@hadss/hmrouter';
-import { getWindowInsetsState, WindowInsetsState } from '@quec/basic-ui';
-import { QuecUserService } from '@quec/user-sdk';
+import { getWindowInsetsState, WindowInsetsState } from '@quec-app-basic/basic-ui';
+import { QuecUserService } from '@quec-app-sdk/user-sdk';
 
 const DOMAIN = 0x0000;
 const APP_NAVIGATION_ID: string = 'QuecAppNavigation'

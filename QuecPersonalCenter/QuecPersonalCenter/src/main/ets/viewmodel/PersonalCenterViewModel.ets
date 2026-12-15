@@ -1,5 +1,5 @@
-import { QuecOemConfigManager, QuecUserCenterMainModel } from '@quec/oem-app-config'
-import { QuecUserService } from '@quec/user-sdk'
+import { QuecOemConfigManager, QuecUserCenterMainModel } from '@quec-app-basic/oem-app-config'
+import { QuecUserService } from '@quec-app-sdk/user-sdk'
 
 import { PersonalCenterUiState } from './PersonalCenterUiState'
 

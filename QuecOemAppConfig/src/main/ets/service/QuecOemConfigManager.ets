@@ -1,6 +1,6 @@
 import { common } from '@kit.AbilityKit'
 import { url, util } from '@kit.ArkTS'
-import { QLog } from '@quec/log'
+import { QLog } from '@quec-app-basic/log'
 import { parse } from 'yaml'
 
 import { IQuecOemAppConfig, IQuecOemNetworkConfig } from '../model/QuecOemAppConfig'

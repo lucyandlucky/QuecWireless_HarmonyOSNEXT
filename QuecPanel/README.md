@@ -1,13 +1,13 @@
 # QuecPanel
 
-`QuecPanelApi`（`@quec/panel-api`）提供面板输入 `IQuecPanelInfo` 和服务入口。`QuecPanel`（`@quec/panel`）提供路由页面 `QuecRNPage`、页面 ViewModel 和服务实现；宿主应用依赖实现模块，业务调用方依赖 API 模块。
+`QuecPanelApi`（`@quec-app-business/panel-api`）提供面板输入 `IQuecPanelInfo` 和服务入口。`QuecPanel`（`@quec-app-business/panel`）提供路由页面 `QuecRNPage`、页面 ViewModel 和服务实现；宿主应用依赖实现模块，业务调用方依赖 API 模块。
 
 ## 打开面板
 
 设备列表使用已取得的设备模型打开面板：
 
 ```ts
-import { QuecPanelServiceManager } from '@quec/panel-api'
+import { QuecPanelServiceManager } from '@quec-app-business/panel-api'
 
 QuecPanelServiceManager.getInstance().loadPanel({ device: device })
 ```

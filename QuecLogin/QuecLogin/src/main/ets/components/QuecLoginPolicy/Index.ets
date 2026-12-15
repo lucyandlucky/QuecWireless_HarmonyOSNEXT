@@ -1,4 +1,4 @@
-import { PolicyType } from '@quec/privacy-policy-api';
+import { PolicyType } from '@quec-app-business/privacy-policy-api';
 
 @ComponentV2
 export struct QuecLoginPolicy {

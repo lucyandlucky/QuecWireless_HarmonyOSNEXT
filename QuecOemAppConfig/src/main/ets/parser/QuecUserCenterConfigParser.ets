@@ -1,4 +1,4 @@
-import { QLog } from '@quec/log'
+import { QLog } from '@quec-app-basic/log'
 
 import { QuecUserCenterId } from '../constants/userCenter'
 import { QuecOemBasicConfigModel } from '../model/QuecOemBasicConfigModel'

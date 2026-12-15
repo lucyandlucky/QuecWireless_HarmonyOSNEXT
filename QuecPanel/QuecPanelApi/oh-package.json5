@@ -1,5 +1,5 @@
 {
-  "name": "@quec/panel-api",
+  "name": "@quec-app-business/panel-api",
   "version": "1.0.0",
   "description": "Public panel contract and service entry point.",
   "main": "Index.ets",
@@ -7,6 +7,6 @@
   "license": "Apache-2.0",
   "dependencies": {
     "@hadss/hmrouter": "1.2.4",
-    "@quec/device-sdk": "file:../../QuecDeviceSdk"
+    "@quec-app-sdk/device-sdk": "file:../../QuecDeviceSdk"
   }
 }

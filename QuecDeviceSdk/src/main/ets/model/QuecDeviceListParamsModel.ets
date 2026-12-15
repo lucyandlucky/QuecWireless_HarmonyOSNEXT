@@ -1,4 +1,4 @@
-import { IQuecRequestParams } from '@quec/network-v2'
+import { IQuecRequestParams } from '@quec-app-sdk/network-v2'
 
 export class QuecDeviceListParamsModel implements IQuecRequestParams {
   page: number = 1

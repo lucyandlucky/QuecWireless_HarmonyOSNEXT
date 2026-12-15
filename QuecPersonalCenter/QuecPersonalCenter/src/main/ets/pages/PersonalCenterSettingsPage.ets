@@ -1,7 +1,7 @@
 import { HMRouter } from '@hadss/hmrouter'
-import { getWindowInsetsState, QuecTitleBar, WindowInsetsState } from '@quec/basic-ui'
-import { QuecLoginService } from '@quec/login-api'
-import { PersonalCenterConstants } from '@quec/personal-center-api'
+import { getWindowInsetsState, QuecTitleBar, WindowInsetsState } from '@quec-app-basic/basic-ui'
+import { QuecLoginService } from '@quec-app-business/login-api'
+import { PersonalCenterConstants } from '@quec-app-business/personal-center-api'
 
 import { PersonalCenterSettingsRow } from '../components/PersonalCenterSettingsRow/Index'
 import { getPersonalCenterRouteState } from '../utils/PersonalCenterRouteParams'

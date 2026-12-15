@@ -1,5 +1,5 @@
-import { QuecDeviceListServiceManager } from '@quec/device-list-api'
-import { getWindowInsetsState, WindowInsetsState } from '@quec/basic-ui'
+import { QuecDeviceListServiceManager } from '@quec-app-business/device-list-api'
+import { getWindowInsetsState, WindowInsetsState } from '@quec-app-basic/basic-ui'
 
 /** 首页 Tab 内容，路由栈由主容器管理。 */
 @ComponentV2

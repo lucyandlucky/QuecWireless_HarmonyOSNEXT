@@ -1,5 +1,5 @@
 {
-  "name": "@quec/personal-center-api",
+  "name": "@quec-app-business/personal-center-api",
   "version": "1.0.0",
   "description": "Personal center page service contract.",
   "main": "Index.ets",

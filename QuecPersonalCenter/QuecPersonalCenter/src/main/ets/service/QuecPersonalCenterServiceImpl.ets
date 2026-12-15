@@ -1,5 +1,5 @@
 import { HMServiceProvider } from '@hadss/hmrouter'
-import { PERSONAL_CENTER_SERVICE, IQuecPersonalCenterService } from '@quec/personal-center-api'
+import { PERSONAL_CENTER_SERVICE, IQuecPersonalCenterService } from '@quec-app-business/personal-center-api'
 
 import { personalCenterBuilder } from '../components/PersonalCenterPage/PersonalCenterBuilder'
 

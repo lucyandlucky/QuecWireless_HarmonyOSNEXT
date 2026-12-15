@@ -1,5 +1,5 @@
 {
-  "name": "@quec/mmkv",
+  "name": "@quec-app-basic/mmkv",
   "version": "1.0.0",
   "description": "Quectel shared MMKV storage library for HarmonyOS.",
   "main": "Index.ets",

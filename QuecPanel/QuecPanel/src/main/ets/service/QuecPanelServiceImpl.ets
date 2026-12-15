@@ -1,5 +1,5 @@
 import { HMRouterMgr, HMServiceProvider } from '@hadss/hmrouter'
-import { PANEL_SERVICE, IQuecPanelInfo, IQuecPanelService } from '@quec/panel-api'
+import { PANEL_SERVICE, IQuecPanelInfo, IQuecPanelService } from '@quec-app-business/panel-api'
 import { RN_PAGE_ROUTE } from '../constants/QuecPanelRoutes'
 
 @HMServiceProvider({ serviceName: PANEL_SERVICE })

@@ -1,4 +1,4 @@
-import { QuecAesUtils, QuecDigestUtils, QuecRandomUtils } from '@quec/encrypt'
+import { QuecAesUtils, QuecDigestUtils, QuecRandomUtils } from '@quec-app-basic/encrypt'
 
 export class QuecEncryptedPassword {
   readonly random: string

@@ -1,8 +1,8 @@
 import webview from '@ohos.web.webview';
-import { QuecTitleBar } from '@quec/basic-ui';
+import { QuecTitleBar } from '@quec-app-basic/basic-ui';
 import { HMLifecycleState, HMParamType, HMRouter, HMRouterMgr, IHMLifecycleOwner } from '@hadss/hmrouter';
 
-import { IPolicyRouteParams, PolicySource, PrivacyPolicyConstants } from '@quec/privacy-policy-api';
+import { IPolicyRouteParams, PolicySource, PrivacyPolicyConstants } from '@quec-app-business/privacy-policy-api';
 import { PolicyUiState } from '../viewmodel/PolicyUiState';
 import { PolicyViewModel } from '../viewmodel/PolicyViewModel';
 

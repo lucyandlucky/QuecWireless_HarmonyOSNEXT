@@ -1,5 +1,5 @@
-import { QuecPanelServiceManager } from '@quec/panel-api'
-import { IQuecDeviceModel } from '@quec/device-sdk'
+import { QuecPanelServiceManager } from '@quec-app-business/panel-api'
+import { IQuecDeviceModel } from '@quec-app-sdk/device-sdk'
 
 import { DeviceListUiState } from '../../viewmodel/DeviceListUiState'
 import { DeviceListViewModel } from '../../viewmodel/DeviceListViewModel'

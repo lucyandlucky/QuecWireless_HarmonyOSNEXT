@@ -1,4 +1,4 @@
-import { QuecMmkvManager } from '@quec/mmkv';
+import { QuecMmkvManager } from '@quec-app-basic/mmkv';
 import { QuecMainStorageKeys } from '../constants/QuecMainStorageKeys';
 
 export class QuecAgreementStorage {

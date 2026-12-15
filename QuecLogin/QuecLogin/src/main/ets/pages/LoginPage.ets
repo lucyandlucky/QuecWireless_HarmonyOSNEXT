@@ -1,12 +1,12 @@
 /* eslint-disable */
 import { HMLifecycleState, HMRouter, HMRouterMgr, IHMLifecycleOwner } from '@hadss/hmrouter';
 import { common } from '@kit.AbilityKit';
-import { getWindowInsetsState, IQuecDialogHandle, QuecDialog, QuecTitleBar, WindowInsetsState } from '@quec/basic-ui';
-import { QuecColorUtils } from '@quec/foundation';
-import { LoginConstants } from '@quec/login-api';
-import { MainConstants } from '@quec/main-api';
-import { IPolicyRouteParams, PolicySource, PolicyType, PrivacyPolicyConstants } from '@quec/privacy-policy-api';
-import { QuecUserService } from '@quec/user-sdk';
+import { getWindowInsetsState, IQuecDialogHandle, QuecDialog, QuecTitleBar, WindowInsetsState } from '@quec-app-basic/basic-ui';
+import { QuecColorUtils } from '@quec-app-basic/foundation';
+import { LoginConstants } from '@quec-app-business/login-api';
+import { MainConstants } from '@quec-app-business/main-api';
+import { IPolicyRouteParams, PolicySource, PolicyType, PrivacyPolicyConstants } from '@quec-app-business/privacy-policy-api';
+import { QuecUserService } from '@quec-app-sdk/user-sdk';
 import { QuecLoginButton } from '../components/QuecLoginButton/Index';
 import { QuecLoginPolicy } from '../components/QuecLoginPolicy/Index';
 import { buildLoginPolicyDialog, ILoginPolicyDialogData } from '../components/QuecLoginPolicyConfirmDialog/Index';

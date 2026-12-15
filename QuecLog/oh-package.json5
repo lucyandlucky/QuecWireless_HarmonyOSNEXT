@@ -1,5 +1,5 @@
 {
-  "name": "@quec/log",
+  "name": "@quec-app-basic/log",
   "version": "1.0.0",
   "description": "Quectel logging for HarmonyOS.",
   "main": "Index.ets",

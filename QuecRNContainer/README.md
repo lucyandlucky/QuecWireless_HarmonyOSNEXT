@@ -1,12 +1,12 @@
 # QuecRNContainer
 
-`@quec/rn-container` 提供可嵌入原生页面或 Tab 的 `QuecRNView`、`QuecRNController` 和加载信息类型 `IQuecRNLoadInfo`。宿主 Ability 继承 `RNAbility`，并在 entry 配置 RNOH 的 C++ 构建。
+`@quec-app-basic/rn-container` 提供可嵌入原生页面或 Tab 的 `QuecRNView`、`QuecRNController` 和加载信息类型 `IQuecRNLoadInfo`。宿主 Ability 继承 `RNAbility`，并在 entry 配置 RNOH 的 C++ 构建。
 
 每个容器持有一个 `QuecRNController` 和一个独立 RNInstance，bundle 加载成功后通过 RNSurface 展示。bundleId 用于标识业务，不作为实例缓存键；appKey 必须与 JS 注册名一致。
 
 ## 全屏面板
 
-全屏路由页面 `QuecRNPage` 属于 [QuecPanel](../QuecPanel/README.md)。调用方通过 `@quec/panel-api` 的 `QuecPanelServiceManager` 传入业务参数；进入页面后，由页面持有的 `PanelViewModel` 准备 `IQuecRNLoadInfo`，再交给 `QuecRNView` 展示。
+全屏路由页面 `QuecRNPage` 属于 [QuecPanel](../QuecPanel/README.md)。调用方通过 `@quec-app-business/panel-api` 的 `QuecPanelServiceManager` 传入业务参数；进入页面后，由页面持有的 `PanelViewModel` 准备 `IQuecRNLoadInfo`，再交给 `QuecRNView` 展示。
 
 `QuecRNContainer` 根据加载信息管理 RN 运行过程；面板输入解析、加载配置和路由页面由 `QuecPanel` 管理。
 

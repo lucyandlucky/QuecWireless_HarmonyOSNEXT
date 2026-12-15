@@ -1,5 +1,5 @@
 {
-  "name": "@quec/encrypt",
+  "name": "@quec-app-basic/encrypt",
   "version": "1.0.0",
   "description": "Quectel shared encryption utilities for HarmonyOS.",
   "main": "Index.ets",

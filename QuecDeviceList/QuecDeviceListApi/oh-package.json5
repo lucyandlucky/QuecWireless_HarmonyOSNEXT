@@ -1,5 +1,5 @@
 {
-  "name": "@quec/device-list-api",
+  "name": "@quec-app-business/device-list-api",
   "version": "1.0.0",
   "description": "Public device list builder contract.",
   "main": "Index.ets",

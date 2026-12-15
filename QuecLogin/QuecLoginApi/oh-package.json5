@@ -1,5 +1,5 @@
 {
-  "name": "@quec/login-api",
+  "name": "@quec-app-business/login-api",
   "version": "1.0.0",
   "description": "Public routes and navigation for the QuecLogin feature.",
   "main": "Index.ets",

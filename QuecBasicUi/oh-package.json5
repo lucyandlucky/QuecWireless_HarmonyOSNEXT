@@ -1,5 +1,5 @@
 {
-  "name": "@quec/basic-ui",
+  "name": "@quec-app-basic/basic-ui",
   "version": "1.0.0",
   "description": "Please describe the basic information.",
   "main": "Index.ets",
@@ -7,6 +7,6 @@
   "license": "Apache-2.0",
   "dependencies": {
     "@hadss/hmrouter": "1.2.4",
-    "@quec/ui-config": "file:../QuecUiConfig"
+    "@quec-app-basic/ui-config": "file:../QuecUiConfig"
   }
 }

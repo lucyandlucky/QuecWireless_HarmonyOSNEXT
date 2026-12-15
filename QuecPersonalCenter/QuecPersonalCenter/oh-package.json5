@@ -1,5 +1,5 @@
 {
-  "name": "@quec/personal-center",
+  "name": "@quec-app-business/personal-center",
   "version": "1.0.0",
   "description": "Personal center tab page and its service provider.",
   "main": "Index.ets",
@@ -7,11 +7,11 @@
   "license": "Apache-2.0",
   "dependencies": {
     "@hadss/hmrouter": "1.2.4",
-    "@quec/personal-center-api": "file:../QuecPersonalCenterApi",
-    "@quec/basic-ui": "file:../../QuecBasicUi",
-    "@quec/ui-config": "file:../../QuecUiConfig",
-    "@quec/login-api": "file:../../QuecLogin/QuecLoginApi",
-    "@quec/user-sdk": "file:../../QuecUserSdk",
-    "@quec/oem-app-config": "file:../../QuecOemAppConfig"
+    "@quec-app-business/personal-center-api": "file:../QuecPersonalCenterApi",
+    "@quec-app-basic/basic-ui": "file:../../QuecBasicUi",
+    "@quec-app-basic/ui-config": "file:../../QuecUiConfig",
+    "@quec-app-business/login-api": "file:../../QuecLogin/QuecLoginApi",
+    "@quec-app-sdk/user-sdk": "file:../../QuecUserSdk",
+    "@quec-app-basic/oem-app-config": "file:../../QuecOemAppConfig"
   }
 }

@@ -1,5 +1,5 @@
 import { UIContext } from '@kit.ArkUI'
-import { QLog } from '@quec/log'
+import { QLog } from '@quec-app-basic/log'
 import {
   buildRNComponentForTag,
   DisplayMode,

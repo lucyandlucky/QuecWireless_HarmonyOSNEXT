@@ -1,5 +1,5 @@
 {
-  "name": "@quec/home-page-api",
+  "name": "@quec-app-business/home-page-api",
   "version": "1.0.0",
   "description": "Public page provider contract for the QuecHomePage feature.",
   "main": "Index.ets",

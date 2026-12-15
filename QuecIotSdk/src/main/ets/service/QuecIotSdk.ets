@@ -1,7 +1,7 @@
 import { common } from '@kit.AbilityKit'
-import { QuecNetworkV2 } from '@quec/network-v2'
-import { QuecCommonManager } from '@quec/common-tools'
-import { IQuecSdkConfig, QuecSdkConfig } from '@quec/sdk-config'
+import { QuecNetworkV2 } from '@quec-app-sdk/network-v2'
+import { QuecCommonManager } from '@quec-app-sdk/common-tools'
+import { IQuecSdkConfig, QuecSdkConfig } from '@quec-app-sdk/sdk-config'
 
 export class QuecIotSdk {
   public static startWithConfig(context: common.ApplicationContext, serviceType: number,

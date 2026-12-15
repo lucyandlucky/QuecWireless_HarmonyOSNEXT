@@ -1,5 +1,5 @@
 import { HMServiceProvider } from '@hadss/hmrouter'
-import { HOME_PAGE_SERVICE, IQuecHomePageService } from '@quec/home-page-api'
+import { HOME_PAGE_SERVICE, IQuecHomePageService } from '@quec-app-business/home-page-api'
 
 import { homePageBuilder } from '../components/HomePage/HomePageBuilder'
 

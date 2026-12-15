@@ -1,5 +1,5 @@
 import { common } from '@kit.AbilityKit'
-import { QuecMmkvManager } from '@quec/mmkv'
+import { QuecMmkvManager } from '@quec-app-basic/mmkv'
 import { QuecCommonConstants } from '../constants/QuecCommonConstants'
 
 export class QuecCommonManager {

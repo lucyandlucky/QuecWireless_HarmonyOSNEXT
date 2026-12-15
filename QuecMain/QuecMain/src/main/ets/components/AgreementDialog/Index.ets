@@ -1,6 +1,6 @@
 import window from '@ohos.window'
-import { IQuecDialogContent } from '@quec/basic-ui'
-import { PolicyType } from '@quec/privacy-policy-api'
+import { IQuecDialogContent } from '@quec-app-basic/basic-ui'
+import { PolicyType } from '@quec-app-business/privacy-policy-api'
 
 export class AgreementDialogData {
   onAgree: () => void = () => {}

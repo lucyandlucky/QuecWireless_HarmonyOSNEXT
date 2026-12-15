@@ -1,10 +1,10 @@
 import { HMRouter } from '@hadss/hmrouter';
-import { getWindowInsetsState, WindowInsetsState } from '@quec/basic-ui';
-import { QuecHomePageServiceManager } from '@quec/home-page-api';
-import { QLog } from '@quec/log';
-import { MainConstants } from '@quec/main-api';
-import { QuecOemTab, QuecOemTabTitles } from '@quec/oem-app-config';
-import { QuecPersonalCenterServiceManager } from '@quec/personal-center-api';
+import { getWindowInsetsState, WindowInsetsState } from '@quec-app-basic/basic-ui';
+import { QuecHomePageServiceManager } from '@quec-app-business/home-page-api';
+import { QLog } from '@quec-app-basic/log';
+import { MainConstants } from '@quec-app-business/main-api';
+import { QuecOemTab, QuecOemTabTitles } from '@quec-app-basic/oem-app-config';
+import { QuecPersonalCenterServiceManager } from '@quec-app-business/personal-center-api';
 
 import { MainTabBarItem } from '../components/MainTabBarItem/Index';
 import { TabContentHost } from '../components/TabContentHost/Index';

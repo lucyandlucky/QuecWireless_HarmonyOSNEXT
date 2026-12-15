@@ -1,5 +1,5 @@
-import { QuecDialog, IQuecDialogContent, IQuecDialogHandle } from '@quec/basic-ui'
-import { QLog } from '@quec/log'
+import { QuecDialog, IQuecDialogContent, IQuecDialogHandle } from '@quec-app-basic/basic-ui'
+import { QLog } from '@quec-app-basic/log'
 import {
   LogBoxDialog,
   LogBoxTurboModule,

@@ -1,6 +1,6 @@
 import { AbilityConstant, Want } from '@kit.AbilityKit';
 import { HMRouterMgr } from '@hadss/hmrouter';
-import { QLog } from '@quec/log';
+import { QLog } from '@quec-app-basic/log';
 import { RNAbility } from '@rnoh/react-native-openharmony';
 
 export default class EntryAbility extends RNAbility {

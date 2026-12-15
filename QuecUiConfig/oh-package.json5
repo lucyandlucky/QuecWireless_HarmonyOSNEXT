@@ -1,5 +1,5 @@
 {
-  "name": "@quec/ui-config",
+  "name": "@quec-app-basic/ui-config",
   "version": "1.0.0",
   "description": "Please describe the basic information.",
   "main": "Index.ets",

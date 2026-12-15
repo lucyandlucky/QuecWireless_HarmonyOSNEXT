@@ -1,4 +1,4 @@
-import { QuecUserService } from '@quec/user-sdk'
+import { QuecUserService } from '@quec-app-sdk/user-sdk'
 
 import { PersonalCenterUiState } from './PersonalCenterUiState'
 

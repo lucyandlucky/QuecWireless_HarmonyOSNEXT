@@ -1,7 +1,7 @@
 import { HMRouterMgr } from '@hadss/hmrouter'
-import { getWindowInsetsState, WindowInsetsState } from '@quec/basic-ui'
-import { QuecUserCenterId, QuecUserCenterMainModel, QuecUserCenterSubModel } from '@quec/oem-app-config'
-import { PersonalCenterConstants } from '@quec/personal-center-api'
+import { getWindowInsetsState, WindowInsetsState } from '@quec-app-basic/basic-ui'
+import { QuecUserCenterId, QuecUserCenterMainModel, QuecUserCenterSubModel } from '@quec-app-basic/oem-app-config'
+import { PersonalCenterConstants } from '@quec-app-business/personal-center-api'
 
 import { PersonalCenterHeader } from '../PersonalCenterHeader/Index'
 import { PersonalCenterMenuItem } from '../PersonalCenterMenuItem/Index'

@@ -1,4 +1,4 @@
-import { QuecDeviceListParamsModel, IQuecDeviceModel, QuecDeviceService } from '@quec/device-sdk'
+import { QuecDeviceListParamsModel, IQuecDeviceModel, QuecDeviceService } from '@quec-app-sdk/device-sdk'
 
 import { DeviceListUiState } from './DeviceListUiState'
 

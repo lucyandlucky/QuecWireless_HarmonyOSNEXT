@@ -1,4 +1,4 @@
-import { QuecUserCenterSubModel } from '@quec/oem-app-config'
+import { QuecUserCenterSubModel } from '@quec-app-basic/oem-app-config'
 
 import { QuecPersonalCenterResources } from './QuecPersonalCenterResources'
 

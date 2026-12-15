@@ -1,4 +1,4 @@
-import { IQuecUserModel } from '@quec/user-sdk'
+import { IQuecUserModel } from '@quec-app-sdk/user-sdk'
 
 @ObservedV2
 export class PersonalCenterUiState {

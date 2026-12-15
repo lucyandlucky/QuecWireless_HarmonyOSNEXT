@@ -1,5 +1,5 @@
 {
-  "name": "@quec/privacy-policy-api",
+  "name": "@quec-app-business/privacy-policy-api",
   "version": "1.0.0",
   "description": "Public route contracts for the privacy policy feature.",
   "main": "Index.ets",

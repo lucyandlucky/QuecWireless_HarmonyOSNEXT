@@ -1,9 +1,9 @@
 import { AbilityStage, common } from '@kit.AbilityKit';
-import { QuecIotSdk, IQuecSdkConfig } from '@quec/iot-sdk'
-import { QuecCommonManager } from '@quec/common-tools'
-import { QLog } from '@quec/log';
-import { QuecOemConfigManager } from '@quec/oem-app-config';
-import { QuecRegion } from '@quec/oem-app-config'
+import { QuecIotSdk, IQuecSdkConfig } from '@quec-app-sdk/iot-sdk'
+import { QuecCommonManager } from '@quec-app-sdk/common-tools'
+import { QLog } from '@quec-app-basic/log';
+import { QuecOemConfigManager } from '@quec-app-basic/oem-app-config';
+import { QuecRegion } from '@quec-app-basic/oem-app-config'
 
 const TAG: string = 'QuecAbilityStage'
 

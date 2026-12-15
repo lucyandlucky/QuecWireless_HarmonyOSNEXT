@@ -1,5 +1,5 @@
-import { QLog } from '@quec/log';
-import { QuecOemTabTitles } from '@quec/oem-app-config';
+import { QLog } from '@quec-app-basic/log';
+import { QuecOemTabTitles } from '@quec-app-basic/oem-app-config';
 
 const TAG: string = 'QuecTabResources'
 const PNG_SUFFIX: string = '.png'

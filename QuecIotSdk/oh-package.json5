@@ -1,15 +1,15 @@
 {
-  "name": "@quec/iot-sdk",
+  "name": "@quec-app-sdk/iot-sdk",
   "version": "1.0.0",
   "description": "Quectel IoT SDK bootstrap for HarmonyOS.",
   "main": "Index.ets",
   "author": "",
   "license": "Apache-2.0",
   "dependencies": {
-    "@quec/sdk-config": "file:../QuecSdkConfig",
-    "@quec/common-tools": "file:../QuecCommonTools",
-    "@quec/network-v2": "file:../QuecNetworkV2",
-    "@quec/user-sdk": "file:../QuecUserSdk",
-    "@quec/device-sdk": "file:../QuecDeviceSdk"
+    "@quec-app-sdk/sdk-config": "file:../QuecSdkConfig",
+    "@quec-app-sdk/common-tools": "file:../QuecCommonTools",
+    "@quec-app-sdk/network-v2": "file:../QuecNetworkV2",
+    "@quec-app-sdk/user-sdk": "file:../QuecUserSdk",
+    "@quec-app-sdk/device-sdk": "file:../QuecDeviceSdk"
   }
 }

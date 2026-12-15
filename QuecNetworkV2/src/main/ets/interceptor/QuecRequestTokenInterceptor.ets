@@ -1,6 +1,6 @@
 import { InternalAxiosRequestConfig } from '@ohos/axios'
-import { QuecMmkvManager } from '@quec/mmkv'
-import { QuecTokenManager } from '@quec/common-tools'
+import { QuecMmkvManager } from '@quec-app-basic/mmkv'
+import { QuecTokenManager } from '@quec-app-sdk/common-tools'
 import { IQuecRequestInterceptor } from './QuecRequestInterceptor'
 
 export class QuecRequestTokenInterceptor implements IQuecRequestInterceptor {

@@ -1,5 +1,5 @@
 {
-  "name": "@quec/login",
+  "name": "@quec-app-business/login",
   "version": "1.0.0",
   "description": "Quectel login feature library for HarmonyOS.",
   "main": "Index.ets",
@@ -7,12 +7,12 @@
   "license": "Apache-2.0",
   "dependencies": {
     "@hadss/hmrouter": "1.2.4",
-    "@quec/ui-config": "file:../../QuecUiConfig",
-    "@quec/basic-ui": "file:../../QuecBasicUi",
-    "@quec/foundation": "file:../../QuecFoundation",
-    "@quec/login-api": "file:../QuecLoginApi",
-    "@quec/main-api": "file:../../QuecMain/QuecMainApi",
-    "@quec/user-sdk": "file:../../QuecUserSdk",
-    "@quec/privacy-policy-api": "file:../../QuecPrivacyPolicy/QuecPrivacyPolicyApi"
+    "@quec-app-basic/ui-config": "file:../../QuecUiConfig",
+    "@quec-app-basic/basic-ui": "file:../../QuecBasicUi",
+    "@quec-app-basic/foundation": "file:../../QuecFoundation",
+    "@quec-app-business/login-api": "file:../QuecLoginApi",
+    "@quec-app-business/main-api": "file:../../QuecMain/QuecMainApi",
+    "@quec-app-sdk/user-sdk": "file:../../QuecUserSdk",
+    "@quec-app-business/privacy-policy-api": "file:../../QuecPrivacyPolicy/QuecPrivacyPolicyApi"
   }
 }

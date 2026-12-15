@@ -1,5 +1,5 @@
 {
-  "name": "@quec/foundation",
+  "name": "@quec-app-basic/foundation",
   "version": "1.0.0",
   "description": "Quectel shared foundation utilities for HarmonyOS.",
   "main": "Index.ets",

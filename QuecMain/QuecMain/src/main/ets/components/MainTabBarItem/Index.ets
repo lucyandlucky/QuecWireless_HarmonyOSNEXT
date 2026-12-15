@@ -1,4 +1,4 @@
-import { QuecOemTab } from '@quec/oem-app-config';
+import { QuecOemTab } from '@quec-app-basic/oem-app-config';
 
 import { QuecTabResources } from './QuecTabResources';
 

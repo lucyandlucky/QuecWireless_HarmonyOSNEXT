@@ -1,5 +1,5 @@
 {
-  "name": "@quec/sdk-config",
+  "name": "@quec-app-sdk/sdk-config",
   "version": "1.0.0",
   "description": "Quectel shared SDK runtime configuration for HarmonyOS.",
   "main": "Index.ets",

@@ -1,5 +1,5 @@
 {
-  "name": "@quec/device-list",
+  "name": "@quec-app-business/device-list",
   "version": "1.0.0",
   "description": "Embeddable device list and its service provider.",
   "main": "Index.ets",
@@ -7,9 +7,9 @@
   "license": "Apache-2.0",
   "dependencies": {
     "@hadss/hmrouter": "1.2.4",
-    "@quec/device-list-api": "file:../QuecDeviceListApi",
-    "@quec/panel-api": "file:../../QuecPanel/QuecPanelApi",
-    "@quec/device-sdk": "file:../../QuecDeviceSdk",
-    "@quec/ui-config": "file:../../QuecUiConfig"
+    "@quec-app-business/device-list-api": "file:../QuecDeviceListApi",
+    "@quec-app-business/panel-api": "file:../../QuecPanel/QuecPanelApi",
+    "@quec-app-sdk/device-sdk": "file:../../QuecDeviceSdk",
+    "@quec-app-basic/ui-config": "file:../../QuecUiConfig"
   }
 }

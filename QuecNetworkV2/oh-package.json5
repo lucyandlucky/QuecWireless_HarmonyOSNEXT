@@ -1,5 +1,5 @@
 {
-  "name": "@quec/network-v2",
+  "name": "@quec-app-sdk/network-v2",
   "version": "2.0.0",
   "description": "Quectel network library V2 for HarmonyOS.",
   "main": "Index.ets",
@@ -7,8 +7,8 @@
   "license": "Apache-2.0",
   "dependencies": {
     "@ohos/axios": "2.2.15",
-    "@quec/log": "file:../QuecLog",
-    "@quec/mmkv": "file:../QuecMmkv",
-    "@quec/common-tools": "file:../QuecCommonTools"
+    "@quec-app-basic/log": "file:../QuecLog",
+    "@quec-app-basic/mmkv": "file:../QuecMmkv",
+    "@quec-app-sdk/common-tools": "file:../QuecCommonTools"
   }
 }

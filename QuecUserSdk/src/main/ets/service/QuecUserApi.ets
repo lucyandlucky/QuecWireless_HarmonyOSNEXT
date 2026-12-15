@@ -1,4 +1,4 @@
-import { QuecApiUrl, QuecFormBody, QuecNetworkV2, IQuecPaaSResponse } from '@quec/network-v2'
+import { QuecApiUrl, QuecFormBody, QuecNetworkV2, IQuecPaaSResponse } from '@quec-app-sdk/network-v2'
 import { IQuecLoginTokenData, IQuecUserModel } from '../model/QuecUserModel'
 
 export interface IQuecUserDataSource {

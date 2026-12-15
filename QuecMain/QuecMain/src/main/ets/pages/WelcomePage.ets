@@ -1,9 +1,9 @@
 import common from '@ohos.app.ability.common'
-import { QuecDialog, IQuecDialogHandle } from '@quec/basic-ui'
-import { IPolicyRouteParams, PolicySource, PolicyType, PrivacyPolicyConstants } from '@quec/privacy-policy-api'
+import { QuecDialog, IQuecDialogHandle } from '@quec-app-basic/basic-ui'
+import { IPolicyRouteParams, PolicySource, PolicyType, PrivacyPolicyConstants } from '@quec-app-business/privacy-policy-api'
 import { HMLifecycleState, HMRouter, HMRouterMgr, IHMLifecycleOwner } from '@hadss/hmrouter'
-import { LoginConstants } from '@quec/login-api'
-import { MainConstants } from '@quec/main-api'
+import { LoginConstants } from '@quec-app-business/login-api'
+import { MainConstants } from '@quec-app-business/main-api'
 import { QuecAgreementStorage } from '../service/QuecAgreementStorage'
 import { AgreementDialogData, buildAgreementDialog } from '../components/AgreementDialog/Index'
 

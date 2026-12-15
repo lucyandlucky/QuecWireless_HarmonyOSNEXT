@@ -1,4 +1,4 @@
-import { IQuecDeviceModel } from '@quec/device-sdk'
+import { IQuecDeviceModel } from '@quec-app-sdk/device-sdk'
 
 @ObservedV2
 export class DeviceListUiState {

@@ -1,5 +1,5 @@
 import { i18n } from '@kit.LocalizationKit';
-import { PolicyType } from '@quec/privacy-policy-api';
+import { PolicyType } from '@quec-app-business/privacy-policy-api';
 
 import { IPolicyDocument } from '../model/PolicyDocument';
 import { IPolicyTermDto } from '../service/PolicyTermDto';

@@ -1,4 +1,4 @@
-import { IQuecDialogContent } from '@quec/basic-ui'
+import { IQuecDialogContent } from '@quec-app-basic/basic-ui'
 
 export interface IQuecRNErrorDialogData {
   onBack: () => void

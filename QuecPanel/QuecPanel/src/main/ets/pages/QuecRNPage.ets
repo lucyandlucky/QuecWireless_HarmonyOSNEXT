@@ -1,7 +1,7 @@
 import { HMLifecycleState, HMParamType, HMRouter, HMRouterMgr, IHMLifecycleOwner } from '@hadss/hmrouter'
-import { getWindowInsetsState, WindowInsetsState } from '@quec/basic-ui'
-import { IQuecPanelInfo } from '@quec/panel-api'
-import { QuecRNController, QuecRNView } from '@quec/rn-container'
+import { getWindowInsetsState, WindowInsetsState } from '@quec-app-basic/basic-ui'
+import { IQuecPanelInfo } from '@quec-app-business/panel-api'
+import { QuecRNController, QuecRNView } from '@quec-app-basic/rn-container'
 
 import { RN_PAGE_ROUTE } from '../constants/QuecPanelRoutes'
 import { PanelViewModel } from '../viewmodel/PanelViewModel'

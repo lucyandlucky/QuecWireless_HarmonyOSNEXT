@@ -1,5 +1,5 @@
 {
-  "name": "@quec/main-api",
+  "name": "@quec-app-business/main-api",
   "version": "1.0.0",
   "description": "Public route contracts for the QuecMain feature.",
   "main": "Index.ets",

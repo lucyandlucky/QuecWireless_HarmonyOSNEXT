@@ -1,4 +1,4 @@
-import { QuecUserCenterId } from '@quec/oem-app-config'
+import { QuecUserCenterId } from '@quec-app-basic/oem-app-config'
 
 const MENU_TITLES: Map<string, Resource> = new Map<string, Resource>()
 MENU_TITLES.set('quec_custom_usercenter_device', $r('app.string.quec_custom_usercenter_device'))

@@ -1,4 +1,4 @@
-import { QuecSdkConfig } from '@quec/sdk-config'
+import { QuecSdkConfig } from '@quec-app-sdk/sdk-config'
 
 export class GlobalConfig {
   public static getAppId(): string {

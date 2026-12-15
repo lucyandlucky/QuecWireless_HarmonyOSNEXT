@@ -1,5 +1,5 @@
 import { AxiosError, AxiosRequestConfig, AxiosResponse, FormData, InternalAxiosRequestConfig } from '@ohos/axios'
-import { QLog } from '@quec/log'
+import { QLog } from '@quec-app-basic/log'
 import { IQuecInspectorEvent, QuecInspectorReporter } from './QuecInspectorReporter'
 
 const TAG: string = 'QuecHttpLog'
