@@ -17,6 +17,6 @@ export function getPersonalCenterRouteState(): PersonalCenterUiState {
     return params.state
   }
   const state: PersonalCenterUiState = new PersonalCenterUiState()
-  state.user = QuecUserService.getUserModel()
+  state.user = QuecUserService.getInstance().getUserModel()
   return state
 }

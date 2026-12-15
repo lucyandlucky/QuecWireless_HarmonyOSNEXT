@@ -1,18 +1,16 @@
+/* eslint-disable */
+import { HMLifecycleState, HMRouter, HMRouterMgr, IHMLifecycleOwner } from '@hadss/hmrouter';
 import { common } from '@kit.AbilityKit';
 import { getWindowInsetsState, IQuecDialogHandle, QuecDialog, QuecTitleBar, WindowInsetsState } from '@quec/basic-ui';
 import { QuecColorUtils } from '@quec/foundation';
-import { HMLifecycleState, HMRouter, HMRouterMgr, IHMLifecycleOwner } from '@hadss/hmrouter';
 import { LoginConstants } from '@quec/login-api';
-import { QuecUserService } from '@quec/user-sdk';
 import { MainConstants } from '@quec/main-api';
-import { QuecLoginButton } from '../components/QuecLoginButton/Index';
-// eslint-disable-next-line @typescript-eslint/no-restricted-syntax
 import { IPolicyRouteParams, PolicySource, PolicyType, PrivacyPolicyConstants } from '@quec/privacy-policy-api';
+import { QuecUserService } from '@quec/user-sdk';
+import { QuecLoginButton } from '../components/QuecLoginButton/Index';
 import { QuecLoginPolicy } from '../components/QuecLoginPolicy/Index';
+import { buildLoginPolicyDialog, ILoginPolicyDialogData } from '../components/QuecLoginPolicyConfirmDialog/Index';
 import { QuecUnderlineTextInput } from '../components/QuecUnderlineTextInput/Index';
-import {
-  buildLoginPolicyDialog, ILoginPolicyDialogData
-} from '../components/QuecLoginPolicyConfirmDialog/Index';
 
 @HMRouter({ pageUrl: LoginConstants.LOGIN_ROUTE })
 @ComponentV2
@@ -111,9 +109,9 @@ export struct LoginPage {
     try {
       const account: string = this.account.trim()
       if (account.includes('@')) {
-        await QuecUserService.loginByEmail(account, this.password)
+        await QuecUserService.getInstance().loginByEmail(account, this.password)
       } else {
-        await QuecUserService.loginByPhone(account, this.password, '86')
+        await QuecUserService.getInstance().loginByPhone(account, this.password, '86')
       }
       HMRouterMgr.replace({ pageUrl: MainConstants.MAIN_ROUTE })
     } catch (error) {

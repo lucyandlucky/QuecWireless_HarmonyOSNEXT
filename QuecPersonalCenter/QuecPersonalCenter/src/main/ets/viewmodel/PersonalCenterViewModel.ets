@@ -26,7 +26,7 @@ export class PersonalCenterViewModel {
       return
     }
     this.initialized = true
-    this.state.user = QuecUserService.getUserModel()
+    this.state.user = QuecUserService.getInstance().getUserModel()
     this.refreshUserInfo()
   }
 
@@ -37,7 +37,7 @@ export class PersonalCenterViewModel {
     const version: number = ++this.requestVersion
     this.state.loadingUser = true
     try {
-      const user = await QuecUserService.getUserInfo()
+      const user = await QuecUserService.getInstance().getUserInfo()
       if (version === this.requestVersion) {
         this.state.user = user
       }

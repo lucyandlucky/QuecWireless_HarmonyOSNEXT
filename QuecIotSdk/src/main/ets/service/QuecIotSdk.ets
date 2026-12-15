@@ -2,7 +2,6 @@ import { common } from '@kit.AbilityKit'
 import { AxiosHeaders, QuecNetworkV2 } from '@quec/network-v2'
 import { QuecCommonManager } from '@quec/common-tools'
 import { IQuecSdkConfig, QuecSdkConfig } from '@quec/sdk-config'
-import { QuecUserService } from '@quec/user-sdk'
 
 export class QuecIotSdk {
   public static startWithConfig(context: common.ApplicationContext, serviceType: number,
@@ -20,6 +19,5 @@ export class QuecIotSdk {
     headers.set('appVersion', QuecSdkConfig.getInstance().current.appVersion)
     headers.set('appSystemType', 'harmony')
     QuecNetworkV2.init({ headers: headers })
-    QuecUserService.init()
   }
 }

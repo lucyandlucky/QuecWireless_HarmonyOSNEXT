@@ -26,7 +26,7 @@ function resolveRootUrl(): string {
   if (!QuecAgreementStorage.hasAgreed()) {
     return MainConstants.WELCOME_ROUTE
   }
-  return QuecUserService.isLogin() ? MainConstants.MAIN_ROUTE : LoginConstants.LOGIN_ROUTE
+  return QuecUserService.getInstance().isLogin() ? MainConstants.MAIN_ROUTE : LoginConstants.LOGIN_ROUTE
 }
 
 @Entry

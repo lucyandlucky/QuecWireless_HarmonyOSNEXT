@@ -15,7 +15,7 @@ export class PersonalCenterSettingsViewModel {
     }
     this.state.isLoggingOut = true
     try {
-      await QuecUserService.logout()
+      await QuecUserService.getInstance().logout()
       return true
     } finally {
       this.state.isLoggingOut = false
