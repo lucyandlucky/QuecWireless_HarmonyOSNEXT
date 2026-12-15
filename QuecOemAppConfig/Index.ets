@@ -1,4 +1,4 @@
-export { IQuecOemAppConfig } from './src/main/ets/model/QuecOemAppConfig'
+export { IQuecOemAppConfig, IQuecOemNetworkConfig } from './src/main/ets/model/QuecOemAppConfig'
 
 export { QuecOemConfigManager } from './src/main/ets/service/QuecOemConfigManager'
 

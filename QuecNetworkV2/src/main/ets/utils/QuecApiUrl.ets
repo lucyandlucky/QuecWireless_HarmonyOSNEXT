@@ -1,12 +1,12 @@
-import { QuecOemConfigManager } from '@quec/oem-app-config'
+import { GlobalConfig } from '@quec/common-tools'
 
 export class QuecApiUrl {
   public static paas(path: string): string {
-    return QuecApiUrl.join(QuecOemConfigManager.current.network.baseUrl, path, 'baseUrl')
+    return QuecApiUrl.join(GlobalConfig.getBaseUrl(), path, 'baseUrl')
   }
 
   public static saas(path: string): string {
-    return QuecApiUrl.join(QuecOemConfigManager.current.network.saasUrl, path, 'saasUrl')
+    return QuecApiUrl.join(GlobalConfig.getSaasUrl(), path, 'saasUrl')
   }
 
   private static join(host: string, path: string, field: string): string {

@@ -1,4 +1,4 @@
-export { QuecUserSdkConfig } from "./src/main/ets/config/QuecUserSdkConfig";
+export { QuecUserSdkConfig } from './src/main/ets/config/QuecUserSdkConfig'
 
 export {
   IQuecTokenInfo, IQuecLoginTokenData, IQuecUserModel

@@ -1,5 +1,6 @@
 import { QuecMmkvManager } from '@quec/mmkv'
-import { QuecFormBody, IQuecPaaSResponse, QuecTokenManager } from '@quec/network-v2'
+import { QuecTokenManager } from '@quec/common-tools'
+import { QuecFormBody, IQuecPaaSResponse } from '@quec/network-v2'
 import { QuecUserSdkConfig } from '../config/QuecUserSdkConfig'
 import { QuecUserConstants } from '../constants/QuecUserConstants'
 import { IQuecLoginTokenData, IQuecUserModel } from '../model/QuecUserModel'
@@ -13,7 +14,7 @@ export class QuecUserService {
   private readonly dataSource: IQuecUserDataSource
   private currentUser: IQuecUserModel | undefined
 
-  private constructor(config: QuecUserSdkConfig) {
+  private constructor(config?: QuecUserSdkConfig) {
     this.loginBuilder = new QuecLoginRequestBuilder(config)
     this.dataSource = new QuecUserApi()
   }
@@ -110,7 +111,7 @@ export class QuecUserService {
     service.clearLoginInfo()
   }
 
-  public static init(config: QuecUserSdkConfig): void {
+  public static init(config?: QuecUserSdkConfig): void {
     QuecUserService.instance = new QuecUserService(config)
   }
 

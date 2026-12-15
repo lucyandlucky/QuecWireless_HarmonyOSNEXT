@@ -1,0 +1,7 @@
+{
+  "module": {
+    "name": "QuecCommonTools",
+    "type": "har",
+    "deviceTypes": ["default"]
+  }
+}

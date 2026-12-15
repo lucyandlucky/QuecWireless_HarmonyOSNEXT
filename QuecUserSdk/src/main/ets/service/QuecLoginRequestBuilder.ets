@@ -1,13 +1,14 @@
 import { QuecDigestUtils } from '@quec/encrypt';
+import { GlobalConfig } from '@quec/common-tools'
 import { QuecFormBody } from '@quec/network-v2';
-import { QuecUserSdkConfig } from '../config/QuecUserSdkConfig';
+import { QuecUserSdkConfig } from '../config/QuecUserSdkConfig'
 import { QuecEncryptedPassword, QuecPasswordEncryptor } from './QuecPasswordEncryptor';
 
 export class QuecLoginRequestBuilder {
-  private readonly config: QuecUserSdkConfig
+  private readonly legacyConfig: QuecUserSdkConfig | undefined
 
-  constructor(config: QuecUserSdkConfig) {
-    this.config = config
+  constructor(config?: QuecUserSdkConfig) {
+    this.legacyConfig = config
   }
 
   public buildEmailPasswordLogin(email: string, password: string): QuecFormBody {
@@ -18,7 +19,7 @@ export class QuecLoginRequestBuilder {
     const encrypted: QuecEncryptedPassword = QuecPasswordEncryptor.encrypt(password)
 
     const signatureSource: string =
-      email + encrypted.encryptedPassword + encrypted.random + this.config.userDomainSecret
+      email + encrypted.encryptedPassword + encrypted.random + this.getUserDomainSecret()
     const signature: string = QuecDigestUtils.sha256(signatureSource)
 
     if (signature.length === 0) {
@@ -29,7 +30,7 @@ export class QuecLoginRequestBuilder {
     formBody['email'] = email
     formBody['pwd'] = encrypted.encryptedPassword
     formBody['random'] = encrypted.random
-    formBody['userDomain'] = this.config.userDomain
+    formBody['userDomain'] = this.getUserDomain()
     formBody['signature'] = signature
 
     return formBody
@@ -46,7 +47,7 @@ export class QuecLoginRequestBuilder {
     const normalizedCode: string = this.normalizeInternationalCode(internationalCode)
     const encrypted: QuecEncryptedPassword = QuecPasswordEncryptor.encrypt(password)
     const signatureSource: string =
-      normalizedCode + phone + encrypted.encryptedPassword + encrypted.random + this.config.userDomainSecret
+      normalizedCode + phone + encrypted.encryptedPassword + encrypted.random + this.getUserDomainSecret()
     const signature: string = QuecDigestUtils.sha256(signatureSource)
 
     if (signature.length === 0) {
@@ -60,7 +61,7 @@ export class QuecLoginRequestBuilder {
     formBody['phone'] = phone
     formBody['pwd'] = encrypted.encryptedPassword
     formBody['random'] = encrypted.random
-    formBody['userDomain'] = this.config.userDomain
+    formBody['userDomain'] = this.getUserDomain()
     formBody['signature'] = signature
 
     return formBody
@@ -69,5 +70,13 @@ export class QuecLoginRequestBuilder {
 
   private normalizeInternationalCode(value?: string): string {
     return value?.split('+').join('') ?? ''
+  }
+
+  private getUserDomain(): string {
+    return this.legacyConfig?.userDomain ?? GlobalConfig.getUserDomain()
+  }
+
+  private getUserDomainSecret(): string {
+    return this.legacyConfig?.userDomainSecret ?? GlobalConfig.getUserDomainSecret()
   }
 }

@@ -1,0 +1,7 @@
+{
+  "module": {
+    "name": "QuecSdkConfig",
+    "type": "har",
+    "deviceTypes": ["default"]
+  }
+}

@@ -117,6 +117,14 @@
       "srcPath": "./QuecNetworkV2",
     },
     {
+      "name": "QuecSdkConfig",
+      "srcPath": "./QuecSdkConfig",
+    },
+    {
+      "name": "QuecCommonTools",
+      "srcPath": "./QuecCommonTools",
+    },
+    {
       "name": "QuecMmkv",
       "srcPath": "./QuecMmkv",
     },
@@ -143,6 +151,10 @@
     {
       "name": "QuecDeviceSdk",
       "srcPath": "./QuecDeviceSdk",
+    },
+    {
+      "name": "QuecIotSdk",
+      "srcPath": "./QuecIotSdk",
     },
     {
       "name": "QuecOemAppConfig",

@@ -13,7 +13,7 @@ export { IQuecApiResponse } from './src/main/ets/model/QuecApiResponse'
 export { IQuecPaaSResponse } from './src/main/ets/model/QuecPaaSResponse'
 export { IQuecPaaSListResponse, IQuecPaaSPageData } from './src/main/ets/model/QuecPaaSListResponse'
 export { QuecFormBody } from './src/main/ets/model/QuecRequestConfig'
-export { QuecTokenManager } from './src/main/ets/service/QuecTokenManager'
+export { QuecTokenManager } from '@quec/common-tools'
 
 export {
   AxiosAdapter,

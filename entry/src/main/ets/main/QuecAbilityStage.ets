@@ -1,23 +1,47 @@
 import { AbilityStage, common } from '@kit.AbilityKit';
+import { QuecIotSdk, IQuecSdkConfig } from '@quec/iot-sdk'
+import { QuecCommonManager } from '@quec/common-tools'
 import { QLog } from '@quec/log';
-import { QuecMmkvManager } from '@quec/mmkv';
 import { QuecOemConfigManager } from '@quec/oem-app-config';
-
-import { setupNetwork } from '../setup/network';
-import { setupUserSdk } from '../setup/user';
+import { QuecRegion } from '@quec/oem-app-config'
 
 const TAG: string = 'QuecAbilityStage'
 
 export default class QuecAbilityStage extends AbilityStage {
   onCreate(): void {
     const applicationContext: common.ApplicationContext = this.context.getApplicationContext()
-    QuecMmkvManager.init(applicationContext)
     QLog.init(applicationContext)
     QLog.i(TAG, 'onCreate')
     try {
-      const config = QuecOemConfigManager.init(applicationContext)
-      setupNetwork(config.configId, config.appVersion)
-      setupUserSdk(config.network)
+      const commonManager = QuecCommonManager.getInstance()
+      commonManager.init(applicationContext)
+      const savedRegion = commonManager.getServiceType(QuecRegion.CHINA)
+      const config = QuecOemConfigManager.init(applicationContext, savedRegion)
+      const region = config.region
+      const network = QuecOemConfigManager.getNetwork(config.network, region)
+      const sdkConfig: IQuecSdkConfig = {
+        appId: config.configId.toString(),
+        appVersion: config.appVersion,
+        baseUrl: network.baseUrl,
+        saasUrl: network.saasUrl,
+        webSocketUrl: network.webSocketUrl,
+        webSocketV2Url: network.webSocketV2Url,
+        bootstrapUrl: network.bootstrapUrl,
+        bootstrapPath: network.bootstrapPath,
+        bootstrapToken: network.bootstrapToken,
+        userDomain: network.userDomain,
+        userDomainSecret: network.userDomainSecret,
+        ssid: network.ssid,
+        resetPswStid: network.resetPswStid,
+        loginStid: network.loginStid,
+        registerStid: network.registerStid,
+        cancelStid: network.cancelStid,
+        eaid: network.eaid,
+        resetPswEtid: network.resetPswEtid,
+        registerEtid: network.registerEtid,
+        cancelEtid: network.cancelEtid
+      }
+      QuecIotSdk.startWithConfig(applicationContext, region, sdkConfig)
     } catch (error) {
       const failure = error instanceof Error ? error : new Error('Application initialization failed')
       QLog.e(TAG, failure.message)

@@ -1,6 +1,5 @@
 {
   "src": [
-    "pages/AppRoot",
-    "pages/QuecEncryptDemoPage"
+    "pages/AppRoot"
   ]
 }

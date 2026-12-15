@@ -1,22 +1,20 @@
 import { common } from '@kit.AbilityKit'
 import { url, util } from '@kit.ArkTS'
 import { QLog } from '@quec/log'
-import { QuecMmkvManager } from '@quec/mmkv'
 import { parse } from 'yaml'
 
-import { IQuecOemAppConfig } from '../model/QuecOemAppConfig'
+import { IQuecOemAppConfig, IQuecOemNetworkConfig } from '../model/QuecOemAppConfig'
 import { QuecOemNetworkConfigModel } from '../model/QuecOemNetworkConfigModel'
 import { QuecRegion } from '../model/QuecRegion'
 import { QuecOemAppTabConfigParser } from '../parser/QuecOemAppTabConfigParser'
 import { QuecOemBasicConfigParser } from '../parser/QuecOemBasicConfigParser'
 import { QuecOemBusinessConfigParser } from '../parser/QuecOemBusinessConfigParser'
 import { QuecOemNetworkConfigParser } from '../parser/QuecOemNetworkConfigParser'
-import { QuecOemRawReader as R, QuecRawValue } from '../parser/QuecOemRawReader'
+import { QuecOemRawReader as R, QuecRawObject, QuecRawValue } from '../parser/QuecOemRawReader'
 import { QuecUserCenterConfigParser } from '../parser/QuecUserCenterConfigParser'
 
 const TAG: string = 'QuecOemConfigManager'
 const APP_CONFIG_PATH: string = 'config/app_config.yml'
-const SERVICE_TYPE_KEY: string = 'service_type'
 const DEFAULT_CONFIG_ID: number = 111
 
 export class QuecOemConfigManager {
@@ -30,21 +28,34 @@ export class QuecOemConfigManager {
     return config
   }
 
-  public static init(context: common.Context): IQuecOemAppConfig {
+  public static init(context: common.Context, savedRegion: number = QuecRegion.CHINA): IQuecOemAppConfig {
     const source = QuecOemConfigManager.readSource(context)
-    const storage = QuecMmkvManager.getInstance()
-    const savedRegion = storage.getInt(SERVICE_TYPE_KEY, QuecRegion.CHINA)
     const config = parseOemAppConfig(source, savedRegion)
 
     if (config.appTab.tabs.length === 0) {
       QLog.e(TAG, 'No bottom tabs configured in appTabBarConfig or business.appTab')
     }
-    if (!storage.putInt(SERVICE_TYPE_KEY, config.region)) {
-      QLog.w(TAG, 'Failed to save the selected region to MMKV')
-    }
     QuecOemConfigManager.config = config
     QLog.i(TAG, `OEM configuration loaded for ${networkKey(config.region)}`)
     return config
+  }
+
+  public static resolveRegion(area: string, savedRegion: number): QuecRegion {
+    if (area === 'china') return QuecRegion.CHINA
+    if (savedRegion === QuecRegion.NORTH_AMERICA) return QuecRegion.NORTH_AMERICA
+    if (savedRegion === QuecRegion.EUROPE) return QuecRegion.EUROPE
+    return area === 'europe' ? QuecRegion.EUROPE : QuecRegion.NORTH_AMERICA
+  }
+
+  public static getNetwork(network: IQuecOemNetworkConfig, region: QuecRegion): QuecOemNetworkConfigModel {
+    switch (region) {
+      case QuecRegion.EUROPE:
+        return network.europe
+      case QuecRegion.NORTH_AMERICA:
+        return network.northAmerica
+      default:
+        return network.china
+    }
   }
 
   private static readSource(context: common.Context): string {
@@ -71,34 +82,22 @@ export function parseOemAppConfig(source: string, savedRegion: number): IQuecOem
   }
 
   const basic = QuecOemBasicConfigParser.parse(R.object(raw, 'basic'))
-  const region = resolveRegion(basic.area, savedRegion)
+  const region = QuecOemConfigManager.resolveRegion(basic.area, savedRegion)
+  const network = parseNetworkConfig(R.object(raw, 'network'))
   const regionKey = networkKey(region)
-  const network = QuecOemNetworkConfigParser.parseRegion(R.object(R.object(raw, 'network'), regionKey))
-  validateNetwork(network, regionKey)
+  validateNetwork(QuecOemConfigManager.getNetwork(network, region), regionKey)
 
   const business = QuecOemBusinessConfigParser.parse(R.object(raw, 'business'))
   const config: IQuecOemAppConfig = {
     configId: R.number(raw, 'configId', DEFAULT_CONFIG_ID),
     appVersion: basic.appVersion,
+    basic: basic,
     region: region,
     network: network,
     appTab: QuecOemAppTabConfigParser.parse(R.objectArray(raw, 'appTabBarConfig'), business.appTab),
     userCenter: QuecUserCenterConfigParser.parse(business, basic)
   }
   return config
-}
-
-function resolveRegion(area: string, savedRegion: number): QuecRegion {
-  if (area === 'china') {
-    return QuecRegion.CHINA
-  }
-  if (savedRegion === QuecRegion.NORTH_AMERICA) {
-    return QuecRegion.NORTH_AMERICA
-  }
-  if (savedRegion === QuecRegion.EUROPE) {
-    return QuecRegion.EUROPE
-  }
-  return area === 'europe' ? QuecRegion.EUROPE : QuecRegion.NORTH_AMERICA
 }
 
 function networkKey(region: QuecRegion): string {
@@ -109,6 +108,14 @@ function networkKey(region: QuecRegion): string {
       return 'northAmerica'
     default:
       return 'china'
+  }
+}
+
+function parseNetworkConfig(raw: QuecRawObject | undefined): IQuecOemNetworkConfig {
+  return {
+    china: QuecOemNetworkConfigParser.parseRegion(R.object(raw, 'china')),
+    europe: QuecOemNetworkConfigParser.parseRegion(R.object(raw, 'europe')),
+    northAmerica: QuecOemNetworkConfigParser.parseRegion(R.object(raw, 'northAmerica'))
   }
 }
 
