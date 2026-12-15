@@ -1,6 +1,6 @@
 # QuecDeviceSdk
 
-设备 SDK HAR，包名为 `@quec/device-sdk`，通过 `QuecDeviceService.getDeviceList()` 提供普通设备列表查询。
+设备 SDK HAR，包名为 `@quec/device-sdk`，通过 `QuecDeviceService.getInstance().getDeviceList()` 提供普通设备列表查询。
 
 ```typescript
 import { QuecDeviceListParamsModel, QuecDeviceService } from '@quec/device-sdk'
@@ -8,7 +8,7 @@ import { QuecDeviceListParamsModel, QuecDeviceService } from '@quec/device-sdk'
 const params = new QuecDeviceListParamsModel()
 params.page = 1
 params.pageSize = 10
-const response = await QuecDeviceService.getDeviceList(params)
+const response = await QuecDeviceService.getInstance().getDeviceList(params)
 const devices = response.data.list
 const hasMore = response.data.hasNextPage
 ```

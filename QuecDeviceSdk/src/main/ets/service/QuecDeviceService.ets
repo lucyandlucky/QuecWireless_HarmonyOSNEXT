@@ -1,15 +1,28 @@
 import { IQuecPaaSListResponse } from '@quec/network-v2'
+
 import { QuecDeviceListParamsModel } from '../model/QuecDeviceListParamsModel'
 import { IQuecDeviceModel } from '../model/QuecDeviceModel'
 import { QuecDeviceApi } from './QuecDeviceApi'
 
 export class QuecDeviceService {
-  private static readonly api: QuecDeviceApi = new QuecDeviceApi()
+  private static instance: QuecDeviceService | undefined
+  private readonly api: QuecDeviceApi
 
-  public static async getDeviceList(
+  private constructor() {
+    this.api = new QuecDeviceApi()
+  }
+
+  public static getInstance(): QuecDeviceService {
+    if (QuecDeviceService.instance === undefined) {
+      QuecDeviceService.instance = new QuecDeviceService()
+    }
+    return QuecDeviceService.instance
+  }
+
+  public async getDeviceList(
     params: QuecDeviceListParamsModel = new QuecDeviceListParamsModel()
   ): Promise<IQuecPaaSListResponse<IQuecDeviceModel>> {
-    const response = await QuecDeviceService.api.getDeviceList(params)
+    const response = await this.api.getDeviceList(params)
 
     for (const device of response.data.list) {
       // 未提供能力位时按默认能力位处理

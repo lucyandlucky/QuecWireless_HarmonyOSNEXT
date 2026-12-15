@@ -63,7 +63,7 @@ export class DeviceListViewModel {
     this.state.refreshing = this.hasLoaded
     this.state.loadingMore = false
     try {
-      const response = await QuecDeviceService.getDeviceList(this.createParams(1))
+      const response = await QuecDeviceService.getInstance().getDeviceList(this.createParams(1))
       if (version !== this.requestVersion) {
         return
       }
@@ -88,7 +88,7 @@ export class DeviceListViewModel {
     const version = ++this.requestVersion
     this.state.loadingMore = true
     try {
-      const response = await QuecDeviceService.getDeviceList(this.createParams(this.pageNumber + 1))
+      const response = await QuecDeviceService.getInstance().getDeviceList(this.createParams(this.pageNumber + 1))
       if (version !== this.requestVersion) {
         return
       }
