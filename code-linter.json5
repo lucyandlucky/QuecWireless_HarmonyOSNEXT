@@ -16,6 +16,39 @@
     "plugin:@typescript-eslint/recommended"
   ],
   "rules": {
+    "@typescript-eslint/no-unused-vars": [
+      "warn",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "caughtErrors": "all",
+        "caughtErrorsIgnorePattern": "^_"
+      }
+    ],
+    "@typescript-eslint/no-explicit-any": "off",
+    "@typescript-eslint/explicit-function-return-type": "off",
+    "@typescript-eslint/explicit-module-boundary-types": "off",
+    "@typescript-eslint/no-redeclare": "error",
+    "eqeqeq": ["warn", "smart"],
+    "@typescript-eslint/no-restricted-syntax": [
+      "error",
+      {
+        "selector": "ImportDeclaration[source.value=/^[.]/] ~ ImportDeclaration:not([source.value=/^[.]/])",
+        "message": "包导入应放在相对路径导入之前"
+      }
+    ],
+    "@typescript-eslint/quotes": [
+      "warn",
+      "single",
+      {
+        "avoidEscape": true,
+        "allowTemplateLiterals": true
+      }
+    ],
+    "@typescript-eslint/semi": ["warn", "never"],
+    "@hw-stylistic/no-tabs": "warn",
+    "@hw-stylistic/comma-spacing": "warn",
+    "@hw-stylistic/space-infix-ops": "warn",
     "@security/no-unsafe-aes": "error",
     "@security/no-unsafe-hash": "error",
     "@security/no-unsafe-mac": "warn",

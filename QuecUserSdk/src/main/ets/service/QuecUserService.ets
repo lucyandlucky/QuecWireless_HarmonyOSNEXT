@@ -1,12 +1,13 @@
 import { QuecMmkvManager } from '@quec/mmkv'
 import { QuecTokenManager } from '@quec/common-tools'
 import { QuecFormBody, IQuecPaaSResponse } from '@quec/network-v2'
+import { JSON } from '@kit.ArkTS'
+
 import { QuecUserSdkConfig } from '../config/QuecUserSdkConfig'
 import { QuecUserConstants } from '../constants/QuecUserConstants'
 import { IQuecLoginTokenData, IQuecUserModel } from '../model/QuecUserModel'
 import { QuecLoginRequestBuilder } from './QuecLoginRequestBuilder'
 import { QuecUserApi, IQuecUserDataSource } from './QuecUserApi'
-import { JSON } from '@kit.ArkTS'
 
 export class QuecUserService {
   private static instance: QuecUserService | undefined
