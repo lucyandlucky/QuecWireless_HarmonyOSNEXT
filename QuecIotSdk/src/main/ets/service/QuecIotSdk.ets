@@ -1,5 +1,5 @@
 import { common } from '@kit.AbilityKit'
-import { AxiosHeaders, QuecNetworkV2 } from '@quec/network-v2'
+import { QuecNetworkV2 } from '@quec/network-v2'
 import { QuecCommonManager } from '@quec/common-tools'
 import { IQuecSdkConfig, QuecSdkConfig } from '@quec/sdk-config'
 
@@ -14,10 +14,6 @@ export class QuecIotSdk {
       !commonManager.configDomainSecret(config.userDomainSecret)) {
       throw new Error('Failed to save SDK common configuration')
     }
-    const headers = new AxiosHeaders()
-    headers.set('appId', QuecSdkConfig.getInstance().current.appId)
-    headers.set('appVersion', QuecSdkConfig.getInstance().current.appVersion)
-    headers.set('appSystemType', 'harmony')
-    QuecNetworkV2.init({ headers: headers })
+    QuecNetworkV2.init()
   }
 }

@@ -104,7 +104,7 @@ export class QuecNetworkV2 {
     return response.data
   }
 
-  public static init(config: CreateAxiosDefaults): void {
+  public static init(config: CreateAxiosDefaults = {}): void {
     const client: AxiosInstance = QuecNetworkV2.createClient(config)
     const sharedClient: QuecNetworkV2 | undefined = QuecNetworkV2.sharedClient
     if (sharedClient === undefined) {
