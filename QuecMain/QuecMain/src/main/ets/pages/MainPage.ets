@@ -6,8 +6,8 @@ import { MainConstants } from '@quec/main-api';
 import { QuecOemTab, QuecOemTabTitles } from '@quec/oem-app-config';
 import { QuecPersonalCenterServiceManager } from '@quec/personal-center-api';
 
-import { MainTabBarItem } from '../components/MainTabBarItem/MainTabBarItem';
-import { TabContentHost } from '../components/TabContentHost/TabContentHost';
+import { MainTabBarItem } from '../components/MainTabBarItem/Index';
+import { TabContentHost } from '../components/TabContentHost/Index';
 import { MainUiState } from '../viewmodel/MainUiState';
 import { MainViewModel } from '../viewmodel/MainViewModel';
 

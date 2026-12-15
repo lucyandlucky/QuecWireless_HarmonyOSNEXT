@@ -3,7 +3,7 @@ import { getWindowInsetsState, QuecTitleBar, WindowInsetsState } from '@quec/bas
 import { QuecLoginService } from '@quec/login-api'
 import { PersonalCenterConstants } from '@quec/personal-center-api'
 
-import { PersonalCenterSettingsRow } from '../components/PersonalCenterSettingsRow/PersonalCenterSettingsRow'
+import { PersonalCenterSettingsRow } from '../components/PersonalCenterSettingsRow/Index'
 import { getPersonalCenterRouteState } from '../utils/PersonalCenterRouteParams'
 import { PersonalCenterUiState } from '../viewmodel/PersonalCenterUiState'
 import { PersonalCenterSettingsViewModel } from '../viewmodel/PersonalCenterSettingsViewModel'

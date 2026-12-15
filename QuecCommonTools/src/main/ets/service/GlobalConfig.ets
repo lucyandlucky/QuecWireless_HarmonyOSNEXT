@@ -80,20 +80,4 @@ export class GlobalConfig {
   public static getCancelEtid(): string {
     return QuecSdkConfig.getInstance().current.cancelEtid
   }
-
-  public static getBaseUserUrl(): string {
-    return GlobalConfig.getBaseUrl() + '/v2/enduser'
-  }
-
-  public static getBaseBindingUrl(): string {
-    return GlobalConfig.getBaseUrl() + '/v2/binding'
-  }
-
-  public static getBaseDeviceGroupUrl(): string {
-    return GlobalConfig.getBaseUrl() + '/v2/devicegroup'
-  }
-
-  public static getBaseContentAgreementUrl(): string {
-    return GlobalConfig.getBaseUrl() + '/v2/contentagreement'
-  }
 }

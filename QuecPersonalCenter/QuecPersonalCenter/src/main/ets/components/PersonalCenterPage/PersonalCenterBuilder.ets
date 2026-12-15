@@ -1,4 +1,4 @@
-import { PersonalCenterPage } from './PersonalCenterPage'
+import { PersonalCenterPage } from './Index'
 
 @Builder
 export function personalCenterBuilder() {

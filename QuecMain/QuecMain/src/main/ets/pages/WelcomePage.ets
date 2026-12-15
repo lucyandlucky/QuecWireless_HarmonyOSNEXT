@@ -5,7 +5,7 @@ import { HMLifecycleState, HMRouter, HMRouterMgr, IHMLifecycleOwner } from '@had
 import { LoginConstants } from '@quec/login-api'
 import { MainConstants } from '@quec/main-api'
 import { QuecAgreementStorage } from '../service/QuecAgreementStorage'
-import { AgreementDialogData, buildAgreementDialog } from '../components/AgreementDialog/AgreementDialog'
+import { AgreementDialogData, buildAgreementDialog } from '../components/AgreementDialog/Index'
 
 @HMRouter({ pageUrl: MainConstants.WELCOME_ROUTE })
 @ComponentV2

@@ -1,6 +1,6 @@
 import { IQuecUserModel } from '@quec/user-sdk'
 
-import { PersonalCenterAvatar } from '../PersonalCenterAvatar/PersonalCenterAvatar'
+import { PersonalCenterAvatar } from '../PersonalCenterAvatar/Index'
 
 @ComponentV2
 export struct PersonalCenterHeader {

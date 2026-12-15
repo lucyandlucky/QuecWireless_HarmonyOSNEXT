@@ -2,7 +2,7 @@ import { HMRouter } from '@hadss/hmrouter'
 import { getWindowInsetsState, QuecTitleBar, WindowInsetsState } from '@quec/basic-ui'
 import { PersonalCenterConstants } from '@quec/personal-center-api'
 
-import { PersonalCenterAvatar } from '../components/PersonalCenterAvatar/PersonalCenterAvatar'
+import { PersonalCenterAvatar } from '../components/PersonalCenterAvatar/Index'
 import { getPersonalCenterRouteState } from '../utils/PersonalCenterRouteParams'
 import { PersonalCenterUiState } from '../viewmodel/PersonalCenterUiState'
 

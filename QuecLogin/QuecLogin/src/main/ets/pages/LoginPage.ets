@@ -2,15 +2,18 @@ import { common } from '@kit.AbilityKit';
 import { getWindowInsetsState, IQuecDialogHandle, QuecDialog, QuecTitleBar, WindowInsetsState } from '@quec/basic-ui';
 import { QuecColorUtils } from '@quec/foundation';
 import { HMLifecycleState, HMRouter, HMRouterMgr, IHMLifecycleOwner } from '@hadss/hmrouter';
-
-import { QuecLoginButton } from '../components/QuecLoginButton/QuecLoginButton';
-import { QuecLoginPolicy } from '../components/QuecLoginPolicy/QuecLoginPolicy';
-import { QuecUnderlineTextInput } from '../components/QuecUnderlineTextInput/QuecUnderlineTextInput';
 import { LoginConstants } from '@quec/login-api';
 import { QuecUserService } from '@quec/user-sdk';
 import { MainConstants } from '@quec/main-api';
 import { IPolicyRouteParams, PolicySource, PolicyType, PrivacyPolicyConstants } from '@quec/privacy-policy-api';
-import { buildLoginPolicyDialog, ILoginPolicyDialogData } from '../components/QuecLoginPolicyConfirmDialog/QuecLoginPolicyConfirmDialog';
+
+import { QuecLoginButton } from '../components/QuecLoginButton/Index';
+import { QuecLoginPolicy } from '../components/QuecLoginPolicy/Index';
+import { QuecUnderlineTextInput } from '../components/QuecUnderlineTextInput/Index';
+import {
+  buildLoginPolicyDialog,
+  ILoginPolicyDialogData
+} from '../components/QuecLoginPolicyConfirmDialog/Index';
 
 @HMRouter({ pageUrl: LoginConstants.LOGIN_ROUTE })
 @ComponentV2
@@ -45,17 +48,6 @@ export struct LoginPage {
   private moveAppToBackground(): void {
     const context = this.getUIContext().getHostContext() as common.UIAbilityContext
     context.moveAbilityToBackground().catch()
-  }
-
-  private async onLogin(): Promise<void> {
-    if (!this.loginVerify) {
-      return
-    }
-    if (!this.hasAgreedPolicy) {
-      this.showPolicyDialog()
-      return
-    }
-    await this.login()
   }
 
   private showPolicyDialog(): void {
@@ -94,28 +86,13 @@ export struct LoginPage {
     })
   }
 
-  private async closePolicyDialog(): Promise<boolean> {
-    if (this.policyDialog === null) {
-      return false
-    }
-    try {
-      await this.policyDialog.close()
-      return true
-    } catch (error) {
-      console.error(`Close login policy dialog failed: ${(error as Error).message}`)
-      return false
-    }
+  private async closePolicyDialog(): Promise<void> {
+    await this.policyDialog?.close()
   }
 
   private async confirmPolicyAndLogin(): Promise<void> {
-    if (!this.loginVerify) {
-      return
-    }
-    const dialogClosed = await this.closePolicyDialog()
-    if (!dialogClosed || this.hasAgreedPolicy) {
-      return
-    }
     this.hasAgreedPolicy = true
+    this.closePolicyDialog()
     await this.login()
   }
 
@@ -129,7 +106,11 @@ export struct LoginPage {
   }
 
   private async login(): Promise<void> {
-    if (!this.loginVerify || !this.hasAgreedPolicy) {
+    if (!this.loginVerify) {
+      return
+    }
+    if (!this.hasAgreedPolicy) {
+      this.showPolicyDialog()
       return
     }
     try {
@@ -220,7 +201,7 @@ export struct LoginPage {
           QuecLoginButton({
             text: $r('app.string.quec_login'),
             verify: this.loginVerify,
-            onLogin: () => this.onLogin()
+            onLogin: () => this.login()
           })
 
           Text($r('app.string.quec_login_code'))

@@ -1,6 +1,6 @@
 import { IQuecDialogContent } from '@quec/basic-ui';
 import { PolicyType } from '@quec/privacy-policy-api';
-import { QuecLoginPolicy } from '../QuecLoginPolicy/QuecLoginPolicy';
+import { QuecLoginPolicy } from '../QuecLoginPolicy/Index';
 
 export interface ILoginPolicyDialogData {
   onCancel: () => void

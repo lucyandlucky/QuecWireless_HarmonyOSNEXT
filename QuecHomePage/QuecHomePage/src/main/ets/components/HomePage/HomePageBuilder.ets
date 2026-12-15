@@ -1,4 +1,4 @@
-import { HomePage } from './HomePage'
+import { HomePage } from './Index'
 
 @Builder
 export function homePageBuilder() {
