@@ -11,6 +11,18 @@ export class QuecLoginRequestBuilder {
     this.legacyConfig = config
   }
 
+  private normalizeInternationalCode(value?: string): string {
+    return value?.split('+').join('') ?? ''
+  }
+
+  private getUserDomain(): string {
+    return this.legacyConfig?.userDomain ?? GlobalConfig.getUserDomain()
+  }
+
+  private getUserDomainSecret(): string {
+    return this.legacyConfig?.userDomainSecret ?? GlobalConfig.getUserDomainSecret()
+  }
+
   public buildEmailPasswordLogin(email: string, password: string): QuecFormBody {
     if (email.trim().length === 0) {
       throw new Error('Email must not be empty')
@@ -66,17 +78,5 @@ export class QuecLoginRequestBuilder {
 
     return formBody
 
-  }
-
-  private normalizeInternationalCode(value?: string): string {
-    return value?.split('+').join('') ?? ''
-  }
-
-  private getUserDomain(): string {
-    return this.legacyConfig?.userDomain ?? GlobalConfig.getUserDomain()
-  }
-
-  private getUserDomainSecret(): string {
-    return this.legacyConfig?.userDomainSecret ?? GlobalConfig.getUserDomainSecret()
   }
 }

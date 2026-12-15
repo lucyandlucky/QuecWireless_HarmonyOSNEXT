@@ -8,6 +8,24 @@ export class QuecSdkConfig {
   private constructor() {
   }
 
+  private static validateUrl(value: string, field: string, required: boolean): void {
+    if (value.length === 0) {
+      if (required) {
+        throw new Error(`SDK configuration requires ${field}`)
+      }
+      return
+    }
+    let address: url.URL
+    try {
+      address = url.URL.parseURL(value)
+    } catch (_) {
+      throw new Error(`SDK configuration ${field} must be a valid URL`)
+    }
+    if (!/^https?:\/\//i.test(value) || address.hostname.length === 0) {
+      throw new Error(`SDK configuration ${field} must be a valid HTTP(S) URL`)
+    }
+  }
+
   public static getInstance(): QuecSdkConfig {
     if (QuecSdkConfig.instance === undefined) {
       QuecSdkConfig.instance = new QuecSdkConfig()
@@ -61,23 +79,5 @@ export class QuecSdkConfig {
       throw new Error('QuecSdkConfig.init must be called before use')
     }
     return config
-  }
-
-  private static validateUrl(value: string, field: string, required: boolean): void {
-    if (value.length === 0) {
-      if (required) {
-        throw new Error(`SDK configuration requires ${field}`)
-      }
-      return
-    }
-    let address: url.URL
-    try {
-      address = url.URL.parseURL(value)
-    } catch (_) {
-      throw new Error(`SDK configuration ${field} must be a valid URL`)
-    }
-    if (!/^https?:\/\//i.test(value) || address.hostname.length === 0) {
-      throw new Error(`SDK configuration ${field} must be a valid HTTP(S) URL`)
-    }
   }
 }

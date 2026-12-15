@@ -11,6 +11,31 @@ export class DeviceListViewModel {
   private pageNumber: number = 0
   private requestVersion: number = 0
 
+  private createParams(page: number): QuecDeviceListParamsModel {
+    const params = new QuecDeviceListParamsModel()
+    params.page = page
+    params.pageSize = PAGE_SIZE
+    return params
+  }
+
+  private mergeDevices(previous: IQuecDeviceModel[], incoming: IQuecDeviceModel[]): IQuecDeviceModel[] {
+    const devices: IQuecDeviceModel[] = []
+    const indexes = new Map<string, number>()
+    for (const device of previous.concat(incoming)) {
+      const key = DeviceListViewModel.deviceKey(device)
+      const index = indexes.get(key)
+      if (key.length > 0 && index !== undefined) {
+        devices[index] = device
+      } else {
+        if (key.length > 0) {
+          indexes.set(key, devices.length)
+        }
+        devices.push(device)
+      }
+    }
+    return devices
+  }
+
   public init(): void {
     if (this.initialized) {
       return
@@ -77,31 +102,6 @@ export class DeviceListViewModel {
         this.state.loadingMore = false
       }
     }
-  }
-
-  private createParams(page: number): QuecDeviceListParamsModel {
-    const params = new QuecDeviceListParamsModel()
-    params.page = page
-    params.pageSize = PAGE_SIZE
-    return params
-  }
-
-  private mergeDevices(previous: IQuecDeviceModel[], incoming: IQuecDeviceModel[]): IQuecDeviceModel[] {
-    const devices: IQuecDeviceModel[] = []
-    const indexes = new Map<string, number>()
-    for (const device of previous.concat(incoming)) {
-      const key = DeviceListViewModel.deviceKey(device)
-      const index = indexes.get(key)
-      if (key.length > 0 && index !== undefined) {
-        devices[index] = device
-      } else {
-        if (key.length > 0) {
-          indexes.set(key, devices.length)
-        }
-        devices.push(device)
-      }
-    }
-    return devices
   }
 
   public static deviceKey(device: IQuecDeviceModel): string {

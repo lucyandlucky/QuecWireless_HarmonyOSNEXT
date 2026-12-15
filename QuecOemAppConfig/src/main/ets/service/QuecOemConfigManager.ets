@@ -20,6 +20,15 @@ const DEFAULT_CONFIG_ID: number = 111
 export class QuecOemConfigManager {
   private static config?: IQuecOemAppConfig
 
+  private static readSource(context: common.Context): string {
+    try {
+      const bytes: Uint8Array = context.resourceManager.getRawFileContentSync(APP_CONFIG_PATH)
+      return util.TextDecoder.create('utf-8').decodeToString(bytes)
+    } catch (_) {
+      throw new Error(`Failed to read OEM configuration ${APP_CONFIG_PATH}`)
+    }
+  }
+
   public static get current(): IQuecOemAppConfig {
     const config = QuecOemConfigManager.config
     if (config === undefined) {
@@ -55,15 +64,6 @@ export class QuecOemConfigManager {
         return network.northAmerica
       default:
         return network.china
-    }
-  }
-
-  private static readSource(context: common.Context): string {
-    try {
-      const bytes: Uint8Array = context.resourceManager.getRawFileContentSync(APP_CONFIG_PATH)
-      return util.TextDecoder.create('utf-8').decodeToString(bytes)
-    } catch (_) {
-      throw new Error(`Failed to read OEM configuration ${APP_CONFIG_PATH}`)
     }
   }
 }

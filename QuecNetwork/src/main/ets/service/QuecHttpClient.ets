@@ -21,6 +21,47 @@ export class QuecHttpClient {
     this.headerProvider = new QuecHeaderProvider(config)
   }
 
+  private illegalRequest(message: string): QuecNetworkError {
+    return new QuecNetworkError(
+      QuecNetworkErrorType.REQUEST_ILLEGAL,
+      QuecNetworkConstants.UNKNOWN_ERROR_CODE,
+      message
+    )
+  }
+
+  private resolveUrl(url: string): string {
+    const requestUrl: string = url.trim()
+    if (requestUrl.length === 0) {
+      throw this.illegalRequest('Request URL cannot be empty')
+    }
+
+    const lowerUrl: string = requestUrl.toLowerCase()
+    if (lowerUrl.startsWith('http://') || lowerUrl.startsWith('https://')) {
+      return requestUrl
+    }
+
+    const baseUrl: string = this.config.baseUrl.trim()
+    const lowerBaseUrl: string = baseUrl.toLowerCase()
+    if (!lowerBaseUrl.startsWith('http://') && !lowerBaseUrl.startsWith('https://')) {
+      throw this.illegalRequest('baseUrl must start with http:// or https://')
+    }
+
+    const normalizedBaseUrl: string = baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl
+    const normalizedPath: string = requestUrl.startsWith('/') ? requestUrl : `/${requestUrl}`
+
+    return `${normalizedBaseUrl}${normalizedPath}`
+  }
+
+  private mergeOptions(options?: IQuecRequestOptions): IQuecRequestOptions {
+    return {
+      headers: this.headerProvider.createHeaders(options?.headers),
+      queryParams: options?.queryParams,
+      formBody: options?.formBody,
+      connectTimeout: options?.connectTimeout ?? this.config.connectTimeout,
+      readTimeout: options?.readTimeout ?? this.config.readTimeout
+    }
+  }
+
   public async get<T>(url: string, options?: IQuecRequestOptions) {
     return this.request<T>(url, QuecRequestMethod.GET, undefined, options)
   }
@@ -70,46 +111,5 @@ export class QuecHttpClient {
   ): Promise<T> {
     const response: IQuecRawResponse = await this.requestRaw(url, method, body, options)
     return this.parser.parse<T>(response)
-  }
-
-  private illegalRequest(message: string): QuecNetworkError {
-    return new QuecNetworkError(
-      QuecNetworkErrorType.REQUEST_ILLEGAL,
-      QuecNetworkConstants.UNKNOWN_ERROR_CODE,
-      message
-    )
-  }
-
-  private resolveUrl(url: string): string {
-    const requestUrl: string = url.trim()
-    if (requestUrl.length === 0) {
-      throw this.illegalRequest('Request URL cannot be empty')
-    }
-
-    const lowerUrl: string = requestUrl.toLowerCase()
-    if (lowerUrl.startsWith('http://') || lowerUrl.startsWith('https://')) {
-      return requestUrl
-    }
-
-    const baseUrl: string = this.config.baseUrl.trim()
-    const lowerBaseUrl: string = baseUrl.toLowerCase()
-    if (!lowerBaseUrl.startsWith('http://') && !lowerBaseUrl.startsWith('https://')) {
-      throw this.illegalRequest('baseUrl must start with http:// or https://')
-    }
-
-    const normalizedBaseUrl: string = baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl
-    const normalizedPath: string = requestUrl.startsWith('/') ? requestUrl : `/${requestUrl}`
-
-    return `${normalizedBaseUrl}${normalizedPath}`
-  }
-
-  private mergeOptions(options?: IQuecRequestOptions): IQuecRequestOptions {
-    return {
-      headers: this.headerProvider.createHeaders(options?.headers),
-      queryParams: options?.queryParams,
-      formBody: options?.formBody,
-      connectTimeout: options?.connectTimeout ?? this.config.connectTimeout,
-      readTimeout: options?.readTimeout ?? this.config.readTimeout
-    }
   }
 }

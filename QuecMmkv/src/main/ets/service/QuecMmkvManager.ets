@@ -12,6 +12,18 @@ export class QuecMmkvManager {
     this.mmkv = mmkv
   }
 
+  private validateKey(key: string): void {
+    if (key.trim().length === 0) {
+      throw new Error('MMKV key must not be empty')
+    }
+  }
+
+  private static ensureInitialized(): void {
+    if (!QuecMmkvManager.initialized) {
+      throw new Error('QuecMmkvManager.initialize() must be called before use')
+    }
+  }
+
   static init(context: common.ApplicationContext): string {
     if (QuecMmkvManager.initialized) {
       return MMKV.rootDir
@@ -160,6 +172,7 @@ export class QuecMmkvManager {
     return this.mmkv.count()
   }
 
+
   public static clearScope(scope: string, keepSpace: boolean = false): void {
     QuecMmkvManager.getInstance(scope).clearAll(keepSpace)
   }
@@ -174,18 +187,5 @@ export class QuecMmkvManager {
 
     QuecMmkvManager.scopedInstances.delete(scopeId)
     return MMKV.removeStorage(scopeId)
-  }
-
-
-  private validateKey(key: string): void {
-    if (key.trim().length === 0) {
-      throw new Error('MMKV key must not be empty')
-    }
-  }
-
-  private static ensureInitialized(): void {
-    if (!QuecMmkvManager.initialized) {
-      throw new Error('QuecMmkvManager.initialize() must be called before use')
-    }
   }
 }

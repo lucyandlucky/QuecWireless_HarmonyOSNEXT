@@ -14,44 +14,6 @@ import { QuecOemRawReader as R, QuecRawObject, QuecRawValue } from './QuecOemRaw
 const ENERGY_APP_TYPE: number = 1166110884101666
 
 export class QuecUserCenterConfigParser {
-  public static parse(
-    business: QuecOemBusinessConfigModel,
-    basic: QuecOemBasicConfigModel
-  ): QuecUserCenterConfigModel {
-    const config: QuecUserCenterConfigModel = new QuecUserCenterConfigModel()
-    if (business.userCenterConfig.trim().length === 0) {
-      return config
-    }
-    try {
-      let entries: QuecRawValue = JSON.parse(business.userCenterConfig) as QuecRawValue
-      if (typeof entries === 'string') {
-        entries = JSON.parse(entries) as QuecRawValue
-      }
-      if (!Array.isArray(entries)) {
-        QLog.w('QuecUserCenterConfigParser', 'userCenterConfig must be an array')
-        return config
-      }
-      for (const entry of entries as QuecRawValue[]) {
-        const raw: QuecRawObject | undefined = R.asObject(entry)
-        if (raw === undefined) {
-          continue
-        }
-        const group: QuecUserCenterMainModel = QuecUserCenterConfigParser.group(raw)
-        if (group.identifier === QuecUserCenterId.HEADER) {
-          config.header = group
-        } else if (group.identifier === QuecUserCenterId.FUNCTION) {
-          QuecUserCenterConfigParser.functionGroup(group, config, business, basic)
-        } else if (group.identifier === QuecUserCenterId.OTHER) {
-          QuecUserCenterConfigParser.otherGroup(group, config, business)
-        }
-      }
-    } catch (_) {
-      QLog.w('QuecUserCenterConfigParser', 'Invalid userCenterConfig JSON')
-      return new QuecUserCenterConfigModel()
-    }
-    return config
-  }
-
   private static group(raw: QuecRawObject): QuecUserCenterMainModel {
     const group: QuecUserCenterMainModel = new QuecUserCenterMainModel()
     group.identifier = R.string(raw, 'identifier', group.identifier)
@@ -117,5 +79,43 @@ export class QuecUserCenterConfigParser {
     }
     group.configs = items
     config.other = items.length > 0 ? group : null
+  }
+
+  public static parse(
+    business: QuecOemBusinessConfigModel,
+    basic: QuecOemBasicConfigModel
+  ): QuecUserCenterConfigModel {
+    const config: QuecUserCenterConfigModel = new QuecUserCenterConfigModel()
+    if (business.userCenterConfig.trim().length === 0) {
+      return config
+    }
+    try {
+      let entries: QuecRawValue = JSON.parse(business.userCenterConfig) as QuecRawValue
+      if (typeof entries === 'string') {
+        entries = JSON.parse(entries) as QuecRawValue
+      }
+      if (!Array.isArray(entries)) {
+        QLog.w('QuecUserCenterConfigParser', 'userCenterConfig must be an array')
+        return config
+      }
+      for (const entry of entries as QuecRawValue[]) {
+        const raw: QuecRawObject | undefined = R.asObject(entry)
+        if (raw === undefined) {
+          continue
+        }
+        const group: QuecUserCenterMainModel = QuecUserCenterConfigParser.group(raw)
+        if (group.identifier === QuecUserCenterId.HEADER) {
+          config.header = group
+        } else if (group.identifier === QuecUserCenterId.FUNCTION) {
+          QuecUserCenterConfigParser.functionGroup(group, config, business, basic)
+        } else if (group.identifier === QuecUserCenterId.OTHER) {
+          QuecUserCenterConfigParser.otherGroup(group, config, business)
+        }
+      }
+    } catch (_) {
+      QLog.w('QuecUserCenterConfigParser', 'Invalid userCenterConfig JSON')
+      return new QuecUserCenterConfigModel()
+    }
+    return config
   }
 }

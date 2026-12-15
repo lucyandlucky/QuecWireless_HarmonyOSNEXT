@@ -44,25 +44,6 @@ export class QuecDialogInstance<T extends Object> implements IQuecDialogHandle<T
     this.ready.catch(() => {})
   }
 
-  update(data: T): void {
-    if (this.disposed || this.closePromise !== undefined) {
-      return
-    }
-    this.data = data
-    this.componentContent?.update(this.createHostParams())
-  }
-
-  close(): Promise<void> {
-    if (this.disposed) {
-      return Promise.resolve()
-    }
-    if (this.closePromise === undefined) {
-      this.closeRequested = true
-      this.closePromise = this.closeAfterReady()
-    }
-    return this.closePromise
-  }
-
   private createHostParams(): IQuecDialogHostParams<T> {
     return {
       builder: this.builder,
@@ -204,5 +185,24 @@ export class QuecDialogInstance<T extends Object> implements IQuecDialogHandle<T
     } catch (error) {
       console.error(`[QuecDialog] onClosed failed: ${(error as Error).message}`)
     }
+  }
+
+  update(data: T): void {
+    if (this.disposed || this.closePromise !== undefined) {
+      return
+    }
+    this.data = data
+    this.componentContent?.update(this.createHostParams())
+  }
+
+  close(): Promise<void> {
+    if (this.disposed) {
+      return Promise.resolve()
+    }
+    if (this.closePromise === undefined) {
+      this.closeRequested = true
+      this.closePromise = this.closeAfterReady()
+    }
+    return this.closePromise
   }
 }

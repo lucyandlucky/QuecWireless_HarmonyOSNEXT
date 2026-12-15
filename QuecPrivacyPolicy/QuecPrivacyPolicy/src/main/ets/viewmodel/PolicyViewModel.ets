@@ -9,6 +9,37 @@ export class PolicyViewModel {
   private initialized: boolean = false
   private latestType: PolicyType | undefined
 
+  private async loadLatest(type: PolicyType): Promise<void> {
+    this.state.apiLoading = true
+    this.state.apiError = false
+    this.state.webError = false
+    this.state.webLoading = false
+    try {
+      const document: IPolicyDocument = await this.repository.getLatest(type)
+      this.state.htmlUrl = document.htmlUrl
+      this.state.pdfUrl = document.pdfUrl
+    } catch (error) {
+      const source: Error = error
+      this.state.htmlUrl = ''
+      this.state.pdfUrl = ''
+      this.state.apiError = true
+      console.error(`Load latest policy failed: ${source.message}`)
+    } finally {
+      this.state.apiLoading = false
+    }
+  }
+
+  private initDirectUrl(params: IPolicyRouteParams): void {
+    const url: string = params.url?.trim() ?? ''
+    this.state.pdfUrl = params.downloadUrl?.trim() ?? ''
+
+    if (url.length === 0) {
+      this.state.webError = true
+    }
+
+    this.state.htmlUrl = url
+  }
+
   public initialize(params: IPolicyRouteParams): void {
     if (this.initialized) {
       return
@@ -40,37 +71,6 @@ export class PolicyViewModel {
       return
     }
     this.loadLatest(type)
-  }
-
-  private async loadLatest(type: PolicyType): Promise<void> {
-    this.state.apiLoading = true
-    this.state.apiError = false
-    this.state.webError = false
-    this.state.webLoading = false
-    try {
-      const document: IPolicyDocument = await this.repository.getLatest(type)
-      this.state.htmlUrl = document.htmlUrl
-      this.state.pdfUrl = document.pdfUrl
-    } catch (error) {
-      const source: Error = error
-      this.state.htmlUrl = ''
-      this.state.pdfUrl = ''
-      this.state.apiError = true
-      console.error(`Load latest policy failed: ${source.message}`)
-    } finally {
-      this.state.apiLoading = false
-    }
-  }
-
-  private initDirectUrl(params: IPolicyRouteParams): void {
-    const url: string = params.url?.trim() ?? ''
-    this.state.pdfUrl = params.downloadUrl?.trim() ?? ''
-
-    if (url.length === 0) {
-      this.state.webError = true
-    }
-
-    this.state.htmlUrl = url
   }
 
   onWebLoadStart(): void {

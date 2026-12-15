@@ -22,31 +22,6 @@ export class QuecMetroJSBundleProvider extends MetroJSBundleProvider {
     this.onMessage = onMessage
   }
 
-  public async getBundle(_onProgress?: (progress: number) => void,
-    _onProviderSwitch?: (currentProvider: JSBundleProvider) => void): Promise<ArrayBuffer> {
-    this.lastMessage = ''
-    this.report('Building...')
-    try {
-      const result = await this.fetchBundle()
-      if (result.statusCode !== 200) {
-        this.throwMetroError(result.data, result.statusCode ?? 0)
-      }
-      return result.data
-    } catch (error) {
-      if (error instanceof MetroJSBundleProviderError) {
-        throw error
-      }
-      throw new JSBundleProviderError({
-        whatHappened: `Couldn't load JSBundle from ${this.getURL()}`,
-        extraData: error,
-        howCanItBeFixed: [
-          'Check that Metro is running and the device can reach its host and port.',
-          'For USB debugging, check the hdc rport mapping.'
-        ]
-      })
-    }
-  }
-
   private report(message: string): void {
     if (message !== this.lastMessage) {
       this.lastMessage = message
@@ -190,5 +165,30 @@ export class QuecMetroJSBundleProvider extends MetroJSBundleProvider {
         fail(error instanceof Error ? error : new Error('Failed to request the Metro bundle.'))
       }
     })
+  }
+
+  public async getBundle(_onProgress?: (progress: number) => void,
+    _onProviderSwitch?: (currentProvider: JSBundleProvider) => void): Promise<ArrayBuffer> {
+    this.lastMessage = ''
+    this.report('Building...')
+    try {
+      const result = await this.fetchBundle()
+      if (result.statusCode !== 200) {
+        this.throwMetroError(result.data, result.statusCode ?? 0)
+      }
+      return result.data
+    } catch (error) {
+      if (error instanceof MetroJSBundleProviderError) {
+        throw error
+      }
+      throw new JSBundleProviderError({
+        whatHappened: `Couldn't load JSBundle from ${this.getURL()}`,
+        extraData: error,
+        howCanItBeFixed: [
+          'Check that Metro is running and the device can reach its host and port.',
+          'For USB debugging, check the hdc rport mapping.'
+        ]
+      })
+    }
   }
 }

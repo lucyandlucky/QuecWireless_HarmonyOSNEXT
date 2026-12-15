@@ -9,6 +9,14 @@ export class QuecCommonManager {
   private constructor() {
   }
 
+  private getStorage(): QuecMmkvManager {
+    const storage = this.storage
+    if (storage === undefined) {
+      throw new Error('QuecCommonManager.init must be called before use')
+    }
+    return storage
+  }
+
   public static getInstance(): QuecCommonManager {
     if (QuecCommonManager.instance === undefined) {
       QuecCommonManager.instance = new QuecCommonManager()
@@ -53,13 +61,5 @@ export class QuecCommonManager {
 
   public getDomainSecret(): string {
     return this.getStorage().getString(QuecCommonConstants.DOMAIN_SECRET)
-  }
-
-  private getStorage(): QuecMmkvManager {
-    const storage = this.storage
-    if (storage === undefined) {
-      throw new Error('QuecCommonManager.init must be called before use')
-    }
-    return storage
   }
 }

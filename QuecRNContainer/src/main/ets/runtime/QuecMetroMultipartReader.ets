@@ -79,25 +79,6 @@ export class QuecMetroMultipartReader {
     this.onDownload = onDownload
   }
 
-  public append(chunk: ArrayBuffer): void {
-    if (this.state === MultipartState.End) {
-      return
-    }
-    const combined = new Uint8Array(this.buffer.length + chunk.byteLength)
-    combined.set(this.buffer)
-    combined.set(new Uint8Array(chunk), this.buffer.length)
-    this.buffer = combined
-    while (this.advance()) {
-    }
-  }
-
-  public finish(): IQuecMetroBundleResult {
-    if (this.state !== MultipartState.End || this.result === undefined) {
-      throw new Error('The Metro multipart response ended before the bundle was complete.')
-    }
-    return this.result
-  }
-
   private advance(): boolean {
     if (this.state === MultipartState.Preamble) {
       const index = findBytes(this.buffer, this.firstBoundary)
@@ -215,5 +196,24 @@ export class QuecMetroMultipartReader {
       progress.done >= 0 && progress.total > 0) {
       this.onBuild(progress)
     }
+  }
+
+  public append(chunk: ArrayBuffer): void {
+    if (this.state === MultipartState.End) {
+      return
+    }
+    const combined = new Uint8Array(this.buffer.length + chunk.byteLength)
+    combined.set(this.buffer)
+    combined.set(new Uint8Array(chunk), this.buffer.length)
+    this.buffer = combined
+    while (this.advance()) {
+    }
+  }
+
+  public finish(): IQuecMetroBundleResult {
+    if (this.state !== MultipartState.End || this.result === undefined) {
+      throw new Error('The Metro multipart response ended before the bundle was complete.')
+    }
+    return this.result
   }
 }

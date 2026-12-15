@@ -8,6 +8,30 @@ export class QuecAesUtils {
   private static readonly BASE64_LINE_LENGTH: number = 76
   private static readonly BASE64 = new util.Base64Helper()
 
+  private static validateLength(
+    name: string,
+    value: Uint8Array
+  ): void {
+    if (value.length !== QuecAesUtils.REQUIRED_BYTES) {
+      throw new Error(`AES ${name} must be exactly 16 UTF-8 bytes`)
+    }
+  }
+
+  private static formatAndroidBase64(value: string): string {
+    let result: string = ''
+    for (
+      let index: number = 0;
+      index < value.length;
+      index += QuecAesUtils.BASE64_LINE_LENGTH
+    ) {
+      result += value.substring(
+        index,
+        index + QuecAesUtils.BASE64_LINE_LENGTH
+      ) + '\n'
+    }
+    return result
+  }
+
   static encrypt(content: string, key: string, iv: string): string {
     const keyBytes: Uint8Array = QuecCodec.utf8(key)
     const ivBytes: Uint8Array = QuecCodec.utf8(iv)
@@ -80,29 +104,5 @@ export class QuecAesUtils {
     return QuecCodec.utf8String(
       cipher.doFinalSync(encryptedBlob).data
     )
-  }
-
-  private static validateLength(
-    name: string,
-    value: Uint8Array
-  ): void {
-    if (value.length !== QuecAesUtils.REQUIRED_BYTES) {
-      throw new Error(`AES ${name} must be exactly 16 UTF-8 bytes`)
-    }
-  }
-
-  private static formatAndroidBase64(value: string): string {
-    let result: string = ''
-    for (
-      let index: number = 0;
-      index < value.length;
-      index += QuecAesUtils.BASE64_LINE_LENGTH
-    ) {
-      result += value.substring(
-        index,
-        index + QuecAesUtils.BASE64_LINE_LENGTH
-      ) + '\n'
-    }
-    return result
   }
 }

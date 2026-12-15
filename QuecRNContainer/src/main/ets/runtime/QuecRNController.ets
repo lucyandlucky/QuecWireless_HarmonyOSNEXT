@@ -65,27 +65,6 @@ export class QuecRNController {
   private onReload: () => void = () => {
   }
 
-  public load(
-    info: IQuecRNLoadInfo,
-    onBack: () => void,
-    onError: (error: IQuecRNError) => void = () => {
-    },
-    onReload: () => void = () => {
-    }
-  ): Promise<QuecRNRenderContext | undefined> {
-    if (this.disposed) {
-      return Promise.resolve(undefined)
-    }
-    if (this.loadTask === undefined) {
-      this.info = info
-      this.onBack = onBack
-      this.onError = onError
-      this.onReload = onReload
-      this.loadTask = this.createRenderContext(info)
-    }
-    return this.loadTask
-  }
-
   private async createRenderContext(
     info: IQuecRNLoadInfo,
     previousInstance?: RNInstanceImpl
@@ -174,21 +153,6 @@ export class QuecRNController {
     })
   }
 
-  public reload(): Promise<QuecRNRenderContext | undefined> {
-    if (this.disposed || this.info === undefined || this.info.bundleSource !== QuecRNBundleSource.Metro ||
-      this.coreContext?.isDebugModeEnabled !== true) {
-      return Promise.resolve(undefined)
-    }
-    if (this.reloadTask !== undefined) {
-      return this.reloadTask
-    }
-    const task = this.reloadRenderContext(this.info, this.loadTask)
-    this.reloadTask = task
-    this.loadTask = task
-    task.then(() => this.reloadTask = undefined, () => this.reloadTask = undefined)
-    return task
-  }
-
   private async reloadRenderContext(info: IQuecRNLoadInfo,
     previousLoad: Promise<QuecRNRenderContext | undefined> | undefined): Promise<QuecRNRenderContext | undefined> {
     try {
@@ -252,25 +216,6 @@ export class QuecRNController {
       info.bundlePath, [info.appKey])
   }
 
-  public attachSurface(uiContext: UIContext): void {
-    this.uiContext = uiContext
-    this.attached = true
-    this.startSurface()
-  }
-
-  public detachSurface(): void {
-    this.attached = false
-    this.uiContext = undefined
-  }
-
-  public updateLayout(width: number, height: number, offsetX: number, offsetY: number): void {
-    this.width = width
-    this.height = height
-    this.offsetX = offsetX
-    this.offsetY = offsetY
-    this.startSurface()
-  }
-
   private startSurface(): void {
     const surface = this.renderContext?.surface
     if (this.disposed || !this.attached || this.uiContext === undefined || this.instance === undefined ||
@@ -288,11 +233,6 @@ export class QuecRNController {
       },
       this.info?.initialProps ?? {}
     )
-    this.syncVisibility()
-  }
-
-  public setActive(active: boolean): void {
-    this.active = active
     this.syncVisibility()
   }
 
@@ -314,27 +254,6 @@ export class QuecRNController {
     if (surface !== undefined && !surface.isDestroyed()) {
       surface.setDisplayMode(visible ? DisplayMode.Visible : DisplayMode.Suspended)
     }
-  }
-
-  public handleBackPress(): boolean {
-    if (this.disposed || !this.active || this.instance === undefined ||
-      this.renderContext?.surface.isRunning() !== true) {
-      return false
-    }
-    this.instance.onBackPress()
-    return true
-  }
-
-  public async dispose(): Promise<void> {
-    this.disposed = true
-    this.unsubscribeReload?.()
-    this.unsubscribeReload = undefined
-    try {
-      await this.loadTask
-    } catch (error) {
-      // Failed loads have already released their resources.
-    }
-    await this.release()
   }
 
   private release(): Promise<void> {
@@ -366,5 +285,86 @@ export class QuecRNController {
     }
     this.renderContext = undefined
     this.detachSurface()
+  }
+
+  public load(
+    info: IQuecRNLoadInfo,
+    onBack: () => void,
+    onError: (error: IQuecRNError) => void = () => {
+    },
+    onReload: () => void = () => {
+    }
+  ): Promise<QuecRNRenderContext | undefined> {
+    if (this.disposed) {
+      return Promise.resolve(undefined)
+    }
+    if (this.loadTask === undefined) {
+      this.info = info
+      this.onBack = onBack
+      this.onError = onError
+      this.onReload = onReload
+      this.loadTask = this.createRenderContext(info)
+    }
+    return this.loadTask
+  }
+
+  public reload(): Promise<QuecRNRenderContext | undefined> {
+    if (this.disposed || this.info === undefined || this.info.bundleSource !== QuecRNBundleSource.Metro ||
+      this.coreContext?.isDebugModeEnabled !== true) {
+      return Promise.resolve(undefined)
+    }
+    if (this.reloadTask !== undefined) {
+      return this.reloadTask
+    }
+    const task = this.reloadRenderContext(this.info, this.loadTask)
+    this.reloadTask = task
+    this.loadTask = task
+    task.then(() => this.reloadTask = undefined, () => this.reloadTask = undefined)
+    return task
+  }
+
+  public attachSurface(uiContext: UIContext): void {
+    this.uiContext = uiContext
+    this.attached = true
+    this.startSurface()
+  }
+
+  public detachSurface(): void {
+    this.attached = false
+    this.uiContext = undefined
+  }
+
+  public updateLayout(width: number, height: number, offsetX: number, offsetY: number): void {
+    this.width = width
+    this.height = height
+    this.offsetX = offsetX
+    this.offsetY = offsetY
+    this.startSurface()
+  }
+
+  public setActive(active: boolean): void {
+    this.active = active
+    this.syncVisibility()
+  }
+
+  public handleBackPress(): boolean {
+    if (this.disposed || !this.active || this.instance === undefined ||
+      this.renderContext?.surface.isRunning() !== true) {
+      return false
+    }
+    this.instance.onBackPress()
+    return true
+  }
+
+  public async dispose(): Promise<void> {
+    this.disposed = true
+    this.unsubscribeReload?.()
+    this.unsubscribeReload = undefined
+    try {
+      await this.loadTask
+    } catch (error) {
+      // Failed loads have already released their resources.
+    }
+    await this.release()
   }
 }
