@@ -1,5 +1,5 @@
 import { HMRouter } from '@hadss/hmrouter'
-import { getWindowInsetsState, QuecTitleBar, WindowInsetsState } from '@quec-app-basic/basic-ui'
+import { getWindowInsetsState, QuecTitleBar, QuecToast, WindowInsetsState } from '@quec-app-basic/basic-ui'
 import { PersonalCenterConstants } from '@quec-app-business/personal-center-api'
 
 import { PersonalCenterAvatar } from '../components/PersonalCenterAvatar/Index'
@@ -13,7 +13,7 @@ export struct PersonalProfilePage {
   @Local private state: PersonalCenterUiState = getPersonalCenterRouteState()
 
   private showPlaceholder(message: string): void {
-    this.getUIContext().getPromptAction().showToast({ message })
+    QuecToast.show(this, message)
   }
 
   @Builder

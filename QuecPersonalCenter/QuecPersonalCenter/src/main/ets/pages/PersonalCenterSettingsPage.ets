@@ -1,5 +1,5 @@
 import { HMRouter } from '@hadss/hmrouter'
-import { getWindowInsetsState, QuecTitleBar, WindowInsetsState } from '@quec-app-basic/basic-ui'
+import { getWindowInsetsState, QuecTitleBar, QuecToast, WindowInsetsState } from '@quec-app-basic/basic-ui'
 import { QuecLoginService } from '@quec-app-business/login-api'
 import { PersonalCenterConstants } from '@quec-app-business/personal-center-api'
 
@@ -16,7 +16,7 @@ export struct PersonalCenterSettingsPage {
   private viewModel: PersonalCenterSettingsViewModel = new PersonalCenterSettingsViewModel(this.state)
 
   private showPlaceholder(): void {
-    this.getUIContext().getPromptAction().showToast({ message: '功能暂未实现' })
+    QuecToast.show(this, '功能暂未实现')
   }
 
   private async logout(): Promise<void> {
@@ -26,7 +26,7 @@ export struct PersonalCenterSettingsPage {
       }
       QuecLoginService.getInstance().navigateToLogin()
     } catch (error) {
-      this.getUIContext().getPromptAction().showToast({ message: (error as Error).message })
+      QuecToast.show(this, (error as Error).message)
     }
   }
 

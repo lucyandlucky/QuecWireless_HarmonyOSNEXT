@@ -1,5 +1,5 @@
 import { HMRouterMgr } from '@hadss/hmrouter'
-import { getWindowInsetsState, WindowInsetsState } from '@quec-app-basic/basic-ui'
+import { getWindowInsetsState, QuecToast, WindowInsetsState } from '@quec-app-basic/basic-ui'
 import { QuecUserCenterId, QuecUserCenterMainModel, QuecUserCenterSubModel } from '@quec-app-basic/oem-app-config'
 import { PersonalCenterConstants } from '@quec-app-business/personal-center-api'
 
@@ -24,7 +24,7 @@ export struct PersonalCenterPage {
   }
 
   private showPlaceholder(message: string): void {
-    this.getUIContext().getPromptAction().showToast({ message })
+    QuecToast.show(this, message)
   }
 
   private onMenuClick(item: QuecUserCenterSubModel): void {

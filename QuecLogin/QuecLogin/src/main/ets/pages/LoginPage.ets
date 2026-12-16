@@ -1,12 +1,15 @@
 /* eslint-disable */
 import { HMLifecycleState, HMRouter, HMRouterMgr, IHMLifecycleOwner } from '@hadss/hmrouter';
 import { common } from '@kit.AbilityKit';
-import { getWindowInsetsState, IQuecDialogHandle, QuecDialog, QuecTitleBar, WindowInsetsState } from '@quec-app-basic/basic-ui';
+import {
+  getWindowInsetsState, IQuecDialogHandle, QuecDialog, QuecLoading, QuecTitleBar, QuecToast, WindowInsetsState
+} from '@quec-app-basic/basic-ui';
 import { QuecColorUtils } from '@quec-app-basic/foundation';
 import { LoginConstants } from '@quec-app-business/login-api';
 import { MainConstants } from '@quec-app-business/main-api';
 import { IPolicyRouteParams, PolicySource, PolicyType, PrivacyPolicyConstants } from '@quec-app-business/privacy-policy-api';
 import { QuecUserService } from '@quec-app-sdk/user-sdk';
+
 import { QuecLoginButton } from '../components/QuecLoginButton/Index';
 import { QuecLoginPolicy } from '../components/QuecLoginPolicy/Index';
 import { buildLoginPolicyDialog, ILoginPolicyDialogData } from '../components/QuecLoginPolicyConfirmDialog/Index';
@@ -89,7 +92,12 @@ export struct LoginPage {
 
   private async confirmPolicyAndLogin(): Promise<void> {
     this.hasAgreedPolicy = true
-    this.closePolicyDialog()
+    try {
+      await this.closePolicyDialog()
+    } catch (error) {
+      QuecToast.show(this, (error as Error).message)
+      return
+    }
     await this.login()
   }
 
@@ -107,17 +115,24 @@ export struct LoginPage {
       return
     }
     try {
-      const account: string = this.account.trim()
-      if (account.includes('@')) {
-        await QuecUserService.getInstance().loginByEmail(account, this.password)
-      } else {
-        await QuecUserService.getInstance().loginByPhone(account, this.password, '86')
+      const loading = QuecLoading.show(this)
+      try {
+        await loading.ready
+        const account: string = this.account.trim()
+        const userService = QuecUserService.getInstance()
+        if (account.includes('@')) {
+          await userService.loginByEmail(account, this.password)
+        } else {
+          await userService.loginByPhone(account, this.password, '86')
+        }
+      } finally {
+        await loading.close().catch((error: Error) => {
+          console.error(`[LoginPage] Close loading failed: ${error.message}`)
+        })
       }
       HMRouterMgr.replace({ pageUrl: MainConstants.MAIN_ROUTE })
     } catch (error) {
-      this.getUIContext().getPromptAction().showToast({
-        message: (error as Error).message
-      })
+      QuecToast.show(this, (error as Error).message)
     }
   }
 
