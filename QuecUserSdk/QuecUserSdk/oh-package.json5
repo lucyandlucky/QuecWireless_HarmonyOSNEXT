@@ -1,0 +1,14 @@
+{
+  "name": "@quec-app-sdk/user-sdk",
+  "version": "1.0.0",
+  "description": "Quectel shared user service SDK for HarmonyOS.",
+  "main": "Index.ets",
+  "author": "",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@quec-app-basic/encrypt": "file:../../QuecEncrypt/QuecEncrypt",
+    "@quec-app-sdk/common-tools": "file:../../QuecCommonTools/QuecCommonTools",
+    "@quec-app-sdk/network": "file:../../QuecNetwork/QuecNetwork",
+    "@quec-app-basic/mmkv": "file:../../QuecMmkv/QuecMmkv"
+  }
+}

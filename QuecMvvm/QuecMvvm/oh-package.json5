@@ -1,0 +1,11 @@
+{
+  "name": "@quec-app-basic/mvvm",
+  "version": "1.0.0",
+  "description": "Quectel shared ViewModel library for HarmonyOS.",
+  "main": "Index.ets",
+  "author": "",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@quec-app-basic/basic-ui": "file:../../QuecBasicUi/QuecBasicUi"
+  }
+}

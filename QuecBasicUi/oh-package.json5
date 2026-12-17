@@ -1,12 +1,7 @@
 {
-  "name": "@quec-app-basic/basic-ui",
-  "version": "1.0.0",
-  "description": "Please describe the basic information.",
-  "main": "Index.ets",
-  "author": "",
-  "license": "Apache-2.0",
-  "dependencies": {
-    "@hadss/hmrouter": "1.2.4",
-    "@quec-app-basic/ui-config": "file:../QuecUiConfig"
+  "modelVersion": "6.1.1",
+  "dependencies": {},
+  "devDependencies": {
+    "@ohos/hypium": "1.0.25"
   }
 }

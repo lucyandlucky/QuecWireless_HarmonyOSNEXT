@@ -7,8 +7,8 @@
   "license": "Apache-2.0",
   "dependencies": {
     "@hadss/hmrouter": "1.2.4",
-    "@quec-app-basic/basic-ui": "file:../../QuecBasicUi",
-    "@quec-app-sdk/network": "file:../../QuecNetwork",
+    "@quec-app-basic/basic-ui": "file:../../QuecBasicUi/QuecBasicUi",
+    "@quec-app-sdk/network": "file:../../QuecNetwork/QuecNetwork",
     "@quec-app-business/privacy-policy-api": "file:../QuecPrivacyPolicyApi"
   }
 }

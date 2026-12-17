@@ -1,12 +1,5 @@
 {
-  "name": "@quec-app-sdk/common-tools",
-  "version": "1.0.0",
-  "description": "Quectel shared runtime configuration and common state for HarmonyOS.",
-  "main": "Index.ets",
-  "author": "",
-  "license": "Apache-2.0",
-  "dependencies": {
-    "@quec-app-basic/mmkv": "file:../QuecMmkv",
-    "@quec-app-sdk/sdk-config": "file:../QuecSdkConfig"
-  }
+  "modelVersion": "6.1.1",
+  "dependencies": {},
+  "devDependencies": {}
 }

@@ -1,11 +1,5 @@
 {
-  "name": "@quec-app-basic/mmkv",
-  "version": "1.0.0",
-  "description": "Quectel shared MMKV storage library for HarmonyOS.",
-  "main": "Index.ets",
-  "author": "",
-  "license": "Apache-2.0",
-  "dependencies": {
-    "@tencent/mmkv": "2.4.1"
-  }
+  "modelVersion": "6.1.1",
+  "dependencies": {},
+  "devDependencies": {}
 }

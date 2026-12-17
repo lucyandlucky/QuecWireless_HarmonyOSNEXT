@@ -1,0 +1,15 @@
+{
+  "packages": {
+    "@tencent/mmkv@2.4.1": {
+      "name": "@tencent/mmkv",
+      "version": "2.4.1",
+      "integrity": "sha512-7xhzmlLUtmDx7Wp3WWWmBTHA0Ulnv1pKI58UUB+I6kxKpWSvSCUv8oWwQRIbUVMZIIAUFUv+QDRJj/zjsIVvnw==",
+      "resolved": "https://ohpm.openharmony.cn/ohpm/@tencent/mmkv/-/mmkv-2.4.1.har",
+      "registryType": "ohpm",
+      "dependencies": {
+        "libmmkv.so": "file:./src/main/cpp/types/libmmkv"
+      }
+    }
+  },
+  "ttl": 1797480401877
+}

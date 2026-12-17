@@ -38,7 +38,7 @@ QuecPanelServiceManager.getInstance().loadPanel({ device: device })
 
 两种来源使用同一个 `QuecRNAPP` 注册名、设备初始参数和资源目录。设备对象在 ViewModel 中序列化为 `initialProps.device`。变量或 URL 修改后需要重新构建 HAP；加载信息在页面初始化时确定，重新进入页面后生效。
 
-Metro 端口转发、刷新、进度和错误显示说明见 [QuecRNContainer](../QuecRNContainer/README.md)。
+Metro 端口转发、刷新、进度和错误显示说明见 [QuecRNContainer](../QuecRNContainer/QuecRNContainer/README.md)。
 
 ## 打包设备示例 bundle
 

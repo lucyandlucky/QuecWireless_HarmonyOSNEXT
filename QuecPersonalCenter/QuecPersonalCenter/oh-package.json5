@@ -8,10 +8,10 @@
   "dependencies": {
     "@hadss/hmrouter": "1.2.4",
     "@quec-app-business/personal-center-api": "file:../QuecPersonalCenterApi",
-    "@quec-app-basic/basic-ui": "file:../../QuecBasicUi",
-    "@quec-app-basic/ui-config": "file:../../QuecUiConfig",
+    "@quec-app-basic/basic-ui": "file:../../QuecBasicUi/QuecBasicUi",
+    "@quec-app-basic/ui-config": "file:../../QuecUiConfig/QuecUiConfig",
     "@quec-app-business/login-api": "file:../../QuecLogin/QuecLoginApi",
-    "@quec-app-sdk/user-sdk": "file:../../QuecUserSdk",
-    "@quec-app-basic/oem-app-config": "file:../../QuecOemAppConfig"
+    "@quec-app-sdk/user-sdk": "file:../../QuecUserSdk/QuecUserSdk",
+    "@quec-app-basic/oem-app-config": "file:../../QuecOemAppConfig/QuecOemAppConfig"
   }
 }

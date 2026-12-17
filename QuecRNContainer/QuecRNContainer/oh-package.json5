@@ -1,0 +1,14 @@
+{
+  "name": "@quec-app-basic/rn-container",
+  "version": "1.0.0",
+  "description": "Reusable React Native container for HarmonyOS pages and tabs.",
+  "main": "Index.ets",
+  "author": "",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@rnoh/react-native-openharmony": "0.82.30",
+    "@quec-app-basic/basic-ui": "file:../../QuecBasicUi/QuecBasicUi",
+    "@quec-app-basic/log": "file:../../QuecLog/QuecLog",
+    "@quec-app-basic/ui-config": "file:../../QuecUiConfig/QuecUiConfig"
+  }
+}

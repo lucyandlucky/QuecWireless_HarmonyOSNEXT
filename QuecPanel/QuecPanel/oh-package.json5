@@ -8,9 +8,9 @@
   "dependencies": {
     "@hadss/hmrouter": "1.2.4",
     "@quec-app-business/panel-api": "file:../QuecPanelApi",
-    "@quec-app-basic/rn-container": "file:../../QuecRNContainer",
+    "@quec-app-basic/rn-container": "file:../../QuecRNContainer/QuecRNContainer",
     "@rnoh/react-native-openharmony": "0.82.30",
-    "@quec-app-basic/basic-ui": "file:../../QuecBasicUi",
-    "@quec-app-basic/ui-config": "file:../../QuecUiConfig"
+    "@quec-app-basic/basic-ui": "file:../../QuecBasicUi/QuecBasicUi",
+    "@quec-app-basic/ui-config": "file:../../QuecUiConfig/QuecUiConfig"
   }
 }

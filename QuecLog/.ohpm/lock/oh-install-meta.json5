@@ -1,0 +1,15 @@
+{
+  "packages": {
+    "@ohos/xlog@1.0.0": {
+      "name": "@ohos/xlog",
+      "version": "1.0.0",
+      "integrity": "sha512-z54jCcNAp6zzH3jaxGNL75m60P+GB04A5Ch/Qg48OmIZsf7Gj4U3Mef0DgoPaEQqgDE/tiBrPbAMqE2SR8WyrA==",
+      "resolved": "https://ohpm.openharmony.cn/ohpm/@ohos/xlog/-/xlog-1.0.0.har",
+      "registryType": "ohpm",
+      "dependencies": {
+        "libxlog_napi.so": "file:./src/main/cpp/types/xlog_napi"
+      }
+    }
+  },
+  "ttl": 1797480505070
+}

@@ -1,0 +1,49 @@
+{
+  "packages": {
+    "@hadss/hmrouter@1.2.4": {
+      "name": "@hadss/hmrouter",
+      "version": "1.2.4",
+      "integrity": "sha512-NI9S5wYv0e7b+1m5jBCwECE9/HXaKljhDTje9Wt9EPZ7aVdy95ltbdNdVFwVVt6xGDyEeZ//k9b1dcq7VEgr9g==",
+      "resolved": "https://ohpm.openharmony.cn/ohpm/@hadss/hmrouter/-/hmrouter-1.2.4.har",
+      "registryType": "ohpm",
+      "dependencies": {
+        "libhmrouterlibrary.so": "file:./src/main/cpp/types/libhmrouterlibrary"
+      }
+    },
+    "@ohos/axios@2.2.15": {
+      "name": "@ohos/axios",
+      "version": "2.2.15",
+      "integrity": "sha512-kfibdLAEXfafLAw22OTcaXVMB5RSJGShinWcdJF/DXItmrHYEeOjIeLkIYK3Bq6kkLYYeJHXStdpSMiBniffDg==",
+      "resolved": "https://ohpm.openharmony.cn/ohpm/@ohos/axios/-/axios-2.2.15.har",
+      "registryType": "ohpm"
+    },
+    "@ohos/xlog@1.0.0": {
+      "name": "@ohos/xlog",
+      "version": "1.0.0",
+      "integrity": "sha512-z54jCcNAp6zzH3jaxGNL75m60P+GB04A5Ch/Qg48OmIZsf7Gj4U3Mef0DgoPaEQqgDE/tiBrPbAMqE2SR8WyrA==",
+      "resolved": "https://ohpm.openharmony.cn/ohpm/@ohos/xlog/-/xlog-1.0.0.har",
+      "registryType": "ohpm",
+      "dependencies": {
+        "libxlog_napi.so": "file:./src/main/cpp/types/xlog_napi"
+      }
+    },
+    "@tencent/mmkv@2.4.1": {
+      "name": "@tencent/mmkv",
+      "version": "2.4.1",
+      "integrity": "sha512-7xhzmlLUtmDx7Wp3WWWmBTHA0Ulnv1pKI58UUB+I6kxKpWSvSCUv8oWwQRIbUVMZIIAUFUv+QDRJj/zjsIVvnw==",
+      "resolved": "https://ohpm.openharmony.cn/ohpm/@tencent/mmkv/-/mmkv-2.4.1.har",
+      "registryType": "ohpm",
+      "dependencies": {
+        "libmmkv.so": "file:./src/main/cpp/types/libmmkv"
+      }
+    },
+    "@ohos/hypium@1.0.25": {
+      "name": "@ohos/hypium",
+      "version": "1.0.25",
+      "integrity": "sha512-l6uO2pjl8HyEKdekLqQt7tUpWbDqX/42zoAzkagtUVZAW9jT6lMvbe54MVjoLxq/RwQGygRvi6j4GpypSMFSHw==",
+      "resolved": "https://ohpm.openharmony.cn/ohpm/@ohos/hypium/-/hypium-1.0.25.har",
+      "registryType": "ohpm"
+    }
+  },
+  "ttl": 1797479772423
+}

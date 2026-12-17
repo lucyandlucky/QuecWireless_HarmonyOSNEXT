@@ -1,9 +1,10 @@
-/node_modules
-/oh_modules
-/local.properties
-/.idea
+node_modules/
+oh_modules/
+local.properties
+.idea/
 **/build
-/.hvigor
+.hvigor/
+.preview/
 .cxx
 /.clangd
 /.clang-format

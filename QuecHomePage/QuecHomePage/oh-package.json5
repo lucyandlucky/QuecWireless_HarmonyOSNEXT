@@ -9,7 +9,7 @@
     "@hadss/hmrouter": "1.2.4",
     "@quec-app-business/home-page-api": "file:../QuecHomePageApi",
     "@quec-app-business/device-list-api": "file:../../QuecDeviceList/QuecDeviceListApi",
-    "@quec-app-basic/basic-ui": "file:../../QuecBasicUi",
-    "@quec-app-basic/ui-config": "file:../../QuecUiConfig"
+    "@quec-app-basic/basic-ui": "file:../../QuecBasicUi/QuecBasicUi",
+    "@quec-app-basic/ui-config": "file:../../QuecUiConfig/QuecUiConfig"
   }
 }

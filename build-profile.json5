@@ -102,35 +102,35 @@
     },
     {
       "name": "QuecRNContainer",
-      "srcPath": "./QuecRNContainer",
+      "srcPath": "./QuecRNContainer/QuecRNContainer",
     },
     {
       "name": "QuecUiConfig",
-      "srcPath": "./QuecUiConfig",
+      "srcPath": "./QuecUiConfig/QuecUiConfig",
     },
     {
       "name": "QuecBasicUi",
-      "srcPath": "./QuecBasicUi",
+      "srcPath": "./QuecBasicUi/QuecBasicUi",
     },
     {
       "name": "QuecMvvm",
-      "srcPath": "./QuecMvvm",
+      "srcPath": "./QuecMvvm/QuecMvvm",
     },
     {
       "name": "QuecNetwork",
-      "srcPath": "./QuecNetwork",
+      "srcPath": "./QuecNetwork/QuecNetwork",
     },
     {
       "name": "QuecSdkConfig",
-      "srcPath": "./QuecSdkConfig",
+      "srcPath": "./QuecSdkConfig/QuecSdkConfig",
     },
     {
       "name": "QuecCommonTools",
-      "srcPath": "./QuecCommonTools",
+      "srcPath": "./QuecCommonTools/QuecCommonTools",
     },
     {
       "name": "QuecMmkv",
-      "srcPath": "./QuecMmkv",
+      "srcPath": "./QuecMmkv/QuecMmkv",
     },
     {
       "name": "QuecLogin",
@@ -142,31 +142,31 @@
     },
     {
       "name": "QuecFoundation",
-      "srcPath": "./QuecFoundation",
+      "srcPath": "./QuecFoundation/QuecFoundation",
     },
     {
       "name": "QuecEncrypt",
-      "srcPath": "./QuecEncrypt",
+      "srcPath": "./QuecEncrypt/QuecEncrypt",
     },
     {
       "name": "QuecUserSdk",
-      "srcPath": "./QuecUserSdk",
+      "srcPath": "./QuecUserSdk/QuecUserSdk",
     },
     {
       "name": "QuecDeviceSdk",
-      "srcPath": "./QuecDeviceSdk",
+      "srcPath": "./QuecDeviceSdk/QuecDeviceSdk",
     },
     {
       "name": "QuecIotSdk",
-      "srcPath": "./QuecIotSdk",
+      "srcPath": "./QuecIotSdk/QuecIotSdk",
     },
     {
       "name": "QuecOemAppConfig",
-      "srcPath": "./QuecOemAppConfig",
+      "srcPath": "./QuecOemAppConfig/QuecOemAppConfig",
     },
     {
       "name": "QuecLog",
-      "srcPath": "./QuecLog",
+      "srcPath": "./QuecLog/QuecLog",
     }
   ]
 }

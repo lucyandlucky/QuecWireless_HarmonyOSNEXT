@@ -1,0 +1,15 @@
+{
+  "packages": {
+    "@hadss/hmrouter@1.2.4": {
+      "name": "@hadss/hmrouter",
+      "version": "1.2.4",
+      "integrity": "sha512-NI9S5wYv0e7b+1m5jBCwECE9/HXaKljhDTje9Wt9EPZ7aVdy95ltbdNdVFwVVt6xGDyEeZ//k9b1dcq7VEgr9g==",
+      "resolved": "https://ohpm.openharmony.cn/ohpm/@hadss/hmrouter/-/hmrouter-1.2.4.har",
+      "registryType": "ohpm",
+      "dependencies": {
+        "libhmrouterlibrary.so": "file:./src/main/cpp/types/libhmrouterlibrary"
+      }
+    }
+  },
+  "ttl": 1797479813684
+}

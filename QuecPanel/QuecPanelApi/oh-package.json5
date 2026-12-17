@@ -7,6 +7,6 @@
   "license": "Apache-2.0",
   "dependencies": {
     "@hadss/hmrouter": "1.2.4",
-    "@quec-app-sdk/device-sdk": "file:../../QuecDeviceSdk"
+    "@quec-app-sdk/device-sdk": "file:../../QuecDeviceSdk/QuecDeviceSdk"
   }
 }
