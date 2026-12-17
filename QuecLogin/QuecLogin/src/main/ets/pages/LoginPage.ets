@@ -1,4 +1,3 @@
-/* eslint-disable */
 import { HMLifecycleState, HMRouter, HMRouterMgr, IHMLifecycleOwner } from '@hadss/hmrouter';
 import { common } from '@kit.AbilityKit';
 import {
