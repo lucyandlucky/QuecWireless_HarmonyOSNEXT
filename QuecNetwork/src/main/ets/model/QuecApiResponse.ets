@@ -1,6 +1,7 @@
 export interface IQuecApiResponse<T> {
   code: number
-  msg?: string
   data?: T | null
+  msg?: string
+  extMsg?: Object | null
   subCode?: number
 }

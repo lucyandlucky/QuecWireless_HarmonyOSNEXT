@@ -2,7 +2,7 @@ import { JSON } from '@kit.ArkTS'
 import { GlobalConfig, QuecTokenManager } from '@quec-app-sdk/common-tools'
 import { QuecDigestUtils } from '@quec-app-basic/encrypt'
 import { QuecMmkvManager } from '@quec-app-basic/mmkv'
-import { IQuecPaaSResponse, QuecFormBody } from '@quec-app-sdk/network-v2'
+import { IQuecPaaSResponse, QuecFormBody } from '@quec-app-sdk/network'
 
 import { QuecUserConstants } from '../constants/QuecUserConstants'
 import { IQuecLoginTokenData, IQuecUserModel } from '../model/QuecUserModel'

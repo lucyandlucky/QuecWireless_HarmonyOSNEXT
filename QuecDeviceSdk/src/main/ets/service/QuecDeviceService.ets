@@ -1,4 +1,4 @@
-import { IQuecPaaSListResponse } from '@quec-app-sdk/network-v2'
+import { IQuecPaaSListResponse } from '@quec-app-sdk/network'
 
 import { QuecDeviceListParamsModel } from '../model/QuecDeviceListParamsModel'
 import { IQuecDeviceModel } from '../model/QuecDeviceModel'

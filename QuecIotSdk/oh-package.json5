@@ -8,7 +8,7 @@
   "dependencies": {
     "@quec-app-sdk/sdk-config": "file:../QuecSdkConfig",
     "@quec-app-sdk/common-tools": "file:../QuecCommonTools",
-    "@quec-app-sdk/network-v2": "file:../QuecNetworkV2",
+    "@quec-app-sdk/network": "file:../QuecNetwork",
     "@quec-app-sdk/user-sdk": "file:../QuecUserSdk",
     "@quec-app-sdk/device-sdk": "file:../QuecDeviceSdk"
   }

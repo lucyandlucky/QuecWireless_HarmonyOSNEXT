@@ -1,4 +1,4 @@
-import { QuecApiUrl, QuecNetworkV2, IQuecPaaSResponse } from '@quec-app-sdk/network-v2';
+import { QuecApiUrl, QuecNetwork, IQuecPaaSResponse } from '@quec-app-sdk/network';
 import { PolicyType } from '@quec-app-business/privacy-policy-api';
 import { IPolicyTermDto } from './PolicyTermDto';
 
@@ -18,7 +18,7 @@ export interface IPolicyDataSource {
 export class PolicyApi implements IPolicyDataSource {
   public async getLatest(type: PolicyType): Promise<IPolicyTermDto> {
     const params: IPolicyLatestParams = { type, appId: POLICY_APP_ID, platform: POLICY_PLATFORM }
-    const response: IQuecPaaSResponse<IPolicyTermDto> = await QuecNetworkV2.getClient().get<IQuecPaaSResponse<IPolicyTermDto>>({
+    const response: IQuecPaaSResponse<IPolicyTermDto> = await QuecNetwork.getClient().get<IQuecPaaSResponse<IPolicyTermDto>>({
       url: QuecApiUrl.paas('/v2/contentagreement/enduserapi/terms/latest'),
       params
     })

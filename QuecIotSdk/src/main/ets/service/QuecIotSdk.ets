@@ -1,5 +1,5 @@
 import { common } from '@kit.AbilityKit'
-import { QuecNetworkV2 } from '@quec-app-sdk/network-v2'
+import { QuecNetwork } from '@quec-app-sdk/network'
 import { QuecCommonManager } from '@quec-app-sdk/common-tools'
 import { IQuecSdkConfig, QuecSdkConfig } from '@quec-app-sdk/sdk-config'
 
@@ -14,6 +14,6 @@ export class QuecIotSdk {
       !commonManager.configDomainSecret(config.userDomainSecret)) {
       throw new Error('Failed to save SDK common configuration')
     }
-    QuecNetworkV2.init()
+    QuecNetwork.init()
   }
 }

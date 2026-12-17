@@ -6,6 +6,6 @@
   "author": "",
   "license": "Apache-2.0",
   "dependencies": {
-    "@quec-app-sdk/network-v2": "file:../QuecNetworkV2"
+    "@quec-app-sdk/network": "file:../QuecNetwork"
   }
 }

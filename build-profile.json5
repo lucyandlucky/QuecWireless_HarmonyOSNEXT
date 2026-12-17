@@ -117,8 +117,8 @@
       "srcPath": "./QuecMvvm",
     },
     {
-      "name": "QuecNetworkV2",
-      "srcPath": "./QuecNetworkV2",
+      "name": "QuecNetwork",
+      "srcPath": "./QuecNetwork",
     },
     {
       "name": "QuecSdkConfig",
