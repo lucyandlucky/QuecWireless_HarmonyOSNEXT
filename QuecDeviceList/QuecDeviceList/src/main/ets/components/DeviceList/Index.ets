@@ -1,15 +1,13 @@
 import { QuecPanelServiceManager } from '@quec-app-business/panel-api'
 import { IQuecDeviceModel } from '@quec-app-sdk/device-sdk'
 
-import { DeviceListUiState } from '../../viewmodel/DeviceListUiState'
 import { DeviceListViewModel } from '../../viewmodel/DeviceListViewModel'
 import { DeviceCard } from './DeviceCard'
 
 @ComponentV2
 export struct DeviceList {
-  private viewModel: DeviceListViewModel = new DeviceListViewModel()
+  private readonly viewModel: DeviceListViewModel = new DeviceListViewModel()
   private scroller: Scroller = new Scroller()
-  @Local private state: DeviceListUiState = this.viewModel.state
 
   aboutToAppear(): void {
     this.viewModel.init()
@@ -26,7 +24,7 @@ export struct DeviceList {
   @Builder
   EmptyContent() {
     Column({ space: 12 }) {
-      if (this.state.loading) {
+      if (this.viewModel.loading) {
         LoadingProgress()
           .width(28)
           .height(28)
@@ -53,7 +51,7 @@ export struct DeviceList {
   @Builder
   PaginationFooter() {
     Row({ space: 8 }) {
-      if (this.state.loadingMore) {
+      if (this.viewModel.loadingMore) {
         LoadingProgress()
           .width(16)
           .height(16)
@@ -61,7 +59,7 @@ export struct DeviceList {
         Text($r('app.string.quec_refresh_footer_refreshing'))
           .fontSize(12)
           .fontColor($r('app.color.W3'))
-      } else if (!this.state.hasNextPage) {
+      } else if (!this.viewModel.hasNextPage) {
         Text($r('app.string.quec_refresh_footer_noMoreData'))
           .fontSize(12)
           .fontColor($r('app.color.W3'))
@@ -84,14 +82,14 @@ export struct DeviceList {
       .height(40)
       .padding({ left: 16, right: 16 })
 
-      Refresh({ refreshing: this.state.refreshing }) {
-        if (this.state.deviceList.length > 0) {
+      Refresh({ refreshing: this.viewModel.refreshing }) {
+        if (this.viewModel.deviceList.length > 0) {
           Grid(this.scroller, {
             regularSize: [1, 1],
-            irregularIndexes: [this.state.deviceList.length]
+            irregularIndexes: [this.viewModel.deviceList.length]
           }) {
             ForEach(
-              this.state.deviceList,
+              this.viewModel.deviceList,
               (device: IQuecDeviceModel) => {
                 GridItem() {
                   DeviceCard({

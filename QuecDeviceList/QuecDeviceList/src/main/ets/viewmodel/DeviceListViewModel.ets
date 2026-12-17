@@ -1,11 +1,15 @@
 import { QuecDeviceListParamsModel, IQuecDeviceModel, QuecDeviceService } from '@quec-app-sdk/device-sdk'
 
-import { DeviceListUiState } from './DeviceListUiState'
-
 const PAGE_SIZE: number = 20
 
+@ObservedV2
 export class DeviceListViewModel {
-  readonly state: DeviceListUiState = new DeviceListUiState()
+  @Trace deviceList: IQuecDeviceModel[] = []
+  @Trace loading: boolean = false
+  @Trace refreshing: boolean = false
+  @Trace loadingMore: boolean = false
+  @Trace hasNextPage: boolean = false
+
   private initialized: boolean = false
   private hasLoaded: boolean = false
   private pageNumber: number = 0
@@ -48,58 +52,58 @@ export class DeviceListViewModel {
     // 组件销毁后忽略尚未返回的请求。
     this.requestVersion++
     this.initialized = false
-    this.state.loading = false
-    this.state.refreshing = false
-    this.state.loadingMore = false
+    this.loading = false
+    this.refreshing = false
+    this.loadingMore = false
   }
 
   public async refresh(): Promise<void> {
-    if (this.state.loading || this.state.refreshing) {
+    if (this.loading || this.refreshing) {
       return
     }
     // 刷新可以替代正在进行的分页请求，旧分页结果不得再追加。
     const version = ++this.requestVersion
-    this.state.loading = !this.hasLoaded
-    this.state.refreshing = this.hasLoaded
-    this.state.loadingMore = false
+    this.loading = !this.hasLoaded
+    this.refreshing = this.hasLoaded
+    this.loadingMore = false
     try {
       const response = await QuecDeviceService.getInstance().getDeviceList(this.createParams(1))
       if (version !== this.requestVersion) {
         return
       }
-      this.state.deviceList = this.mergeDevices([], response.data.list)
+      this.deviceList = this.mergeDevices([], response.data.list)
       this.pageNumber = response.data.pageNum
-      this.state.hasNextPage = response.data.hasNextPage && response.data.list.length > 0
+      this.hasNextPage = response.data.hasNextPage && response.data.list.length > 0
       this.hasLoaded = true
     } catch (_) {
       return
     } finally {
       if (version === this.requestVersion) {
-        this.state.loading = false
-        this.state.refreshing = false
+        this.loading = false
+        this.refreshing = false
       }
     }
   }
 
   public async loadMore(): Promise<void> {
-    if (this.state.loading || this.state.refreshing || this.state.loadingMore || !this.state.hasNextPage) {
+    if (this.loading || this.refreshing || this.loadingMore || !this.hasNextPage) {
       return
     }
     const version = ++this.requestVersion
-    this.state.loadingMore = true
+    this.loadingMore = true
     try {
       const response = await QuecDeviceService.getInstance().getDeviceList(this.createParams(this.pageNumber + 1))
       if (version !== this.requestVersion) {
         return
       }
-      this.state.deviceList = this.mergeDevices(this.state.deviceList, response.data.list)
+      this.deviceList = this.mergeDevices(this.deviceList, response.data.list)
       this.pageNumber = response.data.pageNum
-      this.state.hasNextPage = response.data.hasNextPage && response.data.list.length > 0
+      this.hasNextPage = response.data.hasNextPage && response.data.list.length > 0
     } catch (_) {
       return
     } finally {
       if (version === this.requestVersion) {
-        this.state.loadingMore = false
+        this.loadingMore = false
       }
     }
   }

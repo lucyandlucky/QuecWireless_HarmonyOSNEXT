@@ -22,7 +22,6 @@ import { QuecLoginButton } from '../components/QuecLoginButton/Index';
 import { QuecLoginPolicy } from '../components/QuecLoginPolicy/Index';
 import { buildLoginPolicyDialog, ILoginPolicyDialogData } from '../components/QuecLoginPolicyConfirmDialog/Index';
 import { QuecUnderlineTextInput } from '../components/QuecUnderlineTextInput/Index';
-import { LoginUiState } from '../viewmodel/LoginUiState';
 import { LoginViewModel } from '../viewmodel/LoginViewModel';
 
 @HMRouter({ pageUrl: LoginConstants.LOGIN_ROUTE })
@@ -32,7 +31,6 @@ export struct LoginPage {
   private policyDialog: IQuecDialogHandle<ILoginPolicyDialogData> | null = null
   private readonly viewModel: LoginViewModel = new LoginViewModel()
   @Local private windowInsets: WindowInsetsState = getWindowInsetsState()
-  @Local private state: LoginUiState = this.viewModel.state
   private onPageBackPressed = (): boolean => {
     this.moveAppToBackground()
     return true
@@ -97,7 +95,7 @@ export struct LoginPage {
   }
 
   private async confirmPolicyAndLogin(): Promise<void> {
-    this.state.hasAgreedPolicy = true
+    this.viewModel.hasAgreedPolicy = true
     try {
       await this.closePolicyDialog()
     } catch (error) {
@@ -118,7 +116,7 @@ export struct LoginPage {
     if (!this.viewModel.canSubmit) {
       return
     }
-    if (!this.state.hasAgreedPolicy) {
+    if (!this.viewModel.hasAgreedPolicy) {
       this.showPolicyDialog()
       return
     }
@@ -160,18 +158,18 @@ export struct LoginPage {
             .fontWeight(FontWeight.Medium)
           Column({ space: 45 }) {
             QuecUnderlineTextInput({
-              value: this.state.account,
+              value: this.viewModel.account,
               placeholder: $r('app.string.quec_login_account'),
               onValueChange: (val) => {
-                this.state.account = val
+                this.viewModel.account = val
               }
             })
             QuecUnderlineTextInput({
               inputType: InputType.Password,
-              value: this.state.password,
+              value: this.viewModel.password,
               placeholder: $r('app.string.quec_login_psd'),
               onValueChange: (val) => {
-                this.state.password = val
+                this.viewModel.password = val
               }
             })
           }.margin({ top: 52 })
@@ -187,9 +185,9 @@ export struct LoginPage {
             })
 
           QuecLoginPolicy({
-            checked: this.state.hasAgreedPolicy,
+            checked: this.viewModel.hasAgreedPolicy,
             onChecked: (checked) => {
-              this.state.hasAgreedPolicy = checked
+              this.viewModel.hasAgreedPolicy = checked
             },
             onOpenPolicy: (type: PolicyType, title: ResourceStr) => {
               this.openPolicy(type, title)

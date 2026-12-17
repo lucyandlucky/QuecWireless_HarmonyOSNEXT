@@ -1,25 +1,25 @@
 import { QuecBaseViewModel } from '@quec-app-basic/mvvm'
 import { QuecUserService } from '@quec-app-sdk/user-sdk'
 
-import { LoginUiState } from './LoginUiState'
-
+@ObservedV2
 export class LoginViewModel extends QuecBaseViewModel {
-  readonly state: LoginUiState = new LoginUiState()
+  @Trace account: string = ''
+  @Trace password: string = ''
+  @Trace hasAgreedPolicy: boolean = false
 
   public get canSubmit(): boolean {
-    return this.state.account.length >= 1 && this.state.password.length >= 6
+    return this.account.length >= 1 && this.password.length >= 6
   }
 
   public async login(): Promise<boolean> {
     try {
       this.showLoading()
       try {
-        const account = this.state.account.trim()
-        const service = QuecUserService.getInstance()
+        const account = this.account.trim()
         if (account.includes('@')) {
-          await service.loginByEmail(account, this.state.password)
+          await QuecUserService.getInstance().loginByEmail(account, this.password)
         } else {
-          await service.loginByPhone(account, this.state.password, '86')
+          await QuecUserService.getInstance().loginByPhone(account, this.password, '86')
         }
       } finally {
         await this.hideLoading()
