@@ -1,0 +1,9 @@
+{
+  "module": {
+    "name": "QuecMvvm",
+    "type": "har",
+    "deviceTypes": [
+      "default"
+    ]
+  }
+}

@@ -2,47 +2,53 @@
 import { HMLifecycleState, HMRouter, HMRouterMgr, IHMLifecycleOwner } from '@hadss/hmrouter';
 import { common } from '@kit.AbilityKit';
 import {
-  getWindowInsetsState, IQuecDialogHandle, QuecDialog, QuecLoading, QuecTitleBar, QuecToast, WindowInsetsState
+  getWindowInsetsState,
+  IQuecDialogHandle,
+  QuecDialog,
+  QuecTitleBar,
+  WindowInsetsState
 } from '@quec-app-basic/basic-ui';
 import { QuecColorUtils } from '@quec-app-basic/foundation';
 import { LoginConstants } from '@quec-app-business/login-api';
 import { MainConstants } from '@quec-app-business/main-api';
-import { IPolicyRouteParams, PolicySource, PolicyType, PrivacyPolicyConstants } from '@quec-app-business/privacy-policy-api';
-import { QuecUserService } from '@quec-app-sdk/user-sdk';
+import {
+  IPolicyRouteParams,
+  PolicySource,
+  PolicyType,
+  PrivacyPolicyConstants
+} from '@quec-app-business/privacy-policy-api';
 
 import { QuecLoginButton } from '../components/QuecLoginButton/Index';
 import { QuecLoginPolicy } from '../components/QuecLoginPolicy/Index';
 import { buildLoginPolicyDialog, ILoginPolicyDialogData } from '../components/QuecLoginPolicyConfirmDialog/Index';
 import { QuecUnderlineTextInput } from '../components/QuecUnderlineTextInput/Index';
+import { LoginUiState } from '../viewmodel/LoginUiState';
+import { LoginViewModel } from '../viewmodel/LoginViewModel';
 
 @HMRouter({ pageUrl: LoginConstants.LOGIN_ROUTE })
 @ComponentV2
 export struct LoginPage {
   private lifecycleOwner: IHMLifecycleOwner | null = null
   private policyDialog: IQuecDialogHandle<ILoginPolicyDialogData> | null = null
+  private readonly viewModel: LoginViewModel = new LoginViewModel()
   @Local private windowInsets: WindowInsetsState = getWindowInsetsState()
-  @Local private hasAgreedPolicy: boolean = false
-  @Local private account: string = ''
-  @Local private password: string = ''
+  @Local private state: LoginUiState = this.viewModel.state
   private onPageBackPressed = (): boolean => {
     this.moveAppToBackground()
     return true
   }
 
   aboutToAppear(): void {
+    this.viewModel.bind(this)
     this.lifecycleOwner = HMRouterMgr.getCurrentLifecycleOwner()
     this.lifecycleOwner?.addObserver(HMLifecycleState.onBackPressed, this.onPageBackPressed)
   }
 
   aboutToDisappear(): void {
+    this.viewModel.unbind()
     this.lifecycleOwner?.removeObserver(HMLifecycleState.onBackPressed, this.onPageBackPressed)
     this.closePolicyDialog()
     this.lifecycleOwner = null
-  }
-
-  @Computed
-  get loginVerify(): boolean {
-    return this.account.length >= 1 && this.password.length >= 6
   }
 
   private moveAppToBackground(): void {
@@ -91,14 +97,16 @@ export struct LoginPage {
   }
 
   private async confirmPolicyAndLogin(): Promise<void> {
-    this.hasAgreedPolicy = true
+    this.state.hasAgreedPolicy = true
     try {
       await this.closePolicyDialog()
     } catch (error) {
-      QuecToast.show(this, (error as Error).message)
+      this.viewModel.showToast((error as Error).message)
       return
     }
-    await this.login()
+    if (this.viewModel.isBound) {
+      await this.login()
+    }
   }
 
   private openPolicy(type: PolicyType, title: ResourceStr): void {
@@ -107,32 +115,15 @@ export struct LoginPage {
   }
 
   private async login(): Promise<void> {
-    if (!this.loginVerify) {
+    if (!this.viewModel.canSubmit) {
       return
     }
-    if (!this.hasAgreedPolicy) {
+    if (!this.state.hasAgreedPolicy) {
       this.showPolicyDialog()
       return
     }
-    try {
-      const loading = QuecLoading.show(this)
-      try {
-        await loading.ready
-        const account: string = this.account.trim()
-        const userService = QuecUserService.getInstance()
-        if (account.includes('@')) {
-          await userService.loginByEmail(account, this.password)
-        } else {
-          await userService.loginByPhone(account, this.password, '86')
-        }
-      } finally {
-        await loading.close().catch((error: Error) => {
-          console.error(`[LoginPage] Close loading failed: ${error.message}`)
-        })
-      }
+    if (await this.viewModel.login() && this.viewModel.isBound) {
       HMRouterMgr.replace({ pageUrl: MainConstants.MAIN_ROUTE })
-    } catch (error) {
-      QuecToast.show(this, (error as Error).message)
     }
   }
 
@@ -169,18 +160,18 @@ export struct LoginPage {
             .fontWeight(FontWeight.Medium)
           Column({ space: 45 }) {
             QuecUnderlineTextInput({
-              value: this.account,
+              value: this.state.account,
               placeholder: $r('app.string.quec_login_account'),
               onValueChange: (val) => {
-                this.account = val
+                this.state.account = val
               }
             })
             QuecUnderlineTextInput({
               inputType: InputType.Password,
-              value: this.password,
+              value: this.state.password,
               placeholder: $r('app.string.quec_login_psd'),
               onValueChange: (val) => {
-                this.password = val
+                this.state.password = val
               }
             })
           }.margin({ top: 52 })
@@ -196,9 +187,9 @@ export struct LoginPage {
             })
 
           QuecLoginPolicy({
-            checked: this.hasAgreedPolicy,
+            checked: this.state.hasAgreedPolicy,
             onChecked: (checked) => {
-              this.hasAgreedPolicy = checked
+              this.state.hasAgreedPolicy = checked
             },
             onOpenPolicy: (type: PolicyType, title: ResourceStr) => {
               this.openPolicy(type, title)
@@ -208,7 +199,7 @@ export struct LoginPage {
 
           QuecLoginButton({
             text: $r('app.string.quec_login'),
-            verify: this.loginVerify,
+            verify: this.viewModel.canSubmit,
             onLogin: () => this.login()
           })
 

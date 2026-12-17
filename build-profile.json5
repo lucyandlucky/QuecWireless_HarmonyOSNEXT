@@ -113,6 +113,10 @@
       "srcPath": "./QuecBasicUi",
     },
     {
+      "name": "QuecMvvm",
+      "srcPath": "./QuecMvvm",
+    },
+    {
       "name": "QuecNetworkV2",
       "srcPath": "./QuecNetworkV2",
     },
